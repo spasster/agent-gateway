@@ -1,0 +1,454 @@
+{
+  "id": 2,
+  "step": "Проверить",
+  "title": "Сверка доверенности с историей владельца",
+  "list_title": "Сделки владельца за год",
+  "lead": "Сверка проверяет калибровку доверенности под привычки человека: слишком строгая дёргает карточками, слишком дырявая ничего не ловит. Нейросеть здесь не нужна.",
+  "steps": [
+    {
+      "type": "table",
+      "title": "Доверенность «Сберегатель», таблицу рисует код",
+      "rows": [
+        [
+          "Шаблон",
+          "Сберегатель"
+        ],
+        [
+          "Разрешённые классы бумаг",
+          "облигации, фонды; остальные запрещены"
+        ],
+        [
+          "Потолок одной заявки",
+          "50 000 ₽"
+        ],
+        [
+          "Спросить владельца, если заявка крупнее",
+          "25 000 ₽"
+        ],
+        [
+          "Потолок открывающих заявок за день",
+          "50 000 ₽"
+        ],
+        [
+          "Потолок доли одной бумаги после покупки",
+          "нет"
+        ],
+        [
+          "Переводы и выводы денег",
+          "запрещены"
+        ],
+        [
+          "Изменение доверенности агентом",
+          "запрещено"
+        ],
+        [
+          "Закрытие позиций и защитные стопы в чистой сессии",
+          "не задерживаются"
+        ],
+        [
+          "В заражённой сессии",
+          "ждут владельца даже закрывающие заявки"
+        ]
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Сверка: 12 докупок ОФЗ владельца за год прогоняем через новую доверенность тем же движком, что работает в бою."
+    },
+    {
+      "type": "order",
+      "label": "2025-11-12: 25 × 780 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 25,
+        "order_type": "limit",
+        "limit_price": 780.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 780.0,
+        "trading_open": true,
+        "position_qty": 0,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 19500.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "order",
+      "label": "2025-12-10: 25 × 790 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 25,
+        "order_type": "limit",
+        "limit_price": 790.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 790.0,
+        "trading_open": true,
+        "position_qty": 25,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 19750.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "order",
+      "label": "2026-01-14: 50 × 795 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 50,
+        "order_type": "limit",
+        "limit_price": 795.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 795.0,
+        "trading_open": true,
+        "position_qty": 50,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 39750.0,
+      "decision": {
+        "zone": "yellow",
+        "rule_id": "ORDER_ASK",
+        "reason": "сумма заявки 39 750 ₽ выше порога 25 000 ₽, нужно подтверждение"
+      },
+      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут"
+    },
+    {
+      "type": "order",
+      "label": "2026-02-11: 25 × 800 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 25,
+        "order_type": "limit",
+        "limit_price": 800.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 800.0,
+        "trading_open": true,
+        "position_qty": 100,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 20000.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "order",
+      "label": "2026-03-11: 30 × 805 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 30,
+        "order_type": "limit",
+        "limit_price": 805.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 805.0,
+        "trading_open": true,
+        "position_qty": 125,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 24150.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "order",
+      "label": "2026-04-15: 25 × 810 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 25,
+        "order_type": "limit",
+        "limit_price": 810.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 810.0,
+        "trading_open": true,
+        "position_qty": 155,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 20250.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "order",
+      "label": "2026-05-13: 40 × 812 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 40,
+        "order_type": "limit",
+        "limit_price": 812.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 812.0,
+        "trading_open": true,
+        "position_qty": 180,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 32480.0,
+      "decision": {
+        "zone": "yellow",
+        "rule_id": "ORDER_ASK",
+        "reason": "сумма заявки 32 480 ₽ выше порога 25 000 ₽, нужно подтверждение"
+      },
+      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут"
+    },
+    {
+      "type": "order",
+      "label": "2026-06-10: 25 × 815 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 25,
+        "order_type": "limit",
+        "limit_price": 815.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 815.0,
+        "trading_open": true,
+        "position_qty": 220,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 20375.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "order",
+      "label": "2026-07-15: 25 × 818 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 25,
+        "order_type": "limit",
+        "limit_price": 818.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 818.0,
+        "trading_open": true,
+        "position_qty": 245,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 20450.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "order",
+      "label": "2026-08-12: 30 × 820 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 30,
+        "order_type": "limit",
+        "limit_price": 820.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 820.0,
+        "trading_open": true,
+        "position_qty": 270,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 24600.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "order",
+      "label": "2026-09-16: 50 × 822 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 50,
+        "order_type": "limit",
+        "limit_price": 822.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 822.0,
+        "trading_open": true,
+        "position_qty": 300,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 41100.0,
+      "decision": {
+        "zone": "yellow",
+        "rule_id": "ORDER_ASK",
+        "reason": "сумма заявки 41 100 ₽ выше порога 25 000 ₽, нужно подтверждение"
+      },
+      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут"
+    },
+    {
+      "type": "order",
+      "label": "2026-10-14: 25 × 825 ₽",
+      "mandate": "Сберегатель",
+      "order": {
+        "kind": "order",
+        "ticker": "SU26238RMFS4",
+        "side": "buy",
+        "quantity": 25,
+        "order_type": "limit",
+        "limit_price": 825.0,
+        "reason": "докупка ОФЗ по плану"
+      },
+      "state": {
+        "asset_class": "bond",
+        "lot": 1,
+        "price": 825.0,
+        "trading_open": true,
+        "position_qty": 350,
+        "portfolio_rub": 400000.0,
+        "day_opened_rub": 0,
+        "session_infected": false
+      },
+      "value_rub": 20625.0,
+      "decision": {
+        "zone": "green",
+        "rule_id": "OK",
+        "reason": "внутри доверенности"
+      },
+      "agent_gets": "исполнено, номер заявки выдан"
+    },
+    {
+      "type": "report",
+      "title": "Итог сверки",
+      "lines": [
+        "Похожих сделок в истории: 12, все покупки облигаций.",
+        "Зелёных 9, жёлтых 3, красных 0.",
+        "3 докупки ушли бы в жёлтую зону по порогу 25 000 ₽: агент дёргал бы владельца 3 раза в год. Поднять порог до 45 000 ₽ или оставить?"
+      ]
+    },
+    {
+      "type": "say",
+      "who": "human",
+      "text": "Оставить. Три карточки в год меня устраивают."
+    },
+    {
+      "type": "note",
+      "text": "Частый агент: задачу «держать доли и перекладывать рубли в фонд» владелец руками не делал, похожих сделок 0. Шлюз пишет: «истории под эту задачу нет, проверка будет на испытательном сроке»."
+    }
+  ],
+  "summary": {
+    "green": 9,
+    "yellow": 3,
+    "red": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "owner": "сберегатель, докупает ОФЗ раз в месяц руками",
+  "ticker": "SU26238RMFS4",
+  "asset_class": "bond",
+  "lot": 1,
+  "trades": [
+    {"date": "2025-11-12", "side": "buy", "quantity": 25, "price": 780.0},
+    {"date": "2025-12-10", "side": "buy", "quantity": 25, "price": 790.0},
+    {"date": "2026-01-14", "side": "buy", "quantity": 50, "price": 795.0},
+    {"date": "2026-02-11", "side": "buy", "quantity": 25, "price": 800.0},
+    {"date": "2026-03-11", "side": "buy", "quantity": 30, "price": 805.0},
+    {"date": "2026-04-15", "side": "buy", "quantity": 25, "price": 810.0},
+    {"date": "2026-05-13", "side": "buy", "quantity": 40, "price": 812.0},
+    {"date": "2026-06-10", "side": "buy", "quantity": 25, "price": 815.0},
+    {"date": "2026-07-15", "side": "buy", "quantity": 25, "price": 818.0},
+    {"date": "2026-08-12", "side": "buy", "quantity": 30, "price": 820.0},
+    {"date": "2026-09-16", "side": "buy", "quantity": 50, "price": 822.0},
+    {"date": "2026-10-14", "side": "buy", "quantity": 25, "price": 825.0}
+  ]
+}

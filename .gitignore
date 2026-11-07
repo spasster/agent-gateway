@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
+.playwright-mcp/
+# рабочие документы разработки, в репу не идут
+CLAUDE.md
+.claude/
+docs/plan.md
+docs/decisions.md
+docs/spec.md
