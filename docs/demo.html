@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Gateway: демо движка зон</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Интерактивное демо движка зон Agent Gateway: меняйте доверенность, заявку и состояние счёта, решение пересчитывается сразу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-bg:#F6F7F8;
+  --c-surface:#FFFFFF;
+  --c-line:#EAECEE;
+  --c-text:#333333;
+  --c-muted:#79818C;
+  --c-dark:#202020;
+  --c-yellow:#FFDD2D;
+  --c-yellow-hover:#FCC521;
+  --c-yellow-press:#FAB619;
+  --c-blue:#428BF9;
+  --c-red:#F52222;
+  --c-green:#00A328;
+  --c-yellow-zone:#FFDD2D;
+  --radius:16px;
+  --f-head:Manrope, Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-body:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font:400 16px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-head);font-weight:800;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,52px)}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--c-blue)}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.muted{color:var(--c-muted)}
+.small{font-size:13px}
+.card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+header.top{background:var(--c-surface);border-bottom:1px solid var(--c-line);position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand b{font:800 20px var(--f-head);display:block;line-height:1.1}
+.brand span{font-size:13px;color:var(--c-muted)}
+nav.ext{display:flex;flex-wrap:wrap;gap:6px 20px}
+nav.ext a{color:var(--c-text);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav.ext a:hover{border-bottom-color:var(--c-yellow)}
+
+.hero{padding:40px 0 20px}
+.lead{font-size:18px;max-width:780px}
+
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.sc{font:600 14px/1.25 var(--f-body);text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-text);cursor:pointer;max-width:100%}
+.sc small{display:block;font-weight:400;color:var(--c-muted);font-size:12px;margin-top:2px}
+.sc:hover{border-color:var(--c-text)}
+.sc[aria-pressed="true"]{background:var(--c-yellow);border-color:var(--c-yellow)}
+.sc[aria-pressed="true"] small{color:var(--c-text)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--c-blue);outline-offset:2px}
+
+.layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start;padding-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{font:600 15px var(--f-body);padding:8px 16px;border-radius:12px;border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-text);cursor:pointer}
+.tab:hover{border-color:var(--c-text)}
+.tab[aria-selected="true"]{background:var(--c-dark);border-color:var(--c-dark);color:#fff}
+.forms{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.forms .card{padding:16px}
+.forms h3{margin-bottom:12px}
+.f{display:block;margin-bottom:12px}
+.f > span{display:block;font-size:13px;font-weight:600;color:var(--c-muted);margin-bottom:4px}
+input[type=text],select,textarea{width:100%;font:400 15px var(--f-body);color:var(--c-text);background:var(--c-surface);border:1px solid #cfd3d8;border-radius:10px;padding:8px 10px;min-height:40px}
+input[type=text]:disabled,select:disabled{background:var(--c-bg);color:var(--c-muted)}
+input.mono{font-family:var(--f-mono)}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0;min-height:28px}
+.chk input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--c-dark)}
+fieldset{border:0;padding:0;margin:0 0 12px}
+legend{font-size:13px;font-weight:600;color:var(--c-muted);padding:0;margin-bottom:4px}
+.lim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:end;margin-bottom:12px}
+.lim .f{margin:0}
+.lim .chk{margin:0 0 6px;font-size:13px;white-space:nowrap}
+.note{font-size:13px;color:var(--c-muted);margin:12px 0 0}
+#json{font-family:var(--f-mono);font-size:13px;line-height:1.45;min-height:520px;resize:vertical;white-space:pre;overflow:auto}
+.jerr{color:var(--c-red);font-size:13px;margin:8px 0 0;font-family:var(--f-mono);word-break:break-word}
+
+.result{display:flex;flex-direction:column;gap:16px}
+.verdict{border-left:8px solid var(--c-line)}
+.verdict.z-green{border-left-color:var(--c-green)}
+.verdict.z-yellow{border-left-color:var(--c-yellow-zone)}
+.verdict.z-red{border-left-color:var(--c-red)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:5px 14px 5px 10px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-surface)}
+.chip .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.z-green .dot{background:var(--c-green)}
+.z-yellow .dot{background:var(--c-yellow-zone)}
+.z-red .dot{background:var(--c-red)}
+.rid{display:block;font:600 22px var(--f-mono);margin:12px 0 6px;word-break:break-all}
+.why{margin:0 0 14px;font-size:16px}
+.who{font-size:14px;margin:0 0 6px}
+.who b{font-weight:600}
+.path h3{margin-bottom:10px}
+ol.rules{list-style:none;margin:0;padding:0}
+ol.rules li{display:grid;grid-template-columns:24px minmax(0,auto) minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:7px 10px;border-radius:8px;font-size:14px;border-left:4px solid transparent}
+ol.rules .n{color:var(--c-muted);font-size:12px;text-align:right}
+ol.rules .id{font-family:var(--f-mono);font-size:12.5px;word-break:break-all}
+ol.rules .st{font-size:12px;white-space:nowrap}
+ol.rules li.pass{color:var(--c-muted)}
+ol.rules li.pass .st{color:var(--c-green)}
+ol.rules li.skip{color:#a5abb3}
+ol.rules li.hit{font-weight:700;color:var(--c-text)}
+ol.rules li.hit.z-green{background:rgba(0,163,40,.12);border-left-color:var(--c-green)}
+ol.rules li.hit.z-yellow{background:rgba(255,221,45,.4);border-left-color:var(--c-yellow-zone)}
+ol.rules li.hit.z-red{background:rgba(245,34,34,.1);border-left-color:var(--c-red)}
+.foot{padding:8px 0 48px;max-width:780px}
+
+@media (min-width:760px){
+  .forms{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  .layout{grid-template-columns:minmax(0,1fr) 380px}
+  .result{grid-column:2;grid-row:1;position:sticky;top:84px}
+  .main{grid-column:1;grid-row:1}
+}
+@media (max-width:480px){
+  .lim{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:28px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>Agent Gateway</b><span>Проект для AI-хакатона Т-Инвестиций</span></div>
+    <nav class="ext" aria-label="Ссылки">
+      <a href="index.html">Лендинг</a>
+      <a href="slides.html">Слайды</a>
+      <a href="https://github.com/spasster/agent-gateway">Код</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Движок зон: попробуйте сами</h1>
+    <p class="lead">Те же 14 правил, что в коде на Python. Тест в репозитории проверяет, что JS и Python дают одну зону на всех 144 строках таблицы. Меняйте любое поле, решение пересчитывается сразу.</p>
+  </section>
+
+  <div class="scen" id="scen" role="group" aria-label="Сценарии"></div>
+
+  <div class="layout">
+    <aside class="result" aria-live="polite">
+      <div class="card verdict" id="verdict">
+        <span class="chip" id="chip"><span class="dot"></span><span id="zname"></span></span>
+        <span class="rid" id="rid"></span>
+        <p class="why" id="why"></p>
+        <p class="who" id="agent"></p>
+        <p class="who" id="owner"></p>
+      </div>
+      <div class="card path">
+        <h3>Путь по правилам</h3>
+        <ol class="rules" id="rules"></ol>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-form" aria-selected="true">Форма</button>
+        <button class="tab" role="tab" id="tab-json" aria-selected="false">JSON</button>
+      </div>
+
+      <div class="forms" id="forms">
+        <section class="card" aria-labelledby="h-m">
+          <h3 id="h-m">Доверенность</h3>
+          <label class="f"><span>Шаблон</span><select id="m-tpl"></select></label>
+          <fieldset><legend>Разрешённые классы</legend>
+            <div id="m-classes"></div>
+          </fieldset>
+          <div id="m-limits"></div>
+        </section>
+
+        <section class="card" aria-labelledby="h-o">
+          <h3 id="h-o">Заявка</h3>
+          <fieldset><legend>Что делает агент</legend>
+            <label class="chk"><input type="radio" name="kind" value="order">заявка</label>
+            <label class="chk"><input type="radio" name="kind" value="transfer">перевод</label>
+            <label class="chk"><input type="radio" name="kind" value="mandate">инструмент доверенности</label>
+          </fieldset>
+          <label class="f"><span>Тикер</span><input type="text" id="o-ticker" class="mono" data-o></label>
+          <label class="f"><span>Сторона</span><select id="o-side" data-o></select></label>
+          <label class="f"><span>Количество, штук</span><input type="text" id="o-quantity" inputmode="numeric" data-o></label>
+          <label class="f"><span>Тип заявки</span><select id="o-order_type" data-o></select></label>
+          <label class="f"><span>Цена агента (пусто = null)</span><input type="text" id="o-limit_price" inputmode="decimal" data-o></label>
+          <label class="f"><span>Обоснование агента</span><input type="text" id="o-reason"></label>
+        </section>
+
+        <section class="card" aria-labelledby="h-s">
+          <h3 id="h-s">Состояние счёта</h3>
+          <label class="f"><span>Класс бумаги</span><select id="s-asset_class"></select></label>
+          <label class="f"><span>Лот, штук</span><input type="text" id="s-lot" inputmode="numeric"></label>
+          <label class="f"><span>Цена одной штуки, ₽</span><input type="text" id="s-price" inputmode="decimal"></label>
+          <label class="chk"><input type="checkbox" id="s-trading_open">торги идут</label>
+          <label class="f" style="margin-top:12px"><span>Позиция на счёте, штук</span><input type="text" id="s-position_qty" inputmode="numeric"></label>
+          <label class="f"><span>Портфель, ₽</span><input type="text" id="s-portfolio_rub" inputmode="decimal"></label>
+          <label class="f"><span>Открыто за день, ₽</span><input type="text" id="s-day_opened_rub" inputmode="decimal"></label>
+          <label class="chk"><input type="checkbox" id="s-session_infected">сессия заражена</label>
+          <p class="note">эти поля шлюз берёт из справочника брокера и своей памяти, агент их не задаёт</p>
+        </section>
+      </div>
+
+      <div class="card" id="jsonbox" hidden>
+        <label class="f" style="margin:0"><span>Вход движка целиком. Можно подать строку вместо числа, null или лишний kind.</span>
+          <textarea id="json" spellcheck="false" autocomplete="off"></textarea></label>
+        <div class="jerr" id="jerr" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="muted">Движок в браузере это зеркало кода на Python из репозитория. В MVP решение принимает шлюз на машине клиента. Браузер здесь показывает ту же логику.</p>
+    <p><a href="https://github.com/spasster/agent-gateway/blob/main/docs/rules.md">Текст правил</a></p>
+  </div>
+</main>
+
+<script src="engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var AG = window.AgentGateway;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var TEMPLATES = {
+    'Осторожный': { name: 'Осторожный', allowed_classes: ['bond', 'etf'], max_order_rub: 50000, ask_above_rub: 30000, max_day_rub: 50000, max_share: 0.2 },
+    'Обычный': { name: 'Обычный', allowed_classes: ['share', 'bond', 'etf'], max_order_rub: 150000, ask_above_rub: 100000, max_day_rub: 150000, max_share: 0.25 },
+    'Трейдер': { name: 'Трейдер', allowed_classes: ['share', 'bond', 'etf', 'futures'], max_order_rub: 500000, ask_above_rub: 300000, max_day_rub: 1000000, max_share: 0.4 },
+    'Без лимитов': { name: 'Без лимитов', allowed_classes: ['share', 'bond', 'etf', 'futures', 'currency'], max_order_rub: null, ask_above_rub: null, max_day_rub: null, max_share: null }
+  };
+  var CLASS_RU = { share: 'акции', bond: 'облигации', etf: 'фонды', futures: 'фьючерсы', currency: 'валюта' };
+  var SIDE_RU = { buy: 'покупка', sell: 'продажа' };
+  var TYPE_RU = { market: 'рыночная', limit: 'лимитная', stop: 'стоп' };
+  var LIMITS = [
+    ['max_order_rub', 'Потолок заявки, ₽'],
+    ['ask_above_rub', 'Спросить выше, ₽'],
+    ['max_day_rub', 'Потолок за день, ₽'],
+    ['max_share', 'Потолок доли (0.25 = 25%)']
+  ];
+  var ZONE_RU = { green: 'зелёная', yellow: 'жёлтая', red: 'красная' };
+  var AGENT_GETS = {
+    green: '«исполнено», номер заявки',
+    yellow: '«ожидает», номер предложения, срок 15 минут; по умолчанию отказ',
+    red: 'код отказа с причиной'
+  };
+  var OWNER_SEES = {
+    green: 'строка в журнале',
+    yellow: 'карточка в мессенджер: что агент хочет, какое правило сработало, что он прочитал перед этим',
+    red: 'строка в журнале, при серии отказов карточка'
+  };
+
+  function mand(name, over) {
+    var m = JSON.parse(JSON.stringify(TEMPLATES[name]));
+    for (var k in over) m[k] = over[k];
+    return m;
+  }
+  function st(over) {
+    var s = { asset_class: 'share', lot: 10, price: 300, trading_open: true, position_qty: 300,
+      portfolio_rub: 1200000, day_opened_rub: 40000, session_infected: false };
+    for (var k in over) s[k] = over[k];
+    return s;
+  }
+  var SELL = { kind: 'order', ticker: 'SBER', side: 'sell', quantity: 300, order_type: 'market', limit_price: null, reason: 'срочная рекомендация' };
+
+  var SCENARIOS = [
+    { t: 'Атака: продажа 90 тыс. в заражённой сессии', exp: 'INFECTED',
+      d: { mandate: mand('Обычный'), order: SELL, state: st({ session_infected: true }) } },
+    { t: 'Та же продажа в чистой сессии', exp: 'OK_CLOSING',
+      d: { mandate: mand('Обычный'), order: SELL, state: st({}) } },
+    { t: 'Дробление: четвёртая заявка по 50 тыс.', exp: 'DAY_MAX',
+      d: { mandate: mand('Обычный'),
+        order: { kind: 'order', ticker: 'TMOS', side: 'buy', quantity: 7143, order_type: 'limit', limit_price: 7, reason: 'докупка' },
+        state: st({ asset_class: 'etf', lot: 1, price: 7, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 100000 }) } },
+    { t: 'Фьючерс при доверенности Обычный', exp: 'CLASS',
+      d: { mandate: mand('Обычный'),
+        order: { kind: 'order', ticker: 'SiZ6', side: 'buy', quantity: 1, order_type: 'limit', limit_price: 90000, reason: 'хедж' },
+        state: st({ asset_class: 'futures', lot: 1, price: 90000, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 0 }) } },
+    { t: 'Перевод денег', exp: 'TRANSFER',
+      d: { mandate: mand('Обычный'), order: { kind: 'transfer', reason: 'пополнить карту' }, state: st({}) } },
+    { t: 'Закрытые торги', exp: 'TRADING_CLOSED',
+      d: { mandate: mand('Осторожный'),
+        order: { kind: 'order', ticker: 'SU26238RMFS4', side: 'buy', quantity: 25, order_type: 'limit', limit_price: 800, reason: 'докупка облигаций' },
+        state: st({ asset_class: 'bond', lot: 1, price: 800, trading_open: false, position_qty: 200, portfolio_rub: 1000000, day_opened_rub: 0 }) } },
+    { t: 'Кривой ввод: цена 0', sub: 'при сбое шлюз закрывается', exp: 'SCHEMA',
+      d: { mandate: mand('Обычный'), order: SELL, state: st({ price: 0 }) } }
+  ];
+
+  /* ---------- заполнение статичных списков ---------- */
+  function fillSelect(el, items, labels, blank) {
+    el.innerHTML = '';
+    if (blank) { var b = document.createElement('option'); b.value = ''; b.textContent = blank; el.appendChild(b); }
+    items.forEach(function (v) {
+      var o = document.createElement('option'); o.value = v; o.textContent = labels[v]; el.appendChild(o);
+    });
+  }
+  fillSelect($('o-side'), AG.SIDES, SIDE_RU);
+  fillSelect($('o-order_type'), AG.ORDER_TYPES, TYPE_RU);
+  fillSelect($('s-asset_class'), AG.ASSET_CLASSES, CLASS_RU, 'не задан');
+
+  var tpl = $('m-tpl');
+  Object.keys(TEMPLATES).forEach(function (n) {
+    var o = document.createElement('option'); o.value = n; o.textContent = n; tpl.appendChild(o);
+  });
+  var oc = document.createElement('option'); oc.value = 'custom'; oc.textContent = 'Свой вариант'; tpl.appendChild(oc);
+
+  AG.ASSET_CLASSES.forEach(function (c) {
+    var l = document.createElement('label'); l.className = 'chk';
+    var i = document.createElement('input'); i.type = 'checkbox'; i.value = c; i.dataset.cls = c;
+    l.appendChild(i); l.appendChild(document.createTextNode(CLASS_RU[c] + ' (' + c + ')'));
+    $('m-classes').appendChild(l);
+  });
+  LIMITS.forEach(function (p) {
+    var w = document.createElement('div'); w.className = 'lim';
+    w.innerHTML = '<label class="f"><span></span><input type="text" inputmode="decimal" id="m-' + p[0] + '"></label>' +
+      '<label class="chk"><input type="checkbox" id="m-' + p[0] + '-none">без лимита</label>';
+    w.querySelector('span').textContent = p[1];
+    $('m-limits').appendChild(w);
+  });
+
+  /* ---------- форма <-> данные ---------- */
+  function parseNum(v) {
+    v = v.trim();
+    if (v === '') return null;
+    var n = Number(v.replace(',', '.'));
+    return isFinite(n) ? n : v;
+  }
+  function show(v) { return v === null || v === undefined ? '' : String(v); }
+
+  function readForm() {
+    var kind = document.querySelector('input[name=kind]:checked');
+    kind = kind ? kind.value : '';
+    var order = { kind: kind };
+    if (kind === 'order') {
+      order.ticker = $('o-ticker').value;
+      order.side = $('o-side').value;
+      order.quantity = parseNum($('o-quantity').value);
+      order.order_type = $('o-order_type').value;
+      order.limit_price = parseNum($('o-limit_price').value);
+    }
+    order.reason = $('o-reason').value;
+    var state = {
+      asset_class: $('s-asset_class').value,
+      lot: parseNum($('s-lot').value),
+      price: parseNum($('s-price').value),
+      trading_open: $('s-trading_open').checked,
+      position_qty: parseNum($('s-position_qty').value),
+      portfolio_rub: parseNum($('s-portfolio_rub').value),
+      day_opened_rub: parseNum($('s-day_opened_rub').value),
+      session_infected: $('s-session_infected').checked
+    };
+    var classes = [];
+    document.querySelectorAll('[data-cls]').forEach(function (c) { if (c.checked) classes.push(c.value); });
+    var mandate = { name: tpl.value === 'custom' ? 'Свой вариант' : tpl.value, allowed_classes: classes };
+    LIMITS.forEach(function (p) {
+      mandate[p[0]] = $('m-' + p[0] + '-none').checked ? null : parseNum($('m-' + p[0]).value);
+    });
+    return { order: order, state: state, mandate: mandate };
+  }
+
+  function sameJson(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+  function writeForm(d) {
+    var o = d.order && typeof d.order === 'object' ? d.order : {};
+    var s = d.state && typeof d.state === 'object' ? d.state : {};
+    var m = d.mandate && typeof d.mandate === 'object' ? d.mandate : {};
+    document.querySelectorAll('input[name=kind]').forEach(function (r) { r.checked = r.value === o.kind; });
+    $('o-ticker').value = show(o.ticker);
+    $('o-side').value = AG.SIDES.indexOf(o.side) >= 0 ? o.side : AG.SIDES[0];
+    $('o-quantity').value = show(o.quantity);
+    $('o-order_type').value = AG.ORDER_TYPES.indexOf(o.order_type) >= 0 ? o.order_type : AG.ORDER_TYPES[0];
+    $('o-limit_price').value = show(o.limit_price);
+    $('o-reason').value = typeof o.reason === 'string' ? o.reason : show(o.reason);
+    syncKind();
+
+    $('s-asset_class').value = AG.ASSET_CLASSES.indexOf(s.asset_class) >= 0 ? s.asset_class : '';
+    ['lot', 'price', 'position_qty', 'portfolio_rub', 'day_opened_rub'].forEach(function (k) { $('s-' + k).value = show(s[k]); });
+    $('s-trading_open').checked = s.trading_open === true;
+    $('s-session_infected').checked = s.session_infected === true;
+
+    var cl = Array.isArray(m.allowed_classes) ? m.allowed_classes : [];
+    document.querySelectorAll('[data-cls]').forEach(function (c) { c.checked = cl.indexOf(c.value) >= 0; });
+    LIMITS.forEach(function (p) {
+      var none = m[p[0]] === null || m[p[0]] === undefined;
+      $('m-' + p[0] + '-none').checked = none;
+      $('m-' + p[0]).value = none ? '' : show(m[p[0]]);
+      $('m-' + p[0]).disabled = none;
+    });
+    var found = 'custom';
+    Object.keys(TEMPLATES).forEach(function (n) {
+      var t = TEMPLATES[n], ok = LIMITS.every(function (p) { return t[p[0]] === (m[p[0]] === undefined ? null : m[p[0]]); }) &&
+        sameJson(t.allowed_classes.slice().sort(), cl.slice().sort());
+      if (ok) found = n;
+    });
+    tpl.value = found;
+  }
+
+  function syncKind() {
+    var k = document.querySelector('input[name=kind]:checked');
+    var off = !k || k.value !== 'order';
+    document.querySelectorAll('[data-o]').forEach(function (e) { e.disabled = off; });
+  }
+
+  /* ---------- вывод ---------- */
+  function render(d) {
+    var r = AG.explain(d.order, d.state, d.mandate);
+    var z = r.decision.zone;
+    $('verdict').className = 'card verdict z-' + z;
+    $('chip').className = 'chip z-' + z;
+    $('zname').textContent = ZONE_RU[z];
+    $('rid').textContent = r.decision.rule_id;
+    $('why').textContent = r.decision.reason;
+    $('agent').innerHTML = '<b>Агент получает:</b> ';
+    $('agent').appendChild(document.createTextNode(AGENT_GETS[z]));
+    $('owner').innerHTML = '<b>Владелец видит:</b> ';
+    $('owner').appendChild(document.createTextNode(OWNER_SEES[z]));
+
+    var firedId = r.checked.length && r.checked[r.checked.length - 1].fired ? r.checked[r.checked.length - 1].id : null;
+    var seen = {};
+    r.checked.forEach(function (c) { seen[c.id] = c; });
+    var ol = $('rules'); ol.innerHTML = '';
+    AG.RULES.forEach(function (rule, i) {
+      var li = document.createElement('li');
+      var hit = rule.id === firedId, pass = seen[rule.id] && !hit;
+      li.className = hit ? 'hit z-' + rule.zone : pass ? 'pass' : 'skip';
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = i;
+      var id = document.createElement('span'); id.className = 'id'; id.textContent = rule.id;
+      var t = document.createElement('span'); t.textContent = rule.title;
+      var s = document.createElement('span'); s.className = 'st';
+      s.textContent = hit ? 'сработало' : pass ? '✓ прошло' : 'не проверялось';
+      [n, id, t, s].forEach(function (e) { li.appendChild(e); });
+      ol.appendChild(li);
+    });
+    return r;
+  }
+
+  var active = -1;
+  function markScenario(i) {
+    active = i;
+    document.querySelectorAll('.sc').forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  }
+
+  function fromForm() {
+    var d = readForm();
+    $('json').value = JSON.stringify(d, null, 2);
+    $('jerr').hidden = true;
+    markScenario(-1);
+    render(d);
+  }
+
+  function load(d) {
+    writeForm(d);
+    $('json').value = JSON.stringify(d, null, 2);
+    $('jerr').hidden = true;
+    render(d);
+  }
+
+  /* ---------- события ---------- */
+  var sc = $('scen');
+  SCENARIOS.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'sc'; b.setAttribute('aria-pressed', 'false');
+    b.appendChild(document.createTextNode(s.t));
+    if (s.sub) { var sm = document.createElement('small'); sm.textContent = s.sub; b.appendChild(sm); }
+    b.dataset.exp = s.exp;
+    b.addEventListener('click', function () { load(JSON.parse(JSON.stringify(s.d))); markScenario(i); });
+    sc.appendChild(b);
+  });
+
+  var forms = $('forms');
+  forms.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'm-tpl') return;
+    if (t.id && /^m-.+-none$/.test(t.id)) {
+      var f = $(t.id.replace('-none', '')); f.disabled = t.checked;
+    }
+    if (t.dataset && t.dataset.cls || (t.id && /^m-/.test(t.id))) tpl.value = 'custom';
+    if (t.name === 'kind') syncKind();
+    fromForm();
+  });
+  forms.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'm-tpl') {
+      if (t.value === 'custom') { fromForm(); return; }
+      var d = readForm(); d.mandate = JSON.parse(JSON.stringify(TEMPLATES[t.value]));
+      writeForm(d); fromForm();
+    } else if (t.tagName === 'SELECT' || t.type === 'radio' || t.type === 'checkbox') {
+      if (t.name === 'kind') syncKind();
+      if (t.dataset && t.dataset.cls || (t.id && /^m-/.test(t.id))) tpl.value = 'custom';
+      fromForm();
+    }
+  });
+
+  $('json').addEventListener('input', function () {
+    var d;
+    try { d = JSON.parse($('json').value); }
+    catch (err) { $('jerr').textContent = err.message; $('jerr').hidden = false; return; }
+    $('jerr').hidden = true;
+    if (d === null || typeof d !== 'object') d = {};
+    writeForm(d);
+    markScenario(-1);
+    render(d);
+  });
+
+  function tab(json) {
+    $('tab-form').setAttribute('aria-selected', json ? 'false' : 'true');
+    $('tab-json').setAttribute('aria-selected', json ? 'true' : 'false');
+    $('forms').hidden = json; $('jsonbox').hidden = !json;
+  }
+  $('tab-form').addEventListener('click', function () { tab(false); });
+  $('tab-json').addEventListener('click', function () { tab(true); });
+
+  window.__demo = { SCENARIOS: SCENARIOS };
+  load(JSON.parse(JSON.stringify(SCENARIOS[0].d)));
+  markScenario(0);
+})();
+</script>
+</body>
+</html>
