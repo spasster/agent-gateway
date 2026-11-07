@@ -1,6 +1,6 @@
-/* Зеркало движка зон на JS для демо в браузере.
+/* Зеркало ядра правил на JS для демо в браузере.
    Правила, их порядок и смысл полей те же, что в gateway/engine.py и docs/rules.md.
-   Тест tests/test_js_mirror.py гоняет оба движка по tests/cases.json и требует
+   Тест tests/test_js_mirror.py гоняет оба ядра по tests/cases.json и требует
    одинаковой зоны и правила на каждой строке. Правит человек оба файла сразу. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();

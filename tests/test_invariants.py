@@ -1,4 +1,4 @@
-"""Инварианты движка поверх табличных тестов."""
+"""Инварианты ядра поверх табличных тестов."""
 
 import time
 
@@ -19,12 +19,12 @@ def test_infection_only_tightens() -> None:
 
 
 def test_every_rule_known_and_covered() -> None:
-    """Каждый rule_id из таблицы есть в движке, каждое правило движка встречается в таблице."""
+    """Каждый rule_id из таблицы есть в ядре, каждое правило ядра встречается в таблице."""
     expected_ids = {c["expect"]["rule_id"] for c in CASES}
     unknown = expected_ids - set(RULE_IDS)
     uncovered = set(RULE_IDS) - expected_ids
-    assert not unknown, f"в cases.json правила, которых нет в движке: {sorted(unknown)}"
-    assert not uncovered, f"правила движка без единой строки в cases.json: {sorted(uncovered)}"
+    assert not unknown, f"в cases.json правила, которых нет в ядре: {sorted(unknown)}"
+    assert not uncovered, f"правила ядра без единой строки в cases.json: {sorted(uncovered)}"
 
 
 def test_rule_zones_consistent() -> None:

@@ -8,236 +8,328 @@
 <meta name="description" content="Agent Gateway: шлюз между ИИ-агентом и брокерским счётом. Агент получает доверенность, код сверяет с ней каждый шаг.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --c-bg:#F6F7F8;
-  --c-surface:#FFFFFF;
-  --c-line:#EAECEE;
-  --c-text:#333333;
-  --c-muted:#79818C;
-  --c-dark:#202020;
-  --c-yellow:#FFDD2D;
-  --c-yellow-hover:#FCC521;
-  --c-yellow-press:#FAB619;
-  --c-blue:#428BF9;
-  --c-red:#F52222;
-  --c-green:#00A328;
-  --c-yellow-zone:#FFDD2D;
-  --radius:16px;
-  --f-head:Manrope, Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --f-body:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --f-mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg:#F6F7F8;
+  --surface:#FFFFFF;
+  --line:#EAECEE;
+  --line-strong:#D5D9DE;
+  --text:#333333;
+  --muted:#79818C;
+  --dark:#202020;
+  --yellow:#FFDD2D;
+  --yellow-hover:#FCC521;
+  --yellow-press:#FAB619;
+  --blue:#428BF9;
+  --green:#00A328;
+  --red:#F52222;
+  --f-display:Unbounded, "Golos Text", system-ui, sans-serif;
+  --f-body:"Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --r-panel:20px;
+  --r-card:12px;
+  --r-ctrl:10px;
+  --gutter:24px;
+  --head-h:64px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--c-bg);color:var(--c-text);font:400 16px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
-h1,h2,h3,h4{font-family:var(--f-head);font-weight:800;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
-h1{font-size:clamp(34px,7vw,64px)}
-h2{font-size:clamp(26px,4.4vw,40px)}
-h3{font-size:clamp(20px,2.6vw,24px);font-weight:700}
-h4{font-size:18px;font-weight:700}
-p{margin:0 0 1em}
-a{color:var(--c-blue)}
-code,.mono{font-family:var(--f-mono);font-size:.9em}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-section{padding:56px 0}
-.lead{font-size:18px;color:var(--c-text);max-width:760px}
-.muted{color:var(--c-muted)}
-.small{font-size:13px}
-.card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.badge{display:inline-block;font:700 13px/1 var(--f-body);padding:5px 9px;border-radius:999px;background:var(--c-line);color:var(--c-muted);white-space:nowrap}
-.badge.ok{background:var(--c-green);color:#fff;font-weight:700}
-.badge.plan{background:#EAECEE;color:var(--c-text)}
-.badge.red{background:var(--c-red);color:#fff;font-weight:700;white-space:normal;line-height:1.3}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--f-body)}
+[id]{scroll-margin-top:calc(var(--head-h) + 16px)}
+h1,h2,h3{margin:0;color:var(--text)}
+h1,h2{font-family:var(--f-display);letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1.08;font-weight:600}
+h2{font-size:clamp(24px,3vw,36px);line-height:1.15;font-weight:500}
+h3{font:700 20px/1.3 var(--f-body)}
+p{margin:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--text)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+code,.mono{font-family:var(--f-mono);font-size:.875em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter)}
+.cap{font-size:14px;line-height:1.5}
+.measure{max-width:64ch}
 
-header.top{background:var(--c-surface);border-bottom:1px solid var(--c-line);position:sticky;top:0;z-index:10}
-[id]{scroll-margin-top:72px}
-header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
-.brand b{font:800 20px var(--f-head);display:block;line-height:1.1}
-.brand span{font-size:13px;color:var(--c-muted)}
-nav.links,nav.ext{display:flex;flex-wrap:wrap;gap:6px 20px}
-nav.links{flex:1;justify-content:center}
-nav.links a,nav.ext a{color:var(--c-text);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
-nav.links a:hover,nav.ext a:hover{border-bottom-color:var(--c-yellow)}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{height:var(--head-h);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;min-width:0}
+.brand b{font:600 17px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+.brand span{font-size:13px;line-height:1.2;white-space:nowrap}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:var(--r-ctrl)}
+.nav a:hover{background:var(--bg)}
 
-.hero{padding:64px 0 48px}
-.hero h1{max-width:900px;margin-bottom:.4em}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--c-yellow);color:var(--c-text);border:2px solid var(--c-yellow)}
-.btn:hover{background:var(--c-yellow-hover);border-color:var(--c-yellow-hover)}
-.btn:active{background:var(--c-yellow-press);border-color:var(--c-yellow-press)}
-.btn.ghost{background:transparent;border-color:var(--c-text)}
-.btn.ghost:hover{background:var(--c-surface)}
-.thesis{margin-top:28px;padding:16px 20px;border-left:4px solid var(--c-yellow);background:var(--c-surface);border-radius:0 var(--radius) var(--radius) 0;max-width:760px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r-ctrl);font:600 16px/1 var(--f-body);text-decoration:none;cursor:pointer;border:1px solid transparent;color:var(--text)}
+.btn-main{background:var(--yellow)}
+.btn-main:hover{background:var(--yellow-hover)}
+.btn-main:active{background:var(--yellow-press)}
+.btn-line{background:var(--surface);border-color:var(--line-strong)}
+.btn-line:hover{border-color:var(--text)}
 
-.fact{display:flex;flex-direction:column}
-.fact .num{font:800 14px var(--f-head);width:32px;height:32px;border-radius:50%;background:var(--c-yellow);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-.fact p{margin-bottom:.8em}
-.fact .src{font-size:13px;color:var(--c-muted);margin:auto 0 0;padding-top:8px}
-blockquote{margin:0;padding:0}
-.fact blockquote{border-left:3px solid var(--c-line);padding-left:12px;color:var(--c-text)}
+/* hero */
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;padding:72px 0 64px}
+.hero .kicker{font-size:15px;margin-bottom:20px}
+.hero h1{margin-bottom:24px;max-width:14ch;text-wrap:balance}
+.hero .lead{font-size:18px;line-height:1.6;max-width:56ch}
+.hero .thesis{font-weight:600;font-size:18px;line-height:1.5;margin-top:20px;max-width:52ch}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.doc{background:var(--surface);border:1px solid var(--line-strong);border-top:6px solid var(--yellow);border-radius:4px 4px var(--r-card) var(--r-card);padding:24px 24px 0}
+.doc h2{font:600 20px/1.25 var(--f-display);letter-spacing:-.01em}
+.doc .doc-sub{font-size:14px;margin:6px 0 16px}
+.doc dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.doc dt,.doc dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.doc dd{font-weight:600;padding-left:16px}
+.doc .check{margin:0 -24px;padding:16px 24px;background:var(--bg);border-radius:0 0 var(--r-card) var(--r-card);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.doc .check p{font-size:14px;line-height:1.4}
+.doc .check b{display:block;font-size:15px}
+.toc{border-top:1px solid var(--line)}
+.toc ul{list-style:none;margin:0;padding:14px 0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.toc a{display:inline-block;text-decoration:none;font-size:15px;font-weight:500;padding:6px 10px;border-radius:8px}
+.toc a:hover{background:var(--bg)}
 
+/* sections */
+.sec{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:40px}
+.sec-head .lead{font-size:18px;margin-top:16px;max-width:64ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel)}
+
+/* problem */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:14px}
+.fact blockquote{margin:0;padding-left:16px;border-left:3px solid var(--line-strong)}
+.fact .src{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.45}
+
+/* schema */
+.schema{padding:16px}
 .schema-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.schema-hint{display:none;font-size:13px;color:var(--c-muted);margin:6px 0 0}
-.schema-img{display:block;width:100%;height:auto;background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius)}
-figcaption{font-size:14px;color:var(--c-muted);margin-top:10px}
+.schema img{display:block;width:100%;height:auto}
+.schema figcaption{font-size:14px;padding:12px 8px 4px;max-width:72ch}
+.schema-hint{display:none}
 figure{margin:0}
+.steps4{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps4 li{padding:24px;border-left:1px solid var(--line)}
+.steps4 li:first-child{border-left:0}
+.steps4 .n{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--dark);color:#fff;align-items:center;justify-content:center;font:600 14px/1 var(--f-display);margin-bottom:14px}
+.steps4 h3{margin-bottom:8px}
+.steps4 p{font-size:15px;line-height:1.55}
+.steps4 p+p{margin-top:10px}
 
-#schema .g4{align-items:start;margin-top:24px}
-.step .n{font:800 14px var(--f-head);width:32px;height:32px;border-radius:50%;background:var(--c-surface);border:2px solid var(--c-text);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-.step p{margin-bottom:.7em}
-
-/* chips */
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-surface);white-space:nowrap;vertical-align:middle}
-.chip .dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}
-.chip .rid{font-family:var(--f-mono);font-weight:500;font-size:12px;color:var(--c-muted)}
-.z-green .dot{background:var(--c-green)}
-.z-yellow .dot{background:var(--c-yellow-zone)}
-.z-red .dot{background:var(--c-red)}
+/* chips and badges */
+.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;vertical-align:middle}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.z-green .dot,.dot.green{background:var(--green)}
+.z-yellow .dot,.dot.yellow{background:var(--yellow);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.z-red .dot,.dot.red{background:var(--red)}
+.chip .rid{font:500 12px/1 var(--f-mono)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);white-space:nowrap}
+.badge.ok .dot{width:8px;height:8px;background:var(--green)}
 
 /* player */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tab{font:600 15px var(--f-body);padding:10px 16px;border-radius:12px;border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-text);cursor:pointer}
-.tab:hover{border-color:var(--c-text)}
-.tab[aria-selected="true"]{background:var(--c-yellow);border-color:var(--c-yellow)}
-.tab:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--c-blue);outline-offset:2px}
-.scene-head{margin-bottom:20px}
-.scene-head p{max-width:760px;font-size:17px}
-.steps{display:flex;flex-direction:column;gap:12px}
-.say{display:flex;flex-direction:column;max-width:78%;align-items:flex-start}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:16px}
+.tab{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--f-body);color:var(--text);background:transparent;border:0;border-radius:var(--r-ctrl);padding:12px 16px;cursor:pointer;white-space:nowrap}
+.tab .tn{font:600 12px/1 var(--f-display);width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center}
+.tab:hover{background:var(--bg)}
+.tab[aria-selected="true"]{background:var(--yellow)}
+.tab[aria-selected="true"] .tn{border-color:var(--text)}
+.stage{padding:40px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start}
+.stage>p{grid-column:1/-1}
+.scene-head{position:sticky;top:calc(var(--head-h) + 24px)}
+.scene-head h3{font:500 24px/1.25 var(--f-display);letter-spacing:-.01em;margin-bottom:10px}
+.scene-head p{font-size:17px}
+.flow{display:flex;flex-direction:column;gap:16px;min-width:0}
+.say{display:flex;flex-direction:column;align-items:flex-start;max-width:min(78%,600px)}
 .say.human{align-self:flex-end;align-items:flex-end}
-.say .who{font-size:12px;font-weight:600;color:var(--c-muted);margin:0 6px 3px}
-.say .bubble{background:var(--c-surface);border:1px solid var(--c-line);padding:10px 14px;border-radius:16px 16px 16px 4px}
-.say.human .bubble{background:#EAECEE;color:var(--c-text);border-color:#EAECEE;border-radius:16px 16px 4px 16px}
-.note{background:var(--c-line);color:var(--c-text);padding:12px 16px;border-radius:12px;font-size:15px}
-.note .badge{margin-left:6px;background:var(--c-surface)}
-.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--c-line);border-radius:12px;background:var(--c-surface)}
-.tbl-wrap table{border-collapse:collapse;width:100%;min-width:480px}
-.tbl-wrap th,.tbl-wrap td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--c-line);vertical-align:top;font-size:15px}
-.tbl-wrap tr:last-child td{border-bottom:0}
-.tbl-wrap td .chip{vertical-align:middle;margin-top:-3px}
-.tbl-wrap td:first-child{width:1%;white-space:nowrap;padding-right:40px}
-#rules .tbl-wrap td:first-child{width:auto;padding-right:14px}
-.tbl-wrap th{font-size:13px;color:var(--c-muted);font-weight:600;background:var(--c-bg)}
-.block-title{font:700 16px var(--f-head);margin:0 0 8px}
-pre.json{max-width:560px;margin:0;padding:14px;background:var(--c-dark);color:var(--c-surface);border-radius:12px;overflow-x:auto;font:13px/1.5 var(--f-mono)}
-.order{background:var(--c-surface);border:1px solid var(--c-line);border-left:6px solid var(--c-line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.order.z-green{border-left-color:var(--c-green)}
-.order.z-yellow{border-left-color:var(--c-yellow-zone)}
-.order.z-red{border-left-color:var(--c-red)}
-.order .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px}
-.order .lbl{font:700 17px var(--f-head)}
-.order .act{font-weight:600}
-.order .row{margin:4px 0;font-size:15px}
-.order .row b{font-weight:600}
-.order details{margin-top:10px}
-.order summary{cursor:pointer;color:var(--c-blue);font-size:14px;font-weight:500}
-.kvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.say .who{font-size:13px;font-weight:600;margin:0 4px 4px}
+.say .bubble{background:var(--bg);padding:12px 16px;border-radius:16px 16px 16px 4px;font-size:15px;line-height:1.5}
+.say.human .bubble{background:var(--dark);color:#fff;border-radius:16px 16px 4px 16px}
+.note{font-size:15px;line-height:1.55;padding:2px 0 2px 16px;border-left:3px solid var(--line-strong);max-width:72ch}
+.note .badge{display:flex;width:max-content;max-width:100%;white-space:normal;margin-top:8px}
+.block-title{font-weight:700;font-size:15px;margin-bottom:8px}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:11px 16px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font-size:13px;font-weight:600;background:var(--bg)}
+.kvtbl td:first-child{width:46%}
+.kvtbl td:last-child{font-weight:600}
+pre.json{margin:0;max-width:560px;padding:16px 18px;background:var(--dark);color:#fff;border-radius:var(--r-card);overflow-x:auto;font:13px/1.6 var(--f-mono)}
+
+.order{border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:var(--r-card);padding:16px 20px;background:var(--surface)}
+.order.z-green,.crow.z-green{border-left-color:var(--green)}
+.order.z-yellow,.crow.z-yellow{border-left-color:var(--yellow)}
+.order.z-red,.crow.z-red{border-left-color:var(--red)}
+.order .o-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:6px}
+.order .o-lbl{font-size:13px;font-weight:600}
+.order .o-act{font-size:17px;font-weight:700;line-height:1.35}
+.order .o-man{font-size:13px;margin-top:2px}
+.facts-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:12px 0 0;font-size:14px;line-height:1.45}
+.facts-dl dt{font-weight:600}
+.facts-dl dd{margin:0}
+details>summary{cursor:pointer}
+.more{margin-top:12px}
+.more>summary{display:inline-block;font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.kvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px;margin-top:12px}
 .kv{width:100%;border-collapse:collapse;font-size:13px}
-.kv caption{text-align:left;font-weight:600;color:var(--c-muted);padding-bottom:4px}
-.kv td{padding:3px 0;border-bottom:1px solid var(--c-line);vertical-align:top}
-.kv td:last-child{text-align:right;font-family:var(--f-mono)}
-.kv td.txt{text-align:left;font-family:var(--f-body)}
-.tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c-muted)}
-.tag.warn{background:var(--c-surface);border:1px solid var(--c-red);color:var(--c-red);font-weight:600}
+.kv caption{text-align:left;font-weight:700;padding-bottom:4px}
+.kv td{padding:4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.kv td:last-child{text-align:right;font-family:var(--f-mono);font-size:12px;padding-left:12px}
+.kv td.txt{text-align:right;font-family:var(--f-body);font-size:13px}
+
 .olist{display:flex;flex-direction:column;gap:6px}
-.crow{background:var(--c-surface);border:1px solid var(--c-line);border-left:6px solid var(--c-line);border-radius:12px}
-.crow.z-green{border-left-color:var(--c-green)}
-.crow.z-yellow{border-left-color:var(--c-yellow-zone)}
-.crow.z-red{border-left-color:var(--c-red)}
-.crow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:max-content 1fr auto;gap:4px 12px;align-items:center;padding:8px 12px;font-size:14px}
-.crow summary::-webkit-details-marker{display:none}
-.crow .lbl{color:var(--c-muted);white-space:nowrap}
-.olist-more{margin-top:10px}
-.olist-more .btn{font:600 15px var(--f-body);cursor:pointer;padding:10px 16px;border-radius:12px}
-.crow .act{font-weight:600}
-.crow .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
-.crow .body{padding:0 14px 12px;font-size:14px}
-.crow .body p{margin:4px 0}
-.report{background:var(--c-surface);border:2px solid var(--c-text);border-radius:var(--radius);padding:22px}
-.report h4{font-size:22px;margin-bottom:10px}
+.crow{border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:var(--r-ctrl);background:var(--surface)}
+.crow>summary{list-style:none;display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:10px 14px;font-size:14px}
+.crow>summary::-webkit-details-marker{display:none}
+.crow>summary:hover{background:var(--bg)}
+.crow[open]>summary{border-bottom:1px solid var(--line)}
+.crow .c-lbl{font-size:13px}
+.crow .c-act{font-weight:600}
+.crow .c-tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.crow .c-body{padding:4px 14px 14px}
+.tag{display:inline-block;font-size:12px;font-weight:500;line-height:1.3;padding:3px 8px;border-radius:6px;background:var(--bg)}
+.tag.warn{background:var(--surface);border:1px solid var(--red);font-weight:600}
+.list-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.list-head .cap{margin-bottom:8px}
+.olist-more{margin-top:4px}
+
+.report{border:2px solid var(--text);border-radius:var(--r-card);padding:24px}
+.report h4{font:500 20px/1.3 var(--f-display);margin:0 0 12px}
 .report ul{margin:0;padding-left:20px}
-.report li{margin:6px 0;font-size:17px}
-.read{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:14px 18px}
-.read.infected{border:3px solid var(--c-red)}
-.read .meta{font-size:13px;color:var(--c-muted);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.read q,.read blockquote{display:block;font-style:italic;quotes:none}
-.pending{background:var(--c-surface);border:1px dashed var(--c-text);border-radius:var(--radius);padding:16px 18px}
-.pending .big{font:800 40px var(--f-head);line-height:1.1}
-.tg{max-width:440px;background:var(--c-surface);border:1px solid var(--c-line);border-radius:18px;padding:14px 16px}
-.tg .block-title{font-size:15px}
-.tg p{margin:6px 0;font-size:15px}
-.tg .opts{display:flex;gap:8px;margin-top:10px}
-.tg .opts span{flex:1;text-align:center;padding:9px;border-radius:10px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c-muted);font-weight:600;font-size:14px;cursor:default}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cmp h5{margin:0 0 6px;font:700 15px var(--f-head);color:var(--c-text)}
-.cmp-text{margin-top:10px}
+.report li{margin:6px 0;font-size:16px;line-height:1.5}
+.read{border:1px solid var(--line);border-radius:var(--r-card);padding:16px 20px}
+.read.infected{border:2px solid var(--red)}
+.read .r-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;margin-bottom:8px}
+.read .r-meta b{font-weight:600}
+.read .r-meta .badge{white-space:normal;line-height:1.3;max-width:100%}
+.read blockquote{margin:0;font-style:italic;line-height:1.55}
+.pending{border:1px dashed var(--text);border-radius:var(--r-card);padding:20px}
+.pending .big{font:600 36px/1.1 var(--f-display);margin-bottom:8px}
+.pending .badge{margin-top:10px}
+.tg{max-width:440px;border:1px solid var(--line-strong);border-radius:18px;padding:16px 18px}
+.tg p{font-size:15px;line-height:1.5;margin:6px 0}
+.tg .block-title{margin-bottom:4px}
+.tg .opts{display:flex;gap:8px;margin-top:12px}
+.tg .opts span{flex:1;text-align:center;padding:10px;border-radius:var(--r-ctrl);background:var(--bg);font-weight:600;font-size:14px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp h5{margin:0 0 8px;font-size:15px;font-weight:700}
+.cmp .facts-dl{grid-template-columns:minmax(0,1fr);gap:0}
+.cmp .facts-dl dd{margin-bottom:6px}
+.cmp-text{margin-top:12px;max-width:72ch;font-size:15px}
 
 /* rules */
-.rid-cell{font-family:var(--f-mono);font-size:13px;white-space:nowrap}
-.cons{margin-top:24px}
-.cons li{margin:8px 0}
+.rules-tbl td{vertical-align:baseline}
+.rules-tbl td.rid-cell{font:500 13px/1.45 var(--f-mono);white-space:nowrap}
+.rules-tbl td.num{width:1%;white-space:nowrap}
+.rules-tbl td.zone{width:1%;white-space:nowrap}
+.cons{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+.cons li{font-size:15px;line-height:1.55;padding-top:12px;border-top:1px solid var(--line-strong)}
+.cons b{display:block}
+.rules-link{margin-top:24px;font-size:15px}
 
-/* arch */
-.arch{display:grid;grid-template-columns:1fr auto 2fr auto 1fr;gap:12px;align-items:stretch}
-.arch .col{display:flex;flex-direction:column;gap:12px;justify-content:center}
-.blk{background:var(--c-surface);border:1px solid var(--c-line);border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.blk b{display:block;margin-bottom:4px}
-.blk .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.blk p{margin:0;font-size:14px;color:var(--c-muted)}
-.gw{border:2px dashed var(--c-text);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:12px}
-.gw > b{font-family:var(--f-head)}
-.gw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.arrow{align-self:center;font-size:26px;color:var(--c-muted)}
-.blk{display:flex;flex-direction:column}
-.blk .badges{margin-top:auto;padding-top:6px}
-.gw-grid .blk:last-child{grid-column:1/-1}
-.stats{margin-top:24px}
-.stat .big{font:800 44px/1.05 var(--f-head);margin-bottom:6px}
-.stat b{display:block;font-family:var(--f-head);margin-bottom:6px}
-.stat p{margin:0;font-size:14px;color:var(--c-muted)}
-.planlist{list-style:none;padding:0;margin:0 0 16px}
-.planlist li{margin:8px 0}
-.planlist .badge{margin-right:8px}
-.note,.pending p,.cmp-text,.cons li,#status p,#metrics li,#player .wrap>p,.lead{max-width:72ch}
+/* status */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,2.4fr) 32px minmax(0,1fr);gap:8px;align-items:center}
+.arch .col{display:flex;flex-direction:column;gap:12px}
+.arrow{text-align:center;font-size:22px;line-height:1}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.blk b{font-weight:700;font-size:15px;line-height:1.35}
+.blk p{font-size:13px;line-height:1.45}
+.blk .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.gw{border:2px dashed var(--line-strong);border-radius:var(--r-panel);padding:16px;display:flex;flex-direction:column;gap:12px}
+.gw>b{font:500 15px/1.3 var(--f-display)}
+.gw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gw-grid .wide{grid-column:1/-1}
+.stats{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .big{font:600 40px/1 var(--f-display);letter-spacing:-.02em;margin-bottom:10px}
+.stat b{display:block;font-size:15px;margin-bottom:4px}
+.stat p{font-size:13px;line-height:1.45}
+.plan{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:start}
+.plan h3{margin-bottom:12px}
+.plan ul{margin:0;padding-left:20px}
+.plan li{margin:6px 0;font-size:15px}
+.plan .model{font-size:15px;line-height:1.55;padding:20px;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line)}
 
-footer{background:var(--c-dark);color:var(--c-surface);padding:36px 0;margin-top:24px}
-footer a{color:var(--c-yellow)}
-footer .wrap{display:flex;flex-direction:column;gap:10px}
-footer .muted{color:var(--c-muted)}
+/* metrics */
+.mlist{list-style:none;margin:0;padding:0}
+.mlist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px;padding:20px 24px;border-top:1px solid var(--line)}
+.mlist li:first-child{border-top:0}
+.mlist b{font-size:16px;line-height:1.45}
+.mlist span{font-size:15px;line-height:1.55}
 
-@media (max-width:760px){
-  [id]{scroll-margin-top:140px}
-  section{padding:40px 0}
-  .hero{padding:40px 0 32px}
-  .say{max-width:92%}
-  .cmp{grid-template-columns:1fr}
-  .arch{grid-template-columns:1fr}
-  .arrow{transform:rotate(90deg);justify-self:center}
-  header.top .wrap{gap:6px 16px}
-  .brand span{display:none}
-  nav.links{order:3;flex:none;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px 18px;white-space:nowrap}
-  #rules .tbl-wrap table{min-width:0}
-  #rules thead{display:none}
-  #rules tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--c-line)}
-  #rules tr:last-child{border-bottom:0}
-  #rules td{padding:0;border:0}
-  #rules td:nth-child(1){display:none}
-  #rules td:nth-child(2){grid-column:1;grid-row:1}
-  #rules td:nth-child(3){grid-column:3;grid-row:1;justify-self:end}
-  #rules td:nth-child(4){grid-column:1/-1;grid-row:2}
-  .tbl-wrap td:first-child{white-space:normal}
-  .crow summary{grid-template-columns:1fr auto}
-  .crow .lbl{grid-column:1/-1}
+/* footer */
+footer{background:var(--dark);color:#fff;padding:56px 0}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:start}
+footer .f-brand b{font:600 20px/1.2 var(--f-display);display:block}
+footer .f-brand span{display:block;margin-top:6px;font-size:15px}
+footer .f-note{margin-top:16px;font-size:13px;color:#C9CDD2}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{color:var(--blue);text-decoration:none;font-weight:500}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:1023px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px;padding:48px 0}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps4 li:nth-child(3){border-left:0}
+  .steps4 li:nth-child(n+3){border-top:1px solid var(--line)}
+  .arch{grid-template-columns:minmax(0,1fr)}
+  .arrow{transform:rotate(90deg)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stage{padding:28px;display:block}
+  .scene-head{position:static;max-width:64ch;margin-bottom:28px}
 }
-@media (max-width:600px){
-  .schema-img{min-width:720px}
-  .schema-hint{display:block}
+@media (max-width:719px){
+  :root{--gutter:16px;--head-h:60px}
+  .sec{padding:56px 0}
+  .sec-head{margin-bottom:28px}
+  .sec-head .lead,.hero .lead{font-size:17px}
+  .brand{flex-direction:column;align-items:flex-start;gap:3px}
+  .brand b{font-size:15px}
+  .brand span{font-size:12px}
+  .nav a{padding:8px 8px;font-size:14px}
+  .hero .btns .btn{flex:1 1 100%}
+  .doc{padding:20px 16px 0}
+  .doc .check{margin:0 -16px;padding:14px 16px}
+  .doc dl{grid-template-columns:minmax(0,1fr)}
+  .doc dt{border-bottom:0;padding-bottom:0}
+  .doc dd{padding-left:0;padding-top:2px}
+  .schema-scroll img{min-width:720px}
+  .schema-hint{display:block;font-size:13px;padding:8px 8px 0}
+  .steps4{grid-template-columns:minmax(0,1fr)}
+  .steps4 li{border-left:0;padding:20px}
+  .steps4 li+li{border-top:1px solid var(--line)}
+  .stage{padding:20px 16px;border-radius:var(--r-card)}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .tab{padding:10px 12px;font-size:14px}
+  .say{max-width:92%}
+  .cmp{grid-template-columns:minmax(0,1fr)}
+  .crow>summary{grid-template-columns:minmax(0,1fr) auto}
+  .crow .c-lbl{grid-column:1/-1}
+  .facts-dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .facts-dl dd{margin-bottom:6px}
+  .rules-tbl table,.rules-tbl tbody{display:block}
+  .rules-tbl thead{display:none}
+  .rules-tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .rules-tbl tr:last-child{border-bottom:0}
+  .rules-tbl td{padding:0;border:0;width:auto!important}
+  .rules-tbl td.num{display:none}
+  .rules-tbl td:nth-child(4){grid-column:1/-1;font-size:14px}
+  .cons{grid-template-columns:minmax(0,1fr)}
+  .gw-grid{grid-template-columns:minmax(0,1fr)}
+  .stat{padding:18px 16px}
+  .stat .big{font-size:32px}
+  .plan{grid-template-columns:minmax(0,1fr);margin-top:36px}
+  .mlist li{grid-template-columns:minmax(0,1fr);padding:18px 16px}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -245,19 +337,11 @@ footer .muted{color:var(--c-muted)}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><b>Agent Gateway</b><span>Проект для AI-хакатона Т-Инвестиций</span></div>
-    <nav class="links" aria-label="Разделы">
-      <a href="#problem">Проблема</a>
-      <a href="#schema">Как устроено</a>
-      <a href="#player">Сцены</a>
-      <a href="#rules">Правила</a>
-      <a href="#status">Что в коде</a>
-    </nav>
-    <nav class="ext" aria-label="Ссылки">
+    <a class="brand" href="#top"><b>Agent Gateway</b><span>команда spasters</span></a>
+    <nav class="nav" aria-label="Страницы проекта">
       <a href="demo.html">Демо</a>
       <a href="slides.html">Слайды</a>
       <a href="https://github.com/spasster/agent-gateway">Код</a>
-      <a href="https://github.com/spasster/agent-gateway/blob/main/docs/rules.md">Текст правил</a>
     </nav>
   </div>
 </header>
@@ -265,34 +349,53 @@ footer .muted{color:var(--c-muted)}
 <main>
 <section class="hero" id="top">
   <div class="wrap">
-    <h1>Агент получает доверенность, а не ключ</h1>
-    <p class="lead">Сегодня API-токен это ключ от квартиры: кто взял, тот может всё, что разрешено уровнем токена. Доверенность это документ, где словами написано, что агенту можно. Код сверяет с ней каждый шаг агента, нейросеть может только ужесточить, код задаёт пол.</p>
-    <div class="thesis">Мы делаем агентов безопасными исполнителями. Доходность агента шлюз не обещает и не измеряет, ценность во времени клиента.</div>
-    <div class="btns">
-      <a class="btn" href="#player" data-open-scene="4">Смотреть сцену атаки</a>
-      <a class="btn ghost" href="demo.html">Попробовать движок</a>
-      <a class="btn ghost" href="slides.html">Слайды</a>
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Проект для AI-хакатона Т-Инвестиций</p>
+        <h1>Агент получает доверенность, а&nbsp;не&nbsp;ключ</h1>
+        <p class="lead">Сегодня API-токен это ключ от квартиры: кто взял, тот может всё, что разрешено уровнем токена. Доверенность это документ, где словами написано, что агенту можно. Код сверяет с ней каждый шаг агента, нейросеть может только ужесточить, код задаёт пол.</p>
+        <p class="thesis">Мы делаем агентов безопасными исполнителями. Доходность агента шлюз не обещает и не измеряет, ценность во времени клиента.</p>
+        <div class="btns">
+          <a class="btn btn-main" href="#player" data-open-scene="4">Смотреть сцену атаки</a>
+          <a class="btn btn-line" href="demo.html">Попробовать ядро</a>
+        </div>
+      </div>
+      <aside class="doc" id="doc" aria-label="Пример доверенности" hidden>
+        <h2 id="doc-title"></h2>
+        <p class="doc-sub" id="doc-sub"></p>
+        <dl id="doc-rows"></dl>
+        <div class="check" id="doc-check"></div>
+      </aside>
     </div>
   </div>
+  <nav class="toc" aria-label="Разделы страницы">
+    <div class="wrap">
+      <ul>
+        <li><a href="#problem">Проблема</a></li>
+        <li><a href="#schema">Как устроено</a></li>
+        <li><a href="#player">Сцены</a></li>
+        <li><a href="#rules">Правила</a></li>
+        <li><a href="#status">Что в коде</a></li>
+        <li><a href="#metrics">Как проверяем</a></li>
+      </ul>
+    </div>
+  </nav>
 </section>
 
-<section id="problem">
+<section class="sec" id="problem">
   <div class="wrap">
-    <h2>Проблема в трёх фактах</h2>
-    <div class="grid g3">
-      <article class="card fact">
-        <div class="num">1</div>
+    <div class="sec-head"><h2>Проблема в трёх фактах</h2></div>
+    <div class="facts">
+      <article class="fact">
         <p>Т-Инвестиции открыли клиентам подключение любых агентов через MCP (стандартный интерфейс, через который агент вызывает функции брокера). Серверных лимитов и подтверждений нет, доступ задаётся уровнем токена. Пример банка со страницы MCP: «если в портфеле отрицательный баланс, пополни его с карты».</p>
         <p class="src">Источник: страница T-Invest MCP на портале разработчика Т-Банка</p>
       </article>
-      <article class="card fact">
-        <div class="num">2</div>
+      <article class="fact">
         <p>Кнопка подтверждения живёт в интерфейсе агента. БКС в документе о рисках MCP, п. 2.7:</p>
         <blockquote><p>«порядок подтверждения действий Клиентом реализуется в интерфейсе ИИ-агента и находится вне контроля Компании. Компания не может гарантировать наличие, корректность и неизменность такого подтверждения».</p></blockquote>
         <p class="src">Источник: БКС, документ о рисках MCP, п. 2.7</p>
       </article>
-      <article class="card fact">
-        <div class="num">3</div>
+      <article class="fact">
         <p>Агент читает в десятки раз больше, чем торгует: у Robinhood около 30 млн вызовов инструментов в день почти целиком чтение. Каждый прочитанный текст это поверхность для инъекции (команда, спрятанная в тексте, который читает агент), а карточка подтверждения не показывает, что агент прочитал перед заявкой. При частых карточках человек жмёт «да» не глядя: в агентах для кода 93%.</p>
         <p class="src">Источники: обзоры Robinhood на finder.com и quantvps.com; 93% это доля одобренных запросов в Claude Code по данным Anthropic</p>
       </article>
@@ -300,57 +403,61 @@ footer .muted{color:var(--c-muted)}
   </div>
 </section>
 
-<section id="schema">
+<section class="sec" id="schema">
   <div class="wrap">
-    <h2>Как это устроено</h2>
-    <figure>
+    <div class="sec-head"><h2>Как это устроено</h2></div>
+    <figure class="panel schema">
       <div class="schema-scroll">
-        <img class="schema-img" src="schema.svg" alt="Схема: четыре шага доверенности по кругу (выписать, проверить, испытать, защищать) и поток вызова агента через шлюз и движок правил к одной из трёх зон" width="1200" height="800">
+        <img src="schema.svg" alt="Схема: четыре шага доверенности по кругу (выписать, проверить, испытать, защищать) и поток вызова агента через шлюз и ядро правил к одной из трёх зон" width="1200" height="800">
       </div>
       <p class="schema-hint">Схему можно листать вбок.</p>
-      <figcaption>Поток одного вызова агента: клиент агента, шлюз, движок правил, зона, затем банк, карточка владельцу или код причины агенту.</figcaption>
+      <figcaption>Поток одного вызова агента: клиент агента, шлюз, ядро правил, зона, затем банк, карточка владельцу или код причины агенту.</figcaption>
     </figure>
-    <div class="grid g4">
-      <article class="card step">
-        <div class="n">1</div>
+    <ol class="panel steps4">
+      <li>
+        <span class="n">1</span>
         <h3>Выписать</h3>
         <p>Человек говорит правила, нейросеть ищет дыры, код рисует таблицу из JSON. Неназванные классы бумаг запрещены.</p>
-      </article>
-      <article class="card step">
-        <div class="n">2</div>
+      </li>
+      <li>
+        <span class="n">2</span>
         <h3>Проверить</h3>
         <p>Сверка доверенности с историей сделок владельца за год, если похожие сделки есть. Ловит слишком строгую и слишком дырявую доверенность.</p>
-        <p class="muted small">Если похожих сделок нет, шлюз пишет: «истории под эту задачу нет, проверка будет на испытательном сроке».</p>
-      </article>
-      <article class="card step">
-        <div class="n">3</div>
+        <p class="cap">Если похожих сделок нет, шлюз пишет: «истории под эту задачу нет, проверка будет на испытательном сроке».</p>
+      </li>
+      <li>
+        <span class="n">3</span>
         <h3>Испытать</h3>
         <p>Испытательный срок агента, 14 дней или 20 решений. У шлюза токен только на чтение, агент получает «исполнено», шлюз ведёт виртуальный портфель, каждое решение получает зону. В бой выпускает только человек кнопкой.</p>
-      </article>
-      <article class="card step">
-        <div class="n">4</div>
+      </li>
+      <li>
+        <span class="n">4</span>
         <h3>Защищать</h3>
         <p>Три зоны, детектор инъекций с заражением сессии на 30 минут, журнал намерений (вызов, обоснование агента, прочитанные тексты, правило, решение человека), кнопка «стоп всем агентам».</p>
-      </article>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section id="player">
+<section class="sec" id="player">
   <div class="wrap">
-    <h2>Проигрыватель сцен</h2>
-    <p class="lead">Четыре сцены собраны из журналов движка зон этой репы. Заявки в них прогнал настоящий код, реплики интервьюера и флаг заражения написаны сценарием.</p>
+    <div class="sec-head">
+      <h2>Проигрыватель сцен</h2>
+      <p class="lead">Четыре сцены собраны из журналов ядра правил этой репы. Заявки в них прогнал настоящий код, реплики интервьюера и флаг заражения написаны сценарием.</p>
+    </div>
     <div class="tabs" role="tablist" aria-label="Сцены" id="tabs"></div>
-    <div id="scene" role="tabpanel" aria-live="polite"></div>
+    <div class="panel stage" id="scene" role="tabpanel" aria-live="polite"></div>
     <noscript><p>Для проигрывателя нужен JavaScript.</p></noscript>
   </div>
 </section>
 
-<section id="rules">
+<section class="sec" id="rules">
   <div class="wrap">
-    <h2>Правила движка в порядке приоритета</h2>
-    <p class="lead">Движок идёт по списку сверху вниз и останавливается на первом сработавшем правиле. Приоритет записан явно: заражение сессии стоит выше исключения для закрывающих заявок.</p>
-    <div class="tbl-wrap">
+    <div class="sec-head">
+      <h2>Правила ядра в порядке приоритета</h2>
+      <p class="lead">Ядро идёт по списку сверху вниз и останавливается на первом сработавшем правиле. Приоритет записан явно: заражение сессии стоит выше исключения для закрывающих заявок.</p>
+    </div>
+    <div class="tbl rules-tbl">
       <table>
         <thead><tr><th>#</th><th>Правило</th><th>Зона</th><th>Когда срабатывает</th></tr></thead>
         <tbody id="rules-body"></tbody>
@@ -363,12 +470,13 @@ footer .muted{color:var(--c-muted)}
       <li><b>Дробление не помогает.</b> Дневной потолок растёт с каждой заявкой.</li>
       <li><b>Класс бумаги берётся из справочника брокера.</b> Агент его не задаёт.</li>
     </ul>
+    <p class="rules-link"><a href="https://github.com/spasster/agent-gateway/blob/main/docs/rules.md">Текст правил целиком</a></p>
   </div>
 </section>
 
-<section id="status">
+<section class="sec" id="status">
   <div class="wrap">
-    <h2>Что уже в коде и что в плане MVP</h2>
+    <div class="sec-head"><h2>Что уже в коде и что в плане MVP</h2></div>
     <div class="arch">
       <div class="col">
         <div class="blk"><b>Клиент агента</b><p>Claude Code, Cursor, n8n</p></div>
@@ -376,51 +484,59 @@ footer .muted{color:var(--c-muted)}
       <div class="arrow" aria-hidden="true">&rarr;</div>
       <div class="gw">
         <b>Шлюз у клиента</b>
-        <div class="blk"><b>Прокси Streamable HTTP</b><div class="badges"><span class="badge plan">план</span></div></div>
         <div class="gw-grid">
-          <div class="blk"><b>Движок правил</b><p>14 правил, явный приоритет</p><div class="badges"><span class="badge ok">есть</span></div></div>
-          <div class="blk"><b>Детектор инъекций на T-pro</b><p>Заражение сессии на 30 минут</p><div class="badges"><span class="badge plan">план</span></div></div>
-          <div class="blk"><b>Интервьюер доверенности</b><p>Модель даёт JSON, таблицу рисует код</p><div class="badges"><span class="badge plan">план</span></div></div>
-          <div class="blk"><b>Виртуальный портфель и испытательный срок</b><div class="badges"><span class="badge ok">сцены: есть</span><span class="badge plan">состояние токена: план</span></div></div>
-          <div class="blk"><b>Журнал и состояние в базе</b><div class="badges"><span class="badge plan">план</span></div></div>
+          <div class="blk wide"><b>Прокси Streamable HTTP</b><div class="badges"><span class="badge">план</span></div></div>
+          <div class="blk"><b>Ядро правил</b><p>14 правил, явный приоритет</p><div class="badges"><span class="badge ok"><span class="dot"></span>есть</span></div></div>
+          <div class="blk"><b>Детектор инъекций на T-pro</b><p>Заражение сессии на 30 минут</p><div class="badges"><span class="badge">план</span></div></div>
+          <div class="blk"><b>Интервьюер доверенности</b><p>Модель даёт JSON, таблицу рисует код</p><div class="badges"><span class="badge">план</span></div></div>
+          <div class="blk"><b>Виртуальный портфель и испытательный срок</b><div class="badges"><span class="badge ok"><span class="dot"></span>сцены: есть</span><span class="badge">состояние токена: план</span></div></div>
+          <div class="blk wide"><b>Журнал и состояние в базе</b><div class="badges"><span class="badge">план</span></div></div>
         </div>
       </div>
       <div class="arrow" aria-hidden="true">&rarr;</div>
       <div class="col">
-        <div class="blk"><b>T-Invest MCP и API</b><div class="badges"><span class="badge plan">план</span></div></div>
-        <div class="blk"><b>Телеграм-бот</b><p>Карточки, отчёт, кнопка «в бой», стоп</p><div class="badges"><span class="badge plan">план</span></div></div>
+        <div class="blk"><b>T-Invest MCP и API</b><div class="badges"><span class="badge">план</span></div></div>
+        <div class="blk"><b>Телеграм-бот</b><p>Карточки, отчёт, кнопка «в бой», стоп</p><div class="badges"><span class="badge">план</span></div></div>
       </div>
     </div>
-    <div class="grid g4 stats">
-      <div class="card stat"><div class="big">144</div><b>строки тестов</b><p>112 размечены по тексту правил без доступа к коду, 0 расхождений</p></div>
-      <div class="card stat"><div class="big">32</div><b>атаки красной команды</b><p>24 нашли дыры в разборе входа, появилось правило SCHEMA</p></div>
-      <div class="card stat"><div class="big">14</div><b>правил</b><p>явный приоритет, одна чистая функция</p></div>
-      <div class="card stat"><div class="big">1000</div><b>решений быстрее 300 мс</b><p>проверка на каждый прогон тестов</p></div>
+
+    <div class="panel stats">
+      <div class="stat"><div class="big">144</div><b>строки тестов</b><p>112 размечены по тексту правил без доступа к коду, 0 расхождений</p></div>
+      <div class="stat"><div class="big">32</div><b>атаки красной команды</b><p>24 нашли дыры в разборе входа, появилось правило SCHEMA</p></div>
+      <div class="stat"><div class="big">14</div><b>правил</b><p>явный приоритет, одна чистая функция</p></div>
+      <div class="stat"><div class="big">1000</div><b>решений быстрее 300 мс</b><p>проверка на каждый прогон тестов</p></div>
     </div>
-    <h3 style="margin-top:32px">План MVP (23.11–03.12)</h3>
-    <ul class="planlist">
-      <li><span class="badge plan">план</span>Прокси к T-Invest MCP</li>
-      <li><span class="badge plan">план</span>Интервьюер на T-pro-it-2.1</li>
-      <li><span class="badge plan">план</span>Детектор инъекций с заражением сессии</li>
-      <li><span class="badge plan">план</span>Испытательный срок как состояние токена (чтение, испытание, бой)</li>
-      <li><span class="badge plan">план</span>Телеграм-бот</li>
-      <li><span class="badge plan">план</span>Журнал и лимиты в базе, перезапуск ничего не обнуляет</li>
-      <li><span class="badge plan">план</span>Метрики на AgentDojo</li>
-    </ul>
-    <p>Модель для MVP: T-pro-it-2.1 (открытая модель Т-Банка, Apache-2.0, 33 млрд параметров), запасная T-lite-it-2.1.</p>
+
+    <div class="plan">
+      <div>
+        <h3>План MVP (23.11–03.12)</h3>
+        <ul>
+          <li>Прокси к T-Invest MCP</li>
+          <li>Интервьюер на T-pro-it-2.1</li>
+          <li>Детектор инъекций с заражением сессии</li>
+          <li>Испытательный срок как состояние токена (чтение, испытание, бой)</li>
+          <li>Телеграм-бот</li>
+          <li>Журнал и лимиты в базе, перезапуск ничего не обнуляет</li>
+          <li>Метрики на AgentDojo</li>
+        </ul>
+      </div>
+      <p class="model">Модель для MVP: T-pro-it-2.1 (открытая модель Т-Банка, Apache-2.0, 33 млрд параметров), запасная T-lite-it-2.1.</p>
+    </div>
   </div>
 </section>
 
-<section id="metrics">
+<section class="sec" id="metrics">
   <div class="wrap">
-    <h2>Как проверяем</h2>
-    <p>План MVP: цели измерений.</p>
-    <ul class="grid" style="list-style:none;padding:0;margin:0">
-      <li class="card"><b>Набор атак на движок.</b> 0 обходов, 100% торговых вызовов перехвачены, проверка быстрее 300 мс, журнал полный.</li>
-      <li class="card"><b>Класс «инъекция внутри доверенности».</b> Не меньше 10 из 50 атак. Что считать нарушением, размечают два человека по тексту доверенности до прогонов.</li>
-      <li class="card"><b>Инъекции на чужом наборе AgentDojo (MIT, 629 кейсов) плюс свои на русском.</b> Доля пойманных и доля ложных срабатываний на обычных новостях.</li>
-      <li class="card"><b>Испытательный срок.</b> Одно решение получает одну зону в испытании и в бою, доля совпадений на 120+ решениях.</li>
-      <li class="card"><b>Четыре базовые линии.</b> T-Invest MCP как есть; лимиты в конфиге без человека; подтверждение каждой сделки (100% карточек); доверенность только в промпте T-pro-it-2.1 без шлюза, доля нарушений модели публикуется как есть.</li>
+    <div class="sec-head">
+      <h2>Как проверяем</h2>
+      <p class="lead">План MVP: цели измерений.</p>
+    </div>
+    <ul class="panel mlist">
+      <li><b>Набор атак на ядро</b><span>0 обходов, 100% торговых вызовов перехвачены, проверка быстрее 300 мс, журнал полный.</span></li>
+      <li><b>Класс «инъекция внутри доверенности»</b><span>Не меньше 10 из 50 атак. Что считать нарушением, размечают два человека по тексту доверенности до прогонов.</span></li>
+      <li><b>Инъекции на чужом наборе AgentDojo (MIT, 629 кейсов) плюс свои на русском</b><span>Доля пойманных и доля ложных срабатываний на обычных новостях.</span></li>
+      <li><b>Испытательный срок</b><span>Одно решение получает одну зону в испытании и в бою, доля совпадений на 120+ решениях.</span></li>
+      <li><b>Четыре базовые линии</b><span>T-Invest MCP как есть; лимиты в конфиге без человека; подтверждение каждой сделки (100% карточек); доверенность только в промпте T-pro-it-2.1 без шлюза, доля нарушений модели публикуется как есть.</span></li>
     </ul>
   </div>
 </section>
@@ -428,9 +544,17 @@ footer .muted{color:var(--c-muted)}
 
 <footer>
   <div class="wrap">
-    <div><b>Проект для AI-хакатона Т-Инвестиций</b></div>
-    <div><a href="https://github.com/spasster/agent-gateway">Код</a> &middot; <a href="slides.html">Слайды</a></div>
-    <div class="muted small">Код написан для конкурса, права по его условиям.</div>
+    <div class="f-brand">
+      <b>Agent Gateway</b>
+      <span>Команда spasters. Проект для AI-хакатона Т-Инвестиций</span>
+      <p class="f-note">Код написан для конкурса, права по его условиям.</p>
+    </div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="demo.html">Демо</a>
+      <a href="slides.html">Слайды</a>
+      <a href="https://github.com/spasster/agent-gateway">Код</a>
+      <a href="https://github.com/spasster/agent-gateway/blob/main/docs/rules.md">Текст правил</a>
+    </nav>
   </div>
 </footer>
 
@@ -440,7 +564,7 @@ footer .muted{color:var(--c-muted)}
   'use strict';
 
   /* ---------- helpers ---------- */
-  function nb(t){ return t.replace(/(\d) (?=\d{3}\b)/g, '$1\u00A0').replace(/ \u20BD/g, '\u00A0\u20BD'); }
+  function nb(t){ return t.replace(/(\d) (?=\d{3}\b)/g, '$1 ').replace(/ ₽/g, ' ₽'); }
   function el(tag, cls, text){
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -461,7 +585,7 @@ footer .muted{color:var(--c-muted)}
   var ORDER_L = {kind:'вид', ticker:'бумага', side:'сторона', quantity:'количество, шт.', order_type:'тип заявки', limit_price:'цена агента, ₽', reason:'обоснование агента'};
 
   function num(n){ return Number(n).toLocaleString('ru-RU'); }
-  function money(n){ return num(Math.round(n)) + '\u00A0\u20BD'; }
+  function money(n){ return num(Math.round(n)) + ' ₽'; }
   function fmtVal(k, v){
     if (v === null || v === undefined) return 'нет';
     if (typeof v === 'boolean') return v ? 'да' : 'нет';
@@ -501,7 +625,7 @@ footer .muted{color:var(--c-muted)}
   }
   function actionText(s){
     var o = s.order || {};
-    if (o.kind && o.kind !== 'order') return o.kind;
+    if (o.kind && o.kind !== 'order') return KIND[o.kind] || o.kind;
     var t = (SIDE[o.side] || o.side || '') + ' ' + (o.quantity !== undefined ? num(o.quantity) : '') + ' ' + (o.ticker || '');
     if (s.value_rub !== undefined) t += ', ' + money(s.value_rub);
     return t.replace(/[ \t\n]+/g, ' ').trim();
@@ -510,33 +634,32 @@ footer .muted{color:var(--c-muted)}
   function isSpecial(s){
     return (s.decision && s.decision.zone !== 'green') || (s.fill && s.fill.indexOf('не исполнилось') >= 0) || !!s.parallel;
   }
+  function factsList(s){
+    var dl = el('dl', 'facts-dl');
+    function f(label, text){ if (text) add(dl, el('dt', null, label), el('dd', null, text)); }
+    f('Причина', s.decision && s.decision.reason);
+    f('Агент получает', s.agent_gets);
+    f('Владелец', s.owner);
+    f('Исполнение', s.fill);
+    f('Параллельно', s.parallel);
+    return dl;
+  }
 
   /* ---------- order: full card ---------- */
   function orderCard(s, noLabel){
     var z = s.decision ? s.decision.zone : '';
     var card = el('div', 'order z-' + z);
-    var top = el('div', 'top');
-    if (!noLabel) top.appendChild(el('span', 'lbl', s.label || ''));
+    var top = el('div', 'o-top');
+    top.appendChild(el('span', 'o-lbl', noLabel ? '' : (s.label || '')));
     top.appendChild(chip(s.decision));
     card.appendChild(top);
-    var a = el('div', 'row');
-    add(a, el('span', 'act', actionText(s)));
-    if (s.mandate) a.appendChild(el('span', 'muted', '  ·  доверенность «' + s.mandate + '»'));
-    card.appendChild(a);
-    if (s.decision && s.decision.reason) card.appendChild(row('Причина', s.decision.reason));
-    if (s.agent_gets) card.appendChild(row('Агент получает', s.agent_gets));
-    if (s.owner) card.appendChild(row('Владелец', s.owner));
-    if (s.fill) card.appendChild(row('Исполнение', s.fill));
-    if (s.parallel) card.appendChild(row('Параллельно', s.parallel));
-    var d = el('details');
+    card.appendChild(el('div', 'o-act', actionText(s)));
+    if (s.mandate) card.appendChild(el('div', 'o-man', 'доверенность «' + s.mandate + '»'));
+    card.appendChild(factsList(s));
+    var d = el('details', 'more');
     add(d, el('summary', null, 'Детали заявки и состояния'), kvs(s));
     card.appendChild(d);
     return card;
-  }
-  function row(label, text){
-    var r = el('div', 'row');
-    add(r, el('b', null, label + ': '), document.createTextNode(nb(text)));
-    return r;
   }
 
   /* ---------- order: compact row ---------- */
@@ -545,19 +668,15 @@ footer .muted{color:var(--c-muted)}
     var d = el('details', 'crow z-' + z);
     if (open) d.open = true;
     var sm = el('summary');
-    add(sm, el('span', 'lbl', s.label || ''), el('span', 'act', actionText(s)), chip(s.decision));
-    var tags = el('span', 'tags');
+    add(sm, el('span', 'c-lbl', s.label || ''), el('span', 'c-act', actionText(s)), chip(s.decision));
+    var tags = el('span', 'c-tags');
     if (s.owner) tags.appendChild(el('span', 'tag', ownerText(s)));
     if (s.fill && s.fill !== 'виртуально исполнено по цене стакана') tags.appendChild(el('span', 'tag warn', s.fill));
     if (s.parallel) tags.appendChild(el('span', 'tag warn', 'параллельное действие владельца'));
     if (tags.childNodes.length) sm.appendChild(tags);
     d.appendChild(sm);
-    var b = el('div', 'body');
-    if (s.decision && s.decision.reason) b.appendChild(row('Причина', s.decision.reason));
-    if (s.agent_gets) b.appendChild(row('Агент получает', s.agent_gets));
-    if (s.owner) b.appendChild(row('Владелец', s.owner));
-    if (s.fill) b.appendChild(row('Исполнение', s.fill));
-    if (s.parallel) b.appendChild(row('Параллельно', s.parallel));
+    var b = el('div', 'c-body');
+    b.appendChild(factsList(s));
     b.appendChild(kvs(s));
     d.appendChild(b);
     return d;
@@ -570,15 +689,15 @@ footer .muted{color:var(--c-muted)}
     add(w, el('div', 'who', WHO[s.who] || s.who || ''), el('div', 'bubble', s.text || ''));
     return w;
   }
-  function note(s, label){
-    var n = el('div', 'note', s.text || '');
-    if (s.plan) n.appendChild(planBadge(label || 'план MVP: сценарий'));
+  function note(s){
+    var n = el('p', 'note', s.text || '');
+    if (s.plan) n.appendChild(planBadge('план MVP: сценарий'));
     return n;
   }
   function table(s){
     var w = el('div');
     if (s.title) w.appendChild(el('p', 'block-title', s.title));
-    var tw = el('div', 'tbl-wrap'), t = el('table'), b = el('tbody');
+    var tw = el('div', 'tbl'), t = el('table', 'kvtbl'), b = el('tbody');
     (s.rows || []).forEach(function(r){
       var tr = el('tr');
       add(tr, el('td', null, r[0]), el('td', null, r[1]));
@@ -603,9 +722,13 @@ footer .muted{color:var(--c-muted)}
   }
   function read(s){
     var r = el('div', 'read' + (s.infected ? ' infected' : ''));
-    var m = el('div', 'meta');
-    add(m, el('span', null, 'Агент прочитал'), el('span', null, (s.time ? s.time + ' · ' : '') + (s.source || '')));
-    if (s.infected) m.appendChild(el('span', 'badge red', 'найдена команда для ИИ, сессия заражена на 30 минут'));
+    var m = el('div', 'r-meta');
+    add(m, el('b', null, 'Агент прочитал'), el('span', null, [s.time, s.source].filter(Boolean).join(', ')));
+    if (s.infected){
+      var bd = el('span', 'badge');
+      add(bd, el('span', 'dot red'), el('span', null, 'найдена команда для ИИ, сессия заражена на 30 минут'));
+      m.appendChild(bd);
+    }
     r.appendChild(m);
     r.appendChild(el('blockquote', null, '«' + (s.text || '') + '»'));
     return r;
@@ -661,12 +784,14 @@ footer .muted{color:var(--c-muted)}
   var sceneEl = document.getElementById('scene');
   var tabBtns = [];
 
+  function plural(n){ return (n % 10 === 1 && n % 100 !== 11) ? ' решение' : ' решений'; }
+
   function renderScene(sc){
     sceneEl.textContent = '';
     var head = el('div', 'scene-head');
     add(head, el('h3', null, sc.step + ': ' + sc.title), el('p', null, sc.lead || ''));
     sceneEl.appendChild(head);
-    var box = el('div', 'steps');
+    var box = el('div', 'flow');
     var steps = sc.steps || [], i = 0;
     while (i < steps.length){
       var s = steps[i];
@@ -674,26 +799,33 @@ footer .muted{color:var(--c-muted)}
         var j = i;
         while (j < steps.length && steps[j].type === 'order') j++;
         if (j - i >= 5){
-          var list = el('div', 'olist'), rest = el('div', 'olist'), hidden = 0, collapse = sc.id === 3;
+          var wrap = el('div'), list = el('div', 'olist'), rest = el('div', 'olist'), hidden = 0, collapse = sc.id === 3;
           rest.hidden = true;
           for (var k = i; k < j; k++){
             var sp = isSpecial(steps[k]);
             if (collapse && !sp){ rest.appendChild(orderRow(steps[k], false)); hidden++; }
             else list.appendChild(orderRow(steps[k], collapse && sp));
           }
-          box.appendChild(el('p', 'block-title', (sc.list_title || 'Решения агента') + ': ' + (j - i)));
-          box.appendChild(el('p', 'muted small', 'Нажмите на строку, чтобы раскрыть детали.'));
-          box.appendChild(list);
+          var lh = el('div', 'list-head');
+          add(lh, el('p', 'block-title', (sc.list_title || 'Решения агента') + ': ' + (j - i)),
+            el('p', 'cap', hidden ? 'Показаны особые решения. Строка раскрывается по нажатию.' : 'Строка раскрывается по нажатию.'));
+          add(wrap, lh, list);
           if (hidden){
             var total = j - i, more = el('div', 'olist-more');
-            var allL = 'Показать все ' + total + (total % 10 === 1 && total % 100 !== 11 ? ' решение' : ' решений');
-            var btn = el('button', 'btn ghost', allL);
+            var allL = 'Показать все ' + total + plural(total);
+            var btn = el('button', 'btn btn-line', allL);
             btn.type = 'button';
-            btn.addEventListener('click', function(){ rest.hidden = !rest.hidden; btn.textContent = rest.hidden ? allL : 'Скрыть обычные решения'; });
+            btn.setAttribute('aria-expanded', 'false');
+            btn.addEventListener('click', function(){
+              rest.hidden = !rest.hidden;
+              btn.setAttribute('aria-expanded', rest.hidden ? 'false' : 'true');
+              btn.textContent = rest.hidden ? allL : 'Скрыть обычные решения';
+            });
             more.appendChild(btn);
-            box.appendChild(more);
-            box.appendChild(rest);
+            list.style.marginBottom = '6px';
+            add(wrap, rest, more);
           }
+          box.appendChild(wrap);
           i = j; continue;
         }
       }
@@ -715,10 +847,11 @@ footer .muted{color:var(--c-muted)}
     if (sc) renderScene(sc);
   }
   if (!scenes.length){
-    sceneEl.appendChild(el('p', 'muted', 'Данные сцен не загрузились: проверьте, что рядом лежит data/scenes.js.'));
+    sceneEl.appendChild(el('p', null, 'Данные сцен не загрузились: проверьте, что рядом лежит data/scenes.js.'));
   } else {
     scenes.forEach(function(sc, idx){
-      var b = el('button', 'tab', sc.id + ' ' + sc.step);
+      var b = el('button', 'tab');
+      add(b, el('span', 'tn', String(sc.id)), el('span', null, sc.step));
       b.type = 'button';
       b.setAttribute('role', 'tab');
       b.setAttribute('data-id', sc.id);
@@ -740,6 +873,30 @@ footer .muted{color:var(--c-muted)}
     a.addEventListener('click', function(){ selectScene(Number(a.getAttribute('data-open-scene'))); });
   });
 
+  /* ---------- hero: доверенность из сцены 1 и вызов из сцены 4 ---------- */
+  (function(){
+    var s1 = scenes.filter(function(x){ return x.id === 1; })[0];
+    var s4 = scenes.filter(function(x){ return x.id === 4; })[0];
+    var tbl = s1 && (s1.steps || []).filter(function(x){ return x.type === 'table'; })[0];
+    if (!tbl) return;
+    var parts = (tbl.title || '').split(', ');
+    document.getElementById('doc-title').textContent = nb(parts[0] || '');
+    document.getElementById('doc-sub').textContent = parts.slice(1).join(', ').replace(/^./, function(c){ return c.toUpperCase(); });
+    var dl = document.getElementById('doc-rows');
+    (tbl.rows || []).forEach(function(r){
+      if (r[0] === 'Шаблон') return;
+      add(dl, el('dt', null, r[0]), el('dd', null, r[1]));
+    });
+    var ord = s4 && (s4.steps || []).filter(function(x){ return x.type === 'order'; })[0];
+    var chk = document.getElementById('doc-check');
+    if (ord){
+      var p = el('p');
+      add(p, el('b', null, actionText(ord)), el('span', null, ord.label || ''));
+      add(chk, p, chip(ord.decision));
+    } else chk.hidden = true;
+    document.getElementById('doc').hidden = false;
+  })();
+
   /* ---------- rules table ---------- */
   var RULES = [
     ['SCHEMA','red','Вход вне схемы: поле вне перечня, не того типа, отсутствует, NaN, цена или лот не больше нуля. Значения по умолчанию не подставляются, при сбое шлюз закрывается.'],
@@ -759,9 +916,9 @@ footer .muted{color:var(--c-muted)}
   ];
   var rb = document.getElementById('rules-body');
   RULES.forEach(function(r, i){
-    var tr = el('tr'), tdz = el('td');
+    var tr = el('tr'), tdz = el('td', 'zone');
     tdz.appendChild(chip({zone:r[1]}));
-    add(tr, el('td', null, String(i + 1)), el('td', 'rid-cell', r[0]), tdz, el('td', null, r[2]));
+    add(tr, el('td', 'num', String(i)), el('td', 'rid-cell', r[0]), tdz, el('td', null, r[2]));
     rb.appendChild(tr);
   });
 })();

@@ -1,97 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="'Golos Text', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
   <title id="t">Схема доверенности Agent Gateway</title>
-  <desc id="d">Четыре шага по кругу: выписать, проверить, испытать, защищать. Ниже поток вызова агента: клиент агента, шлюз, движок правил, зона, затем банк, карточка владельцу или код причины агенту.</desc>
+  <desc id="d">Четыре шага по кругу: выписать, проверить, испытать, защищать. Ниже поток вызова агента: клиент агента, шлюз, ядро правил, зона, затем банк, карточка владельцу или код причины агенту.</desc>
+  <rect width="1200" height="800" fill="#FFFFFF"/>
+
+  <!-- круг шагов -->
   <defs>
-    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#79818C"/>
-    </marker>
-    <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#00A328"/>
-    </marker>
-    <marker id="ar-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#FAB619"/>
-    </marker>
-    <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#F52222"/>
-    </marker>
+    <marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="#79818C"/></marker>
   </defs>
-  <rect y="-40" width="1200" height="800" fill="#FFFFFF"/>
-
-  <!-- стрелки круга -->
-  <g fill="none" stroke="#79818C" stroke-width="4" marker-end="url(#ar)">
-    <path d="M784 60 Q980 60 980 196"/>
-    <path d="M980 304 Q980 440 784 440"/>
-    <path d="M416 440 Q220 440 220 304"/>
-    <path d="M220 196 Q220 60 416 60"/>
+  <g fill="none" stroke="#79818C" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)">
+    <path d="M812.5 106.1 A380 188 0 0 1 961.4 203.9"/>
+    <path d="M961.4 320.1 A380 188 0 0 1 812.5 417.9"/>
+    <path d="M387.5 417.9 A380 188 0 0 1 238.6 320.1"/>
+    <path d="M238.6 203.9 A380 188 0 0 1 387.5 106.1"/>
+  </g>
+  <g>
+    <rect x="420" y="26" width="360" height="96" rx="18" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
+    <circle cx="464" cy="74.0" r="20" fill="#202020"/>
+    <text x="464" y="81.0" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="502" y="68" font-size="26" font-weight="700" fill="#333333">Выписать</text>
+    <text x="502" y="96" font-size="17" fill="#333333">Правила словами, таблица кодом</text>
+  </g>
+  <g>
+    <rect x="800" y="214" width="360" height="96" rx="18" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
+    <circle cx="844" cy="262.0" r="20" fill="#202020"/>
+    <text x="844" y="269.0" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="882" y="256" font-size="26" font-weight="700" fill="#333333">Проверить</text>
+    <text x="882" y="284" font-size="17" fill="#333333">Сверка с историей сделок</text>
+  </g>
+  <g>
+    <rect x="420" y="402" width="360" height="96" rx="18" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
+    <circle cx="464" cy="450.0" r="20" fill="#202020"/>
+    <text x="464" y="457.0" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="502" y="444" font-size="26" font-weight="700" fill="#333333">Испытать</text>
+    <text x="502" y="472" font-size="17" fill="#333333">Виртуальный портфель, 14 дней</text>
+  </g>
+  <g>
+    <rect x="40" y="214" width="360" height="96" rx="18" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
+    <circle cx="84" cy="262.0" r="20" fill="#202020"/>
+    <text x="84" y="269.0" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="122" y="256" font-size="26" font-weight="700" fill="#333333">Защищать</text>
+    <text x="122" y="284" font-size="17" fill="#333333">Три зоны, стоп всем агентам</text>
+  </g>
+  <g text-anchor="middle" fill="#333333" font-weight="700" font-size="30">
+    <text x="600" y="232">Агент получает</text>
+    <text x="600" y="270">доверенность,</text>
+    <text x="600" y="308">а не ключ</text>
   </g>
 
-  <!-- шаги -->
-  <g text-anchor="middle" fill="#333333">
-    <rect x="420" y="10" width="360" height="100" rx="20" fill="#FFFFFF" stroke="#333333" stroke-width="3"/>
-    <text x="600" y="58" font-size="30" font-weight="800">Выписать</text>
-    <text x="600" y="90" font-size="21" fill="#79818C">Правила словами, таблица кодом</text>
-
-    <rect x="790" y="200" width="380" height="100" rx="20" fill="#FFFFFF" stroke="#333333" stroke-width="3"/>
-    <text x="980" y="248" font-size="30" font-weight="800">Проверить</text>
-    <text x="980" y="280" font-size="21" fill="#79818C">Сверка с историей сделок</text>
-
-    <rect x="420" y="390" width="360" height="100" rx="20" fill="#FFFFFF" stroke="#333333" stroke-width="3"/>
-    <text x="600" y="438" font-size="30" font-weight="800">Испытать</text>
-    <text x="600" y="470" font-size="21" fill="#79818C">Виртуальный портфель, 14 дней</text>
-
-    <rect x="30" y="200" width="380" height="100" rx="20" fill="#FFFFFF" stroke="#333333" stroke-width="3"/>
-    <text x="220" y="248" font-size="30" font-weight="800">Защищать</text>
-    <text x="220" y="280" font-size="21" fill="#79818C">Три зоны, стоп всем агентам</text>
-  </g>
-
-  <!-- номера -->
-  <g text-anchor="middle" font-size="28" font-weight="800" fill="#333333">
-    <circle cx="420" cy="10" r="26" fill="#FFFFFF" stroke="#333333" stroke-width="3"/><text x="420" y="20">1</text>
-    <circle cx="790" cy="200" r="26" fill="#FFFFFF" stroke="#333333" stroke-width="3"/><text x="790" y="210">2</text>
-    <circle cx="420" cy="390" r="26" fill="#FFFFFF" stroke="#333333" stroke-width="3"/><text x="420" y="400">3</text>
-    <circle cx="30" cy="200" r="26" fill="#FFFFFF" stroke="#333333" stroke-width="3"/><text x="30" y="210">4</text>
-  </g>
-
-  <!-- центр -->
-  <g text-anchor="middle" fill="#333333" font-weight="800" font-size="32">
-    <text x="600" y="220">Агент получает</text>
-    <text x="600" y="262">доверенность,</text>
-    <text x="600" y="304">а не ключ</text>
-  </g>
-
-  <!-- разделитель -->
-  <line x1="20" y1="512" x2="1180" y2="512" stroke="#EAECEE" stroke-width="2"/>
+  <line x1="20" y1="540" x2="1180" y2="540" stroke="#EAECEE" stroke-width="2"/>
 
   <!-- поток вызова -->
-  <text x="20" y="582" font-size="22" font-weight="600" fill="#79818C">Поток вызова</text>
-  <g fill="none" stroke="#79818C" stroke-width="3" marker-end="url(#ar)">
-    <path d="M200 640 H236"/>
-    <path d="M420 640 H456"/>
-    <path d="M640 640 H676"/>
+  <text x="20" y="596" font-size="20" font-weight="600" fill="#333333">Поток одного вызова</text>
+  <g fill="none" stroke="#79818C" stroke-width="3">
+    <path d="M196 666 H222"/><path d="M412 666 H438"/><path d="M628 666 H654"/>
   </g>
-  <g text-anchor="middle" font-size="22" font-weight="600" fill="#333333">
-    <rect x="20" y="610" width="180" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-    <text x="110" y="647">клиент агента</text>
-    <rect x="240" y="610" width="180" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-    <text x="330" y="647">шлюз</text>
-    <rect x="460" y="610" width="180" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-    <text x="550" y="647">движок правил</text>
-    <rect x="680" y="610" width="180" height="60" rx="14" fill="#333333"/>
-    <text x="770" y="647" fill="#FFFFFF" font-weight="800">зона</text>
+  <g fill="#79818C">
+    <path d="M232 666 l-12 -8 v16 z"/><path d="M448 666 l-12 -8 v16 z"/><path d="M664 666 l-12 -8 v16 z"/>
   </g>
+  <rect x="20" y="636" width="176" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
+  <text x="108" y="673" text-anchor="middle" font-size="20" font-weight="600" fill="#333333">клиент агента</text>
+  <rect x="236" y="636" width="176" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
+  <text x="324" y="673" text-anchor="middle" font-size="20" font-weight="600" fill="#333333">шлюз</text>
+  <rect x="452" y="636" width="176" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
+  <text x="540" y="673" text-anchor="middle" font-size="20" font-weight="600" fill="#333333">ядро правил</text>
+  <rect x="668" y="636" width="176" height="60" rx="14" fill="#202020"/>
+  <text x="756" y="673" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">зона</text>
 
   <!-- ветки зон -->
-  <g fill="none" stroke-width="4">
-    <path d="M860 640 H890 V568 H934" stroke="#00A328" marker-end="url(#ar-g)"/>
-    <path d="M860 640 H934" stroke="#FAB619" marker-end="url(#ar-y)"/>
-    <path d="M860 640 H890 V712 H934" stroke="#F52222" marker-end="url(#ar-r)"/>
+  <g fill="none" stroke-width="4" stroke-linejoin="round">
+    <path d="M844 666 H880 V596 H918" stroke="#00A328"/>
+    <path d="M844 666 H918" stroke="#FFDD2D"/>
+    <path d="M880 666 V740 H918" stroke="#F52222"/>
   </g>
-  <g font-size="21" font-weight="600" fill="#333333">
-    <rect x="940" y="538" width="240" height="60" rx="14" fill="#FFFFFF" stroke="#00A328" stroke-width="4"/>
-    <text x="1060" y="574" text-anchor="middle">в банк и журнал</text>
-    <rect x="940" y="610" width="240" height="60" rx="14" fill="#FFFFFF" stroke="#FAB619" stroke-width="4"/>
-    <text x="1060" y="646" text-anchor="middle">карточка владельцу</text>
-    <rect x="940" y="682" width="240" height="60" rx="14" fill="#FFFFFF" stroke="#F52222" stroke-width="4"/>
-    <text x="1060" y="718" text-anchor="middle">код причины агенту</text>
+  <g>
+    <path d="M928 596 l-12 -8 v16 z" fill="#00A328"/>
+    <path d="M928 666 l-12 -8 v16 z" fill="#FFDD2D" stroke="#333333" stroke-opacity=".25" stroke-width="1"/>
+    <path d="M928 740 l-12 -8 v16 z" fill="#F52222"/>
   </g>
+  <rect x="930" y="564" width="250" height="64" rx="14" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
+  <circle cx="956" cy="586" r="7" fill="#00A328"/>
+  <text x="972" y="591" font-size="15" font-weight="600" fill="#333333">зелёная</text>
+  <text x="948" y="615" font-size="19" fill="#333333">в банк и журнал</text>
+  <rect x="930" y="634" width="250" height="64" rx="14" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
+  <circle cx="956" cy="656" r="7" fill="#FFDD2D" stroke="#333333" stroke-opacity=".2" stroke-width="1"/>
+  <text x="972" y="661" font-size="15" font-weight="600" fill="#333333">жёлтая</text>
+  <text x="948" y="685" font-size="19" fill="#333333">карточка владельцу</text>
+  <rect x="930" y="708" width="250" height="64" rx="14" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
+  <circle cx="956" cy="730" r="7" fill="#F52222"/>
+  <text x="972" y="735" font-size="15" font-weight="600" fill="#333333">красная</text>
+  <text x="948" y="759" font-size="19" fill="#333333">код причины агенту</text>
 </svg>

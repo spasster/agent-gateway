@@ -1,4 +1,4 @@
-"""Зеркало движка на JS (docs/engine.js) даёт ту же зону и правило, что Python, на каждой строке cases.json."""
+"""Зеркало ядра на JS (docs/engine.js) даёт ту же зону и правило, что Python, на каждой строке cases.json."""
 
 import json
 import math
