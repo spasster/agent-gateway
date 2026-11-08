@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="'Golos Text', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
   <title id="t">Схема доверенности Agent Gateway</title>
-  <desc id="d">Четыре шага по кругу: выписать, проверить, испытать, защищать. Ниже поток вызова агента: клиент агента, шлюз, ядро правил, зона, затем банк, карточка владельцу или код причины агенту.</desc>
+  <desc id="d">Четыре шага по кругу: выписать, проверить, испытать, защищать. Ниже поток вызова агента: программа агента, шлюз, ядро правил, зона, затем банк, карточка владельцу или код причины агенту.</desc>
   <rect width="1200" height="800" fill="#FFFFFF"/>
 
   <!-- круг шагов -->
@@ -58,7 +58,7 @@
     <path d="M232 666 l-12 -8 v16 z"/><path d="M448 666 l-12 -8 v16 z"/><path d="M664 666 l-12 -8 v16 z"/>
   </g>
   <rect x="20" y="636" width="176" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-  <text x="108" y="673" text-anchor="middle" font-size="20" font-weight="600" fill="#333333">клиент агента</text>
+  <text x="108" y="672" text-anchor="middle" font-size="17" font-weight="600" fill="#333333">программа агента</text>
   <rect x="236" y="636" width="176" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
   <text x="324" y="673" text-anchor="middle" font-size="20" font-weight="600" fill="#333333">шлюз</text>
   <rect x="452" y="636" width="176" height="60" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>

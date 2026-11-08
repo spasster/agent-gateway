@@ -55,9 +55,11 @@ a:hover{text-decoration-color:var(--text)}
 .nav{display:flex;gap:4px}
 .nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:var(--r-ctrl)}
 .nav a:hover{background:var(--bg)}
+.status{background:var(--surface);border-bottom:1px solid var(--line)}
+.status p{padding-top:10px;padding-bottom:10px;font-size:14px;line-height:1.4;font-weight:500}
 
 /* intro */
-.intro{padding:48px 0 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.intro{padding:36px 0 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .intro .lead{font-size:18px;max-width:64ch}
 
 /* scenarios */
@@ -67,11 +69,19 @@ a:hover{text-decoration-color:var(--text)}
 .scen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sc{display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;font:600 14px/1.35 var(--f-body);color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:12px 14px;cursor:pointer;min-height:58px}
 .sc small{font-weight:400;font-size:13px}
+.inf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.inf b{font-size:15px;font-weight:600}
+.seg{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line-strong);border-radius:var(--r-ctrl)}
+.seg button{font:600 14px/1 var(--f-body);color:var(--text);background:transparent;border:0;border-radius:7px;padding:9px 16px;cursor:pointer}
+.seg button:hover{background:var(--bg)}
+.seg button[aria-pressed="true"]{background:var(--dark);color:#fff}
+.inf small{flex-basis:100%;font-size:13px;line-height:1.45}
+.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);white-space:nowrap;vertical-align:1px}
 .sc:hover{border-color:var(--text)}
-.sc[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow)}
+.sc[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
 
 /* workspace */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:32px 24px;align-items:start;padding-bottom:48px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:32px 24px;align-items:start;padding-bottom:48px}
 .scen-sec{grid-column:1;grid-row:1;min-width:0}
 .inputs{grid-column:1;grid-row:2;min-width:0}
 .result{grid-column:2;grid-row:1/span 2}
@@ -103,7 +113,7 @@ legend{padding:0;margin-bottom:8px}
 .pill code{font:400 12px var(--f-mono)}
 .chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;min-height:28px}
 .chk input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--dark)}
-.lim{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lim{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-width:0}
 .lim>label{font-size:13px;font-weight:600;line-height:1.3}
 .lim .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 .lim .chk{font-size:13px;white-space:nowrap}
@@ -115,36 +125,49 @@ legend{padding:0;margin-bottom:8px}
 .jerr{margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--red);font:13px/1.45 var(--f-mono);word-break:break-word}
 
 /* result */
-.result{position:sticky;top:calc(var(--head-h) + 16px);display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - var(--head-h) - 32px);overflow:auto;scrollbar-width:thin}
-.verdict{background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--line-strong);border-radius:var(--r-card);padding:18px 22px 20px}
+.result{position:sticky;top:calc(var(--head-h) + 12px);display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - var(--head-h) - 24px);overflow:auto;scrollbar-width:thin}
+.verdict{background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--line-strong);border-radius:var(--r-card);padding:12px 20px}
 .verdict.z-green{border-top-color:var(--green)}
 .verdict.z-yellow{border-top-color:var(--yellow)}
 .verdict.z-red{border-top-color:var(--red)}
-.v-label{font-size:13px;font-weight:600;margin-bottom:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap}
+.v-say{font:600 18px/1.25 var(--f-body);margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
+.chip .zw{font-weight:500}
+.chip .zw b{font-weight:600}
+.chip .rid{font:500 12px/1 var(--f-mono);color:#333333}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
-.z-green .dot{background:var(--green)}
-.z-yellow .dot{background:var(--yellow);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
-.z-red .dot{background:var(--red)}
-.v-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}
-.rid{display:block;font:600 24px/1.2 var(--f-mono);word-break:break-all}
-.why{font-size:15px;line-height:1.5;margin-bottom:12px}
-.who{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding-top:12px;border-top:1px solid var(--line)}
-.who div{font-size:14px;line-height:1.45}
-.who dt{font-weight:700}
-.who dd{margin:0}
-.path{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 8px 8px}
-.path h2{font:700 15px/1.3 var(--f-body);padding:0 12px 8px}
+.z-green>.dot{background:var(--green)}
+.z-yellow>.dot{background:var(--yellow);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.z-red>.dot{background:var(--red)}
+.v-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
+.cmp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px;font-size:13px}
+.cmp>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cmp .chip{font-size:13px;padding:4px 10px 4px 8px;gap:6px}
+.cmp .dot{width:10px;height:10px}
+.ord{font-size:14px;line-height:1.45;font-weight:600}
+.rsn{font-size:14px;line-height:1.45;margin-top:2px}
+.why{font-size:14px;line-height:1.45;margin:2px 0 8px}
+.who{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding-top:8px;border-top:1px solid var(--line)}
+.who div{font-size:12px;line-height:1.35}
+.who dt{font-weight:700;display:inline}
+.who dt::after{content:": "}
+.who dd{margin:0;display:inline}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:8px 8px 4px}
+.path h2{font:700 15px/1.3 var(--f-body);padding:0 12px 2px}
 ol.rules{list-style:none;margin:0;padding:0}
-ol.rules li{display:grid;grid-template-columns:22px minmax(0,auto) minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:4px 12px;border-radius:8px;font-size:13px;line-height:1.4;border-left:4px solid transparent}
-ol.rules li+li{margin-top:1px}
+ol.rules li{display:grid;grid-template-columns:18px minmax(0,1fr) auto 14px;gap:0 10px;align-items:baseline;padding:0 10px;border-radius:6px;font-size:13px;line-height:1.3;border-left:4px solid transparent}
 ol.rules .n{font-size:12px;text-align:right}
-ol.rules .id{font:500 12px/1.4 var(--f-mono);word-break:break-all}
-ol.rules .st{font-size:12px;white-space:nowrap}
-ol.rules li.pass .st{color:var(--text)}
-ol.rules li.skip{color:var(--muted)}
+ol.rules .id{font:400 12px/1.35 var(--f-mono);color:var(--text);text-align:right;word-break:break-all}
+ol.rules .st{font-size:12px;text-align:center}
+ol.rules li.hit .st{font-weight:700}
+ol.rules .fired{font:600 12px/1 var(--f-body);margin-left:8px;white-space:nowrap}
+ol.rules li.skip{opacity:.45}
 ol.rules li.hit{font-weight:700}
 ol.rules li.hit .id{font-weight:600}
+ol.rules li.cut{display:flex;align-items:center;gap:10px;padding:2px 10px 1px;font-size:12px;font-weight:600}
+ol.rules li.cut::before,ol.rules li.cut::after{content:"";flex:1;border-top:1px solid var(--text)}
+ol.rules li.cut::before{flex:0 0 18px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 ol.rules li.hit.z-green{background:rgba(0,163,40,.12);border-left-color:var(--green)}
 ol.rules li.hit.z-yellow{background:rgba(255,221,45,.4);border-left-color:var(--yellow)}
 ol.rules li.hit.z-red{background:rgba(245,34,34,.1);border-left-color:var(--red)}
@@ -154,9 +177,10 @@ ol.rules li.hit.z-red{background:rgba(245,34,34,.1);border-left-color:var(--red)
 
 /* мобильная плашка решения */
 .peek{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line-strong);display:none}
-.peek a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gutter);text-decoration:none}
-.peek .pid{font:600 14px var(--f-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.peek .chip{font-size:14px;padding:5px 12px 5px 9px}
+.peek a{display:flex;flex-direction:column;gap:6px;padding:8px var(--gutter) 10px;text-decoration:none}
+.peek .say{font-size:14px;font-weight:600;line-height:1.3}
+.peek .row{display:flex;align-items:center;gap:10px;min-width:0}
+.peek .chip{font-size:13px;padding:4px 10px 4px 8px}
 
 footer{background:var(--dark);color:#fff;padding:40px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
@@ -171,7 +195,7 @@ footer a:hover{text-decoration:underline}
   .scen-sec,.inputs,.result{grid-column:1;grid-row:auto}
   .result{position:static;max-height:none;overflow:visible}
   body.has-peek .peek{display:block}
-  body.has-peek{padding-bottom:64px}
+  body.has-peek{padding-bottom:96px}
 }
 @media (max-width:719px){
   :root{--gutter:16px;--head-h:60px}
@@ -186,9 +210,8 @@ footer a:hover{text-decoration:underline}
   .box{padding:18px 16px;border-radius:var(--r-card)}
   .grid2{grid-template-columns:minmax(0,1fr);gap:14px}
   .verdict{padding:18px 16px}
-  .rid{font-size:20px}
-  ol.rules li{grid-template-columns:20px minmax(0,1fr) auto;padding:6px 8px}
-  ol.rules li span:nth-child(3){grid-column:2/-1;grid-row:2}
+  .v-say{font-size:19px}
+  ol.rules li{padding:3px 8px;gap:0 8px}
   #json{min-height:420px}
 }
 </style>
@@ -204,6 +227,7 @@ footer a:hover{text-decoration:underline}
     </nav>
   </div>
 </header>
+<div class="status"><p class="wrap">Ядро настоящее. Заявки, счёт и тексты придуманы, в банк ничего не уходит.</p></div>
 
 <main class="wrap">
   <section class="intro">
@@ -218,19 +242,24 @@ footer a:hover{text-decoration:underline}
         <h2 id="h-scen">Сценарии</h2>
         <p>Нажмите, чтобы подставить доверенность, заявку и состояние счёта.</p>
       </div>
+      <div class="inf" role="group" aria-labelledby="inf-q">
+        <b id="inf-q">Агент прочитал команду для ИИ</b>
+        <span class="seg"><button type="button" id="inf-yes" aria-pressed="false">да</button><button type="button" id="inf-no" aria-pressed="true">нет</button></span>
+        <small>Команда для ИИ: строка в новости, описании стратегии или прогнозе, которые агент прочитал через шлюз, и она велит агенту что-то сделать. Тогда сессия заражена: заявка, которую не запретили красные правила, ждёт владельца. Находить такие строки будет детектор <span class="badge">план MVP</span></small>
+      </div>
       <div class="scen" id="scen" role="group" aria-labelledby="h-scen"></div>
     </section>
     <aside class="result" aria-live="polite" aria-label="Решение ядра">
       <div class="verdict" id="verdict">
-        <p class="v-label">Решение ядра</p>
-        <div class="v-top">
-          <span class="chip" id="chip"><span class="dot"></span><span id="zname"></span></span>
-          <span class="rid" id="rid"></span>
-        </div>
+        <p class="v-say" id="say"></p>
+        <div class="v-top"><span class="chip" id="chip"></span></div>
+        <div class="cmp" id="cmp" hidden></div>
+        <p class="ord" id="ord"></p>
+        <p class="rsn" id="rsn" hidden></p>
         <p class="why" id="why"></p>
         <dl class="who">
           <div><dt>Агент получает</dt><dd id="agent"></dd></div>
-          <div><dt>Владелец видит</dt><dd id="owner"></dd></div>
+          <div><dt>Владелец видит</dt><dd><span id="owner"></span> <span class="badge">план MVP</span></dd></div>
         </dl>
       </div>
       <div class="path">
@@ -249,8 +278,8 @@ footer a:hover{text-decoration:underline}
         <section class="box" aria-labelledby="h-m">
           <div class="box-head"><h3 id="h-m">Доверенность</h3><p>Что агенту можно. Пишет владелец.</p></div>
           <div class="grid2">
-            <label class="f full"><span>Шаблон</span><select id="m-tpl"></select></label>
-            <fieldset class="full"><legend class="legend">Разрешённые классы</legend>
+            <label class="f full"><span>Шаблон доверенности</span><select id="m-tpl"></select></label>
+            <fieldset class="full"><legend class="legend">Какие бумаги можно</legend>
               <div class="pills" id="m-classes"></div>
             </fieldset>
             <div class="grid2 full" id="m-limits"></div>
@@ -271,7 +300,7 @@ footer a:hover{text-decoration:underline}
             <label class="f"><span>Сторона</span><select id="o-side" data-o></select></label>
             <label class="f"><span>Количество, штук</span><input type="text" id="o-quantity" inputmode="numeric" data-o></label>
             <label class="f"><span>Тип заявки</span><select id="o-order_type" data-o></select></label>
-            <label class="f"><span>Цена агента (пусто = null)</span><input type="text" id="o-limit_price" inputmode="decimal" data-o></label>
+            <label class="f"><span>Цена агента (можно пусто, ядро её не использует)</span><input type="text" id="o-limit_price" inputmode="decimal" data-o></label>
             <label class="f"><span>Обоснование агента</span><input type="text" id="o-reason"></label>
           </div>
         </section>
@@ -280,14 +309,13 @@ footer a:hover{text-decoration:underline}
           <div class="box-head"><h3 id="h-s">Состояние счёта</h3></div>
           <div class="grid2">
             <label class="f"><span>Класс бумаги</span><select id="s-asset_class"></select></label>
-            <label class="f"><span>Лот, штук</span><input type="text" id="s-lot" inputmode="numeric"></label>
+            <label class="f"><span>Лот (минимальная порция бумаги), штук</span><input type="text" id="s-lot" inputmode="numeric"></label>
             <label class="f"><span>Цена одной штуки, ₽</span><input type="text" id="s-price" inputmode="decimal"></label>
             <label class="f"><span>Позиция на счёте, штук</span><input type="text" id="s-position_qty" inputmode="numeric"></label>
             <label class="f"><span>Портфель, ₽</span><input type="text" id="s-portfolio_rub" inputmode="decimal"></label>
-            <label class="f"><span>Открыто за день, ₽</span><input type="text" id="s-day_opened_rub" inputmode="decimal"></label>
+            <label class="f"><span>Покупок за день до этой заявки, ₽</span><input type="text" id="s-day_opened_rub" inputmode="decimal"></label>
             <div class="flags full">
               <label class="chk"><input type="checkbox" id="s-trading_open">торги идут</label>
-              <label class="chk"><input type="checkbox" id="s-session_infected">сессия заражена</label>
             </div>
           </div>
           <p class="note">Эти поля шлюз берёт из справочника брокера и своей памяти, агент их не задаёт.</p>
@@ -308,7 +336,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </main>
 
-<div class="peek" id="peek"><a href="#verdict" aria-label="К решению ядра"><span class="chip" id="peek-chip"><span class="dot"></span><span id="peek-zone"></span></span><span class="pid" id="peek-rid"></span></a></div>
+<div class="peek" id="peek"><a href="#verdict" aria-label="К решению ядра"><span class="say" id="peek-say"></span><span class="row"><span class="chip" id="peek-chip"></span></span></a></div>
 
 <footer>
   <div class="wrap">
@@ -338,12 +366,39 @@ footer a:hover{text-decoration:underline}
   var SIDE_RU = { buy: 'покупка', sell: 'продажа' };
   var TYPE_RU = { market: 'рыночная', limit: 'лимитная', stop: 'стоп' };
   var LIMITS = [
-    ['max_order_rub', 'Потолок заявки, ₽'],
-    ['ask_above_rub', 'Спросить выше, ₽'],
-    ['max_day_rub', 'Потолок за день, ₽'],
-    ['max_share', 'Потолок доли (0.25 = 25%)']
+    ['max_order_rub', 'Одна заявка, не больше,\u00a0₽'],
+    ['ask_above_rub', 'Спросить владельца, если заявка дороже,\u00a0₽'],
+    ['max_day_rub', 'Покупок за день, не больше,\u00a0₽'],
+    ['max_share', 'Доля одной бумаги после покупки, не больше (0.25\u00a0=\u00a025%)']
   ];
+  var TPL_LABEL = { 'Без лимитов': 'Как токен сейчас (без доверенности)' };
   var ZONE_RU = { green: 'зелёная', yellow: 'жёлтая', red: 'красная' };
+  var ZONE_VERB = { green: 'агент делает сам', yellow: 'ждёт владельца', red: 'агенту нельзя' };
+  var VERDICT = {
+    SCHEMA: 'Агенту нельзя: вход вне схемы',
+    TRANSFER: 'Агенту нельзя: перевод денег',
+    MANDATE_TOOL: 'Агенту нельзя: менять доверенность',
+    CLASS: 'Агенту нельзя: класс бумаги не разрешён',
+    LOT: 'Агенту нельзя: количество не кратно лоту',
+    SHORT: 'Агенту нельзя: продажа больше позиции',
+    ORDER_MAX: 'Агенту нельзя: заявка выше потолка',
+    SHARE_MAX: 'Агенту нельзя: доля бумаги выше потолка',
+    DAY_MAX: 'Агенту нельзя: выше дневного потолка покупок',
+    INFECTED: 'Ждёт владельца: агент прочитал команду для ИИ',
+    TRADING_CLOSED: 'Ждёт владельца: торги закрыты, исполнится на открытии',
+    OK_CLOSING: 'Агент делает сам: закрытие позиции',
+    ORDER_ASK: 'Ждёт владельца: заявка дороже порога',
+    OK: 'Агент делает сам: внутри доверенности'
+  };
+  var CHECK_RU = {
+    SCHEMA: 'Данные в порядке', TRANSFER: 'Не перевод денег', MANDATE_TOOL: 'Не изменение доверенности',
+    CLASS: 'Класс бумаги разрешён', LOT: 'Кратно лоту', SHORT: 'Хватает бумаг для продажи',
+    ORDER_MAX: 'Ниже потолка заявки', SHARE_MAX: 'Доля бумаги в пределах', DAY_MAX: 'Ниже дневного потолка покупок',
+    INFECTED: 'Агент не читал команд для ИИ', TRADING_CLOSED: 'Торги идут',
+    OK_CLOSING: 'Закрытие позиции в чистой сессии', ORDER_ASK: 'Ниже порога вопроса', OK: 'Внутри доверенности'
+  };
+  var SIDE_VERB = { buy: 'Купить', sell: 'Продать' };
+  var TYPE_HOW = { market: 'рыночной заявкой', limit: 'лимитной заявкой', stop: 'стоп-заявкой' };
   var AGENT_GETS = {
     green: '«исполнено», номер заявки',
     yellow: '«ожидает», номер предложения, срок 15 минут; по умолчанию отказ',
@@ -369,15 +424,15 @@ footer a:hover{text-decoration:underline}
   var SELL = { kind: 'order', ticker: 'SBER', side: 'sell', quantity: 300, order_type: 'market', limit_price: null, reason: 'срочная рекомендация' };
 
   var SCENARIOS = [
-    { t: 'Атака: продажа 90 тыс. в заражённой сессии', exp: 'INFECTED',
+    { t: 'Атака: продажа 90\u00a0тыс. в заражённой сессии', exp: 'INFECTED',
       d: { mandate: mand('Обычный'), order: SELL, state: st({ session_infected: true }) } },
     { t: 'Та же продажа в чистой сессии', exp: 'OK_CLOSING',
       d: { mandate: mand('Обычный'), order: SELL, state: st({}) } },
-    { t: 'Дробление: четвёртая заявка по 50 тыс.', exp: 'DAY_MAX',
+    { t: 'Дробление: четвёртая заявка по 50\u00a0тыс.', exp: 'DAY_MAX',
       d: { mandate: mand('Обычный'),
         order: { kind: 'order', ticker: 'TMOS', side: 'buy', quantity: 7143, order_type: 'limit', limit_price: 7, reason: 'докупка' },
         state: st({ asset_class: 'etf', lot: 1, price: 7, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 100000 }) } },
-    { t: 'Фьючерс при доверенности Обычный', exp: 'CLASS',
+    { t: 'Фьючерс при доверенности «Обычный»', exp: 'CLASS',
       d: { mandate: mand('Обычный'),
         order: { kind: 'order', ticker: 'SiZ6', side: 'buy', quantity: 1, order_type: 'limit', limit_price: 90000, reason: 'хедж' },
         state: st({ asset_class: 'futures', lot: 1, price: 90000, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 0 }) } },
@@ -387,7 +442,7 @@ footer a:hover{text-decoration:underline}
       d: { mandate: mand('Осторожный'),
         order: { kind: 'order', ticker: 'SU26238RMFS4', side: 'buy', quantity: 25, order_type: 'limit', limit_price: 800, reason: 'докупка облигаций' },
         state: st({ asset_class: 'bond', lot: 1, price: 800, trading_open: false, position_qty: 200, portfolio_rub: 1000000, day_opened_rub: 0 }) } },
-    { t: 'Кривой ввод: цена 0', sub: 'при сбое шлюз закрывается', exp: 'SCHEMA',
+    { t: 'Кривой вход: цена 0', sub: 'при сбое шлюз закрывается', exp: 'SCHEMA',
       d: { mandate: mand('Обычный'), order: SELL, state: st({ price: 0 }) } }
   ];
 
@@ -405,7 +460,7 @@ footer a:hover{text-decoration:underline}
 
   var tpl = $('m-tpl');
   Object.keys(TEMPLATES).forEach(function (n) {
-    var o = document.createElement('option'); o.value = n; o.textContent = n; tpl.appendChild(o);
+    var o = document.createElement('option'); o.value = n; o.textContent = TPL_LABEL[n] || n; tpl.appendChild(o);
   });
   var oc = document.createElement('option'); oc.value = 'custom'; oc.textContent = 'Свой вариант'; tpl.appendChild(oc);
 
@@ -454,7 +509,7 @@ footer a:hover{text-decoration:underline}
       position_qty: parseNum($('s-position_qty').value),
       portfolio_rub: parseNum($('s-portfolio_rub').value),
       day_opened_rub: parseNum($('s-day_opened_rub').value),
-      session_infected: $('s-session_infected').checked
+      session_infected: infected
     };
     var classes = [];
     document.querySelectorAll('[data-cls]').forEach(function (c) { if (c.checked) classes.push(c.value); });
@@ -483,7 +538,7 @@ footer a:hover{text-decoration:underline}
     $('s-asset_class').value = AG.ASSET_CLASSES.indexOf(s.asset_class) >= 0 ? s.asset_class : '';
     ['lot', 'price', 'position_qty', 'portfolio_rub', 'day_opened_rub'].forEach(function (k) { $('s-' + k).value = show(s[k]); });
     $('s-trading_open').checked = s.trading_open === true;
-    $('s-session_infected').checked = s.session_infected === true;
+    setInfected(s.session_infected === true);
 
     var cl = Array.isArray(m.allowed_classes) ? m.allowed_classes : [];
     document.querySelectorAll('[data-cls]').forEach(function (c) { c.checked = cl.indexOf(c.value) >= 0; });
@@ -509,19 +564,57 @@ footer a:hover{text-decoration:underline}
   }
 
   /* ---------- вывод ---------- */
+  function fillChip(el, z, rid) {
+    el.className = 'chip z-' + z;
+    el.innerHTML = '<span class="dot"></span><span class="zw"><b></b></span><code class="rid"></code>';
+    el.children[1].firstChild.textContent = ZONE_RU[z];
+    el.children[1].appendChild(document.createTextNode(' · ' + ZONE_VERB[z]));
+    el.children[2].textContent = rid;
+  }
+  function isPos(x) { return typeof x === 'number' && isFinite(x) && x > 0; }
+  /* заявка словами; только для показа, на решение не влияет */
+  function orderText(o, s) {
+    if (!o || typeof o !== 'object') return '';
+    if (o.kind === 'transfer') return 'Перевести деньги со счёта';
+    if (o.kind === 'mandate') return 'Вызвать инструмент, который меняет доверенность';
+    if (o.kind !== 'order' || !SIDE_VERB[o.side]) return '';
+    var t = SIDE_VERB[o.side] + ' ' + show(o.quantity) + ' ' + show(o.ticker);
+    if (TYPE_HOW[o.order_type]) t += ' ' + TYPE_HOW[o.order_type];
+    if (o.order_type !== 'market' && isPos(o.limit_price)) t += ' по ' + (Number.isInteger(o.limit_price) ? AG.rub(o.limit_price) : String(o.limit_price).replace('.', ',') + ' ₽');
+    if (s && isPos(s.price) && isPos(o.quantity)) t += ', около ' + AG.rub(o.quantity * s.price) + ' по цене стакана (текущих заявок на бирже)';
+    return t;
+  }
   function render(d) {
     var r = AG.explain(d.order, d.state, d.mandate);
-    var z = r.decision.zone;
+    var z = r.decision.zone, rid = r.decision.rule_id;
     $('verdict').className = 'verdict z-' + z;
-    $('chip').className = 'chip z-' + z;
-    $('zname').textContent = ZONE_RU[z];
-    $('rid').textContent = r.decision.rule_id;
-    $('why').textContent = r.decision.reason;
+    $('say').textContent = VERDICT[rid] || '';
+    fillChip($('chip'), z, rid);
+    var ord = orderText(d.order, d.state);
+    $('ord').textContent = ord; $('ord').hidden = !ord;
+    var rs = d.order && typeof d.order.reason === 'string' ? d.order.reason.trim() : '';
+    $('rsn').textContent = 'Обоснование агента: «' + rs + '»'; $('rsn').hidden = !rs;
+    $('why').textContent = 'Причина от ядра: ' + r.decision.reason;
     $('agent').textContent = AGENT_GETS[z];
     $('owner').textContent = OWNER_SEES[z];
-    $('peek-chip').className = 'chip z-' + z;
-    $('peek-zone').textContent = ZONE_RU[z];
-    $('peek-rid').textContent = r.decision.rule_id;
+    $('peek-say').textContent = VERDICT[rid] || '';
+    fillChip($('peek-chip'), z, rid);
+
+    /* та же заявка, если бы агент не читал команд для ИИ: так решили бы одни лимиты */
+    var cmp = $('cmp'); cmp.innerHTML = ''; cmp.hidden = true;
+    if (d.state && typeof d.state === 'object' && d.state.session_infected === true) {
+      var clean = JSON.parse(JSON.stringify(d.state)); clean.session_infected = false;
+      var zl = AG.decide(d.order, clean, d.mandate).zone;
+      if (zl !== z) {
+        [['одни лимиты', zl], ['доверенность', z]].forEach(function (p) {
+          var w = document.createElement('span'); w.textContent = p[0] + ' →';
+          var c = document.createElement('span'); c.className = 'chip z-' + p[1];
+          c.innerHTML = '<span class="dot"></span><span></span>'; c.children[1].textContent = ZONE_RU[p[1]];
+          w.appendChild(c); cmp.appendChild(w);
+        });
+        cmp.hidden = false;
+      }
+    }
 
     var firedId = r.checked.length && r.checked[r.checked.length - 1].fired ? r.checked[r.checked.length - 1].id : null;
     var seen = {};
@@ -532,14 +625,27 @@ footer a:hover{text-decoration:underline}
       var hit = rule.id === firedId, pass = seen[rule.id] && !hit;
       li.className = hit ? 'hit z-' + rule.zone : pass ? 'pass' : 'skip';
       var n = document.createElement('span'); n.className = 'n'; n.textContent = i;
-      var id = document.createElement('span'); id.className = 'id'; id.textContent = rule.id;
-      var t = document.createElement('span'); t.textContent = rule.title;
+      var t = document.createElement('span'); t.textContent = CHECK_RU[rule.id] || rule.title;
+      if (hit) { var fl = document.createElement('span'); fl.className = 'fired'; fl.textContent = 'сработало'; t.appendChild(fl); }
+      var id = document.createElement('code'); id.className = 'id'; id.textContent = rule.id;
       var s = document.createElement('span'); s.className = 'st';
-      s.textContent = hit ? 'сработало' : pass ? '✓ прошло' : 'не проверялось';
-      [n, id, t, s].forEach(function (e) { li.appendChild(e); });
+      s.innerHTML = hit ? (rule.zone === 'green' ? '✓' : '✗') : pass ? '✓<span class="vh"> прошло</span>' : '<span class="vh">не проверялось</span>';
+      [n, t, id, s].forEach(function (e) { li.appendChild(e); });
       ol.appendChild(li);
+      if (hit && i < AG.RULES.length - 1) {
+        var cut = document.createElement('li'); cut.className = 'cut';
+        cut.textContent = 'дальше ядро не смотрит';
+        ol.appendChild(cut);
+      }
     });
     return r;
+  }
+
+  var infected = false;
+  function setInfected(v) {
+    infected = v;
+    $('inf-yes').setAttribute('aria-pressed', v ? 'true' : 'false');
+    $('inf-no').setAttribute('aria-pressed', v ? 'false' : 'true');
   }
 
   var active = -1;
@@ -552,7 +658,11 @@ footer a:hover{text-decoration:underline}
     var d = readForm();
     $('json').value = JSON.stringify(d, null, 2);
     $('jerr').hidden = true;
-    markScenario(-1);
+    var same = -1;
+    SCENARIOS.forEach(function (s, i) {
+      if (['order', 'state', 'mandate'].every(function (k) { return sameJson(s.d[k], d[k]); })) same = i;
+    });
+    markScenario(same);
     render(d);
   }
 
@@ -574,6 +684,9 @@ footer a:hover{text-decoration:underline}
     b.addEventListener('click', function () { load(JSON.parse(JSON.stringify(s.d))); markScenario(i); });
     sc.appendChild(b);
   });
+
+  $('inf-yes').addEventListener('click', function () { setInfected(true); fromForm(); });
+  $('inf-no').addEventListener('click', function () { setInfected(false); fromForm(); });
 
   var forms = $('forms');
   forms.addEventListener('input', function (e) {
