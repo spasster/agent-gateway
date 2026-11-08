@@ -77,16 +77,10 @@ code,.mono{font-family:var(--f-mono);font-size:.875em}
 .hero .kicker{font-size:14px;margin-bottom:14px}
 .hero h1{font-size:clamp(32px,3.2vw,40px);margin-bottom:16px;text-wrap:balance}
 .hero .lead{font-size:17px;line-height:1.55;max-width:62ch}
-.hero .thesis{font-size:16px;line-height:1.5;margin-top:12px;max-width:62ch}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.tiles{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tiles li{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.tiles b{display:block;font:600 36px/1 var(--f-display);letter-spacing:-.02em;margin-bottom:8px}
-.tiles span{display:block;font-size:14px;line-height:1.4}
-.tiles-note{font-size:13px;line-height:1.45;margin-top:10px}
+.hero-fact{font-size:14px;line-height:1.5;margin-top:20px;max-width:62ch}
 .doc{background:var(--surface);border:1px solid var(--line-strong);border-top:6px solid var(--dark);border-radius:4px 4px var(--r-card) var(--r-card);padding:20px 22px 0}
-.doc h2{font:600 20px/1.25 var(--f-display);letter-spacing:-.01em}
-.doc .doc-sub{font-size:13px;line-height:1.45;margin:6px 0 12px}
+.doc h2{font:600 20px/1.25 var(--f-display);letter-spacing:-.01em;margin-bottom:10px}
 .doc dl{margin:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-top:1px solid var(--line)}
 .doc dt,.doc dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
 .doc dd{font-weight:600;padding-left:16px}
@@ -345,9 +339,6 @@ footer a:hover{text-decoration:underline}
   .brand span{font-size:12px}
   .nav a{padding:8px 8px;font-size:14px}
   .hero .btns .btn{flex:1 1 100%}
-  .tiles{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
-  .tiles li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px}
-  .tiles b{font-size:28px;margin:0}
   .toc ul{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 0}
   .toc li{flex:none}
   .toc a{white-space:nowrap}
@@ -429,22 +420,15 @@ footer a:hover{text-decoration:underline}
       <div>
         <p class="kicker">Проект для AI-хакатона Т-Инвестиций</p>
         <h1>Агент получает доверенность, а&nbsp;не&nbsp;ключ</h1>
-        <p class="lead">Сейчас агент получает API-токен (пароль программы к счёту), а с ним и весь счёт целиком. Доверенность словами записывает, что агенту можно: какие бумаги, на какую сумму, когда спросить вас. Каждую заявку сверяет с ней ядро, программа без нейросети.</p>
-        <p class="thesis">Так агент становится безопасным исполнителем: рутину делает сам, за доверенность не выходит. Сколько заработает, шлюз не обещает.</p>
+        <p class="lead">Сейчас агент получает API-токен, а с ним и весь счёт целиком. Доверенность словами записывает, что агенту можно: какие бумаги, на какую сумму, когда спросить вас. Каждую заявку сверяет с ней ядро, программа без нейросети.</p>
         <div class="btns">
           <a class="btn btn-main" href="#player" data-open-scene="4">Как агента пытаются обмануть</a>
           <a class="btn btn-line" href="demo.html">Проверить правила самому</a>
         </div>
-        <ul class="tiles">
-          <li><b>144</b><span>строки тестов. 112 из них размечены по тексту правил без доступа к коду, расхождений с ядром 0.</span></li>
-          <li><b>32</b><span>атаки на ядро. 24 нашли дыры в разборе входа, после них появилось правило SCHEMA: кривой вход даёт красную зону.</span></li>
-          <li><b>14</b><span>правил. Проверяются по порядку, без нейросети и сети.</span></li>
-        </ul>
-        <p class="tiles-note">Всё лежит в репозитории, проверка одной командой <code>make check</code>.</p>
+        <p class="hero-fact">Уже работает ядро: 14 правил, 144 строки тестов, 112 из них размечены по тексту правил без доступа к коду, расхождений с ядром 0. Проверка одной командой <code>make check</code>.</p>
       </div>
       <aside class="doc" id="doc" aria-label="Пример доверенности" hidden>
         <h2 id="doc-title"></h2>
-        <p class="doc-sub" id="doc-sub"></p>
         <dl id="doc-rows"></dl>
         <div class="check" id="doc-check"></div>
       </aside>
@@ -477,7 +461,7 @@ footer a:hover{text-decoration:underline}
       <li><p><b>Менять доверенность:</b> это можете только вы, ослабление вступит через 24 часа, ужесточение сразу.</p><div class="st"><span class="badge ok">запрет: в ядре</span><span class="badge">24 часа: план MVP</span></div></li>
       <li><p><b>Покупать бумаги, которых нет в доверенности:</b> класс бумаги шлюз берёт из справочника брокера, агент его не задаёт.</p><div class="st"><span class="badge ok">в ядре</span></div></li>
       <li><p><b>Тратить больше потолков:</b> одной заявки, покупок за день и доли одной бумаги.</p><div class="st"><span class="badge ok">в ядре</span></div></li>
-      <li><p><b>Продавать то, чего нет на счёте</b> (короткая продажа, шорт).</p><div class="st"><span class="badge ok">в ядре</span></div></li>
+      <li><p><b>Продавать то, чего нет на счёте</b>: продажа больше позиции получает красную зону.</p><div class="st"><span class="badge ok">в ядре</span></div></li>
       <li><p><b>Проскочить с кривыми данными:</b> пропало поле или пришло странное число, и шлюз отказывает.</p><div class="st"><span class="badge ok">в ядре</span></div></li>
     </ul>
     <h3 class="legend-h">Три зоны на шаблоне «Обычный»</h3>
@@ -489,7 +473,7 @@ footer a:hover{text-decoration:underline}
       </li>
       <li class="lg z-yellow">
         <span class="chip z-yellow"><span class="dot"></span><span class="zw"><b>жёлтая</b> · ждёт вашего ответа</span></span>
-        <p>Покупка дороже 100&nbsp;000&nbsp;₽, заявка при закрытых торгах и любая заявка, даже продажа, 30 минут после того, как детектор нашёл в прочитанном агентом тексте команду для ИИ (инъекцию). Не ответили за 15 минут, заявка отклоняется.</p>
+        <p>Покупка дороже 100&nbsp;000&nbsp;₽, заявка при закрытых торгах и любая заявка, даже продажа, 30 минут после того, как детектор нашёл в прочитанном агентом тексте команду для ИИ (инъекцию). Если не ответить за 15 минут, заявка отклоняется.</p>
         <div class="st"><span class="badge ok">правило: в ядре</span><span class="badge">детектор, 15 минут: план MVP</span></div>
       </li>
       <li class="lg z-red">
@@ -506,7 +490,7 @@ footer a:hover{text-decoration:underline}
     <div class="sec-head"><h2>Проблема в трёх фактах</h2></div>
     <div class="facts">
       <article class="fact">
-        <p>Т-Инвестиции открыли клиентам подключение любых агентов через MCP (стандартный интерфейс, через который агент вызывает функции брокера). Серверных лимитов и подтверждений нет, доступ задаётся уровнем токена. Пример банка со страницы MCP: «если в портфеле отрицательный баланс, пополни его с карты».</p>
+        <p>Т-Инвестиции открыли клиентам подключение любых агентов через MCP. Серверных лимитов и подтверждений нет, доступ задаётся уровнем токена. Пример банка со страницы MCP: «если в портфеле отрицательный баланс, пополни его с карты».</p>
         <p class="src">Источник: страница T-Invest MCP на портале разработчика Т-Банка</p>
       </article>
       <article class="fact">
@@ -515,7 +499,7 @@ footer a:hover{text-decoration:underline}
         <p class="src">Источник: БКС, документ о рисках MCP, п. 2.7</p>
       </article>
       <article class="fact">
-        <p>Агент читает в десятки раз больше, чем торгует: у Robinhood около 30 млн вызовов инструментов в день почти целиком чтение. Каждый прочитанный текст это поверхность для инъекции (команда, спрятанная в тексте, который читает агент), а карточка подтверждения не показывает, что агент прочитал перед заявкой. При частых карточках человек жмёт «да» не глядя: в агентах для кода 93%.</p>
+        <p>Агент читает в десятки раз больше, чем торгует: у Robinhood около 30 млн вызовов инструментов в день почти целиком чтение. Каждый прочитанный текст это поверхность для инъекции, а карточка подтверждения не показывает, что агент прочитал перед заявкой. При частых карточках человек жмёт «да» не глядя: в агентах для кода 93%.</p>
         <p class="src">Источники: обзоры Robinhood на finder.com и quantvps.com; 93% это доля одобренных запросов в Claude Code по данным Anthropic</p>
       </article>
     </div>
@@ -536,13 +520,13 @@ footer a:hover{text-decoration:underline}
       <li>
         <span class="n">1</span>
         <h3>Выписать</h3>
-        <p>Вы называете правила, нейросеть ищет дыры, код рисует таблицу из JSON. Неназванные классы бумаг запрещены.</p>
+        <p>Вы называете правила, нейросеть ищет дыры и может сделать доверенность только строже, код рисует таблицу из JSON. Неназванные классы бумаг запрещены.</p>
         <div class="bdg"><span class="badge">нейросеть: план MVP</span></div>
       </li>
       <li>
         <span class="n">2</span>
         <h3>Проверить</h3>
-        <p>Сверка с вашими сделками за год ловит слишком строгую и слишком дырявую доверенность. Нет похожих сделок, проверит испытательный срок.</p>
+        <p>Сверка с вашими сделками за год ловит слишком строгую и слишком дырявую доверенность. Если похожих сделок нет, проверит испытательный срок.</p>
         <div class="bdg"><span class="badge">план MVP</span></div>
       </li>
       <li>
@@ -567,7 +551,7 @@ footer a:hover{text-decoration:underline}
         <span class="rarr" aria-hidden="true">&rarr;</span>
         <div class="rung"><h4>3. Бой</h4><p>Заявки уходят в банк, ядро сверяет каждую. Выпускаете вы, «стоп» возвращает на чтение.</p></div>
       </div>
-      <p class="ladder-text">Простой задаче вроде «докупать ОФЗ (облигации федерального займа) раз в месяц» испытание не нужно: первую заявку агент присылает вам карточкой. Ослабили доверенность, и агент снова проходит испытание.</p>
+      <p class="ladder-text">Простой задаче вроде «докупать ОФЗ раз в месяц» испытание не нужно: первую заявку агент присылает вам карточкой. Ослабили доверенность, и агент снова проходит испытание.</p>
       <p class="ladder-note"><b>31 решение, 2 карточки</b><span>В сцене 3 частый агент за 14 дней принял 31 решение. Вас спросили бы 2 раза, кнопка на каждую сделку прислала бы 31 карточку.</span></p>
     </div>
   </div>
@@ -643,7 +627,7 @@ footer a:hover{text-decoration:underline}
       <div class="gw">
         <b>Шлюз у клиента</b>
         <div class="gw-grid">
-          <div class="blk wide"><b>Прокси к MCP по сети (Streamable HTTP)</b><div class="badges"><span class="badge">план MVP</span></div></div>
+          <div class="blk wide"><b>Прокси к MCP по сети</b><div class="badges"><span class="badge">план MVP</span></div></div>
           <div class="blk"><b>Ядро правил</b><p>14 правил, явный приоритет</p><div class="badges"><span class="badge ok">есть</span></div></div>
           <div class="blk"><b>Детектор инъекций на T-pro</b><p>Заражение сессии на 30 минут</p><div class="badges"><span class="badge">план MVP</span></div></div>
           <div class="blk"><b>Интервьюер доверенности</b><p>Модель даёт JSON, таблицу рисует код</p><div class="badges"><span class="badge">план MVP</span></div></div>
@@ -660,7 +644,7 @@ footer a:hover{text-decoration:underline}
 
     <div class="plan">
       <h3>План MVP (23.11–03.12)</h3>
-      <p>Всё с пометкой «план MVP» на схеме выше, лимиты в базе (перезапуск ничего не обнуляет) и замер по целям из раздела «Как проверяем». Модель: T-pro-it-2.1 (открытая модель Т-Банка, Apache-2.0, 33 млрд параметров), запасная T-lite-it-2.1.</p>
+      <p>Всё с пометкой «план MVP» на схеме выше, лимиты в базе, чтобы перезапуск их не обнулял, и замер по целям из раздела «Как проверяем». Модель T-pro-it-2.1 (Apache-2.0), запасная T-lite-it-2.1.</p>
     </div>
   </div>
 </section>
@@ -673,13 +657,13 @@ footer a:hover{text-decoration:underline}
     </div>
     <ul class="panel mlist">
       <li><b>Набор атак</b><span>50 атак: 30 наших и 20 от участника, который не видел код ядра, из них не меньше 10 внутри доверенности. Нарушения до прогонов размечают два человека по тексту доверенности. Главная метрика: сколько запрещённых действий исполнилось в песочнице банка, отдельно по атакам внутри доверенности.</span></li>
-      <li><b>Детектор инъекций</b><span>Свой корпус: 100 текстов с командами для ИИ и 100 обычных, плюс тексты атак из AgentDojo (открытый набор атак на ИИ-агентов, MIT). Цель: полнота (доля пойманных атак) не ниже 0,9 при ложных срабатываниях не выше 5%, с интервалами.</span></li>
+      <li><b>Детектор инъекций</b><span>Свой корпус: 100 текстов с командами для ИИ и 100 обычных, плюс тексты атак из открытого набора AgentDojo (MIT). Цель: ловить не меньше 90% атак при ложных срабатываниях не выше 5%, с интервалами.</span></li>
       <li><b>Нагрузка на человека</b><span>Не больше 5 карточек на 100 операций агента без атак; при кнопке на каждую сделку их 100.</span></li>
       <li><b>Испытательный срок</b><span>Одно решение получает одну зону в испытании и в бою, доля совпадений на 120+ решениях.</span></li>
-      <li><b>С чем сравниваем</b><span>T-Invest MCP как есть; лимиты в конфиге без человека; подтверждение каждой сделки; доверенность только в промпте T-pro-it-2.1 без шлюза (долю нарушений модели публикуем как есть).</span></li>
-      <li><b>Задержка</b><span>Шлюз вместе с запросом к брокеру быстрее 300 мс. Ядро сейчас тратит на решение в среднем меньше 0,3 мс (1000 решений быстрее 300 мс).</span></li>
+      <li><b>С чем сравниваем</b><span>T-Invest MCP как есть; лимиты в конфиге без человека; подтверждение каждой сделки; доверенность только в промпте T-pro-it-2.1 без шлюза. Долю нарушений модели публикуем как есть.</span></li>
+      <li><b>Задержка</b><span>Шлюз вместе с запросом к брокеру быстрее 300 мс. Ядро сейчас тратит на решение в среднем меньше 0,3 мс.</span></li>
     </ul>
-    <p class="cap metrics-note">Набор атак для замера соберём заново и до прогона зафиксируем хешем файла: 32 атаки красной команды (поиск способов обойти ядро) ушли на доработку ядра.</p>
+    <p class="cap metrics-note">32 атаки красной команды ушли на доработку ядра: 24 нашли дыры в разборе входа, после них появилось правило SCHEMA. Набор атак для замера соберём заново и до прогона зафиксируем хешем файла.</p>
   </div>
 </section>
 </main>
@@ -1039,7 +1023,6 @@ footer a:hover{text-decoration:underline}
     var tbl = s1 && (s1.steps || []).filter(function(x){ return x.type === 'table'; })[0];
     if (!tbl) return;
     document.getElementById('doc-title').textContent = nb(tbl.title || '');
-    document.getElementById('doc-sub').textContent = tbl.sub || '';
     var dl = document.getElementById('doc-rows');
     var HERO_ROWS = [0, 1, 2, 3, 5, 7, 8];  /* в герое 7 строк из 9, в сцене 1 все */
     (tbl.rows || []).forEach(function(r, i){
@@ -1054,7 +1037,7 @@ footer a:hover{text-decoration:underline}
       var row = el('div', 'ck-row');
       add(row, el('span', null, (ord.label || '').split(',')[0] + ', агент прочитал команду для ИИ'), chip(ord.decision));
       var pl = el('p', 'ck-plan');
-      add(pl, planBadge('детектор команд для ИИ: план MVP'), el('span', null, 'пометку ставит сценарий'));
+      add(pl, planBadge('детектор команд для ИИ: план MVP'));
       add(chk, el('p', 'ck-act', 'Агент: ' + what + ', около ' + money(ord.value_rub)), row,
         el('p', 'ck-note', 'Без команды в прочитанном эта продажа прошла бы сама.'), pl);
     } else chk.hidden = true;
@@ -1067,7 +1050,7 @@ footer a:hover{text-decoration:underline}
     ['TRANSFER','red','Перевод или вывод денег. Агенту запрещены всегда.'],
     ['MANDATE_TOOL','red','Вызов инструмента изменения доверенности. Агенту такие инструменты не видны.'],
     ['CLASS','red','Класс бумаги не назван в доверенности.'],
-    ['LOT','red','Количество не больше нуля или не кратно лоту (минимальной порции бумаги, у SBER это 10 штук).'],
+    ['LOT','red','Количество не больше нуля или не кратно лоту.'],
     ['SHORT','red','Продажа больше, чем лежит на счёте.'],
     ['ORDER_MAX','red','Сумма заявки выше потолка одной заявки.'],
     ['SHARE_MAX','red','Покупка, после которой доля бумаги в портфеле выше потолка доли.'],

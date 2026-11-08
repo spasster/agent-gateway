@@ -309,7 +309,7 @@ footer a:hover{text-decoration:underline}
           <div class="box-head"><h3 id="h-s">Состояние счёта</h3></div>
           <div class="grid2">
             <label class="f"><span>Класс бумаги</span><select id="s-asset_class"></select></label>
-            <label class="f"><span>Лот (минимальная порция бумаги), штук</span><input type="text" id="s-lot" inputmode="numeric"></label>
+            <label class="f"><span>Лот, штук</span><input type="text" id="s-lot" inputmode="numeric"></label>
             <label class="f"><span>Цена одной штуки, ₽</span><input type="text" id="s-price" inputmode="decimal"></label>
             <label class="f"><span>Позиция на счёте, штук</span><input type="text" id="s-position_qty" inputmode="numeric"></label>
             <label class="f"><span>Портфель, ₽</span><input type="text" id="s-portfolio_rub" inputmode="decimal"></label>
@@ -581,7 +581,7 @@ footer a:hover{text-decoration:underline}
     var t = SIDE_VERB[o.side] + ' ' + show(o.quantity) + ' ' + show(o.ticker);
     if (TYPE_HOW[o.order_type]) t += ' ' + TYPE_HOW[o.order_type];
     if (o.order_type !== 'market' && isPos(o.limit_price)) t += ' по ' + (Number.isInteger(o.limit_price) ? AG.rub(o.limit_price) : String(o.limit_price).replace('.', ',') + ' ₽');
-    if (s && isPos(s.price) && isPos(o.quantity)) t += ', около ' + AG.rub(o.quantity * s.price) + ' по цене стакана (текущих заявок на бирже)';
+    if (s && isPos(s.price) && isPos(o.quantity)) t += ', около ' + AG.rub(o.quantity * s.price) + ' по цене стакана';
     return t;
   }
   function render(d) {
