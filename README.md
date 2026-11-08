@@ -4,9 +4,9 @@
 
 Команда spasters, проект для AI-хакатона Т-Инвестиций.
 
-**[Лендинг](docs/index.html)** · **[Демо ядра в браузере](docs/demo.html)** · **[Слайды](docs/slides.html)** ([PDF](docs/slides.pdf)) · [Правила словами](docs/rules.md)
+**[Лендинг](https://spasster.github.io/agent-gateway/)** · **[Демо ядра в браузере](https://spasster.github.io/agent-gateway/demo.html)** · **[Слайды](https://spasster.github.io/agent-gateway/slides.html)** ([PDF](https://spasster.github.io/agent-gateway/slides.pdf)) · [Правила словами](docs/rules.md)
 
-Страницы открываются с диска в любом браузере, сервер не нужен. Те же страницы на GitHub Pages: [spasster.github.io/agent-gateway](https://spasster.github.io/agent-gateway/), демо по адресу `/demo.html`, слайды по адресу `/slides.html`.
+Те же страницы лежат в папке [`docs/`](docs/) и открываются с диска в любом браузере, сервер не нужен.
 
 Статус на 10.11.2026: работают ядро правил на Python, 144 строки табличных тестов и зеркало ядра в браузере. Прокси к T-Invest MCP (стандартный интерфейс, через который агент вызывает функции брокера), нейросеть, детектор инъекций (ищет в прочитанных текстах спрятанные команды для ИИ), телеграм-бот и журнал входят в план MVP (23.11–03.12) и пока не измерены.
 
