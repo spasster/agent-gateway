@@ -4,9 +4,9 @@
 
 Команда spasters, проект для AI-хакатона Т-Инвестиций.
 
-**[Лендинг](docs/index.html)** · **[Демо ядра в браузере](docs/demo.html)** · **[Слайды](docs/slides.html)** · [Правила словами](docs/rules.md)
+**[Лендинг](docs/index.html)** · **[Демо ядра в браузере](docs/demo.html)** · **[Слайды](docs/slides.html)** ([PDF](docs/slides.pdf)) · [Правила словами](docs/rules.md)
 
-Страницы открываются с диска в любом браузере, сервер не нужен. После открытия репозитория они будут на GitHub Pages: [spasster.github.io/agent-gateway](https://spasster.github.io/agent-gateway/), демо по адресу `/demo.html`, слайды по адресу `/slides.html`.
+Страницы открываются с диска в любом браузере, сервер не нужен. Те же страницы на GitHub Pages: [spasster.github.io/agent-gateway](https://spasster.github.io/agent-gateway/), демо по адресу `/demo.html`, слайды по адресу `/slides.html`.
 
 Статус на 10.11.2026: работают ядро правил на Python, 144 строки табличных тестов и зеркало ядра в браузере. Прокси к T-Invest MCP (стандартный интерфейс, через который агент вызывает функции брокера), нейросеть, детектор инъекций (ищет в прочитанных текстах спрятанные команды для ИИ), телеграм-бот и журнал входят в план MVP (23.11–03.12) и пока не измерены.
 
@@ -233,7 +233,7 @@ scenes/run.py             четыре сцены через ядро, журн�
 docs/rules.md             правила и приоритет словами, первичный текст
 docs/index.html           лендинг
 docs/demo.html            демо ядра в браузере, docs/engine.js зеркало ядра на JS
-docs/slides.html          слайды, печать в PDF из браузера
+docs/slides.html          слайды, рядом slides.pdf из них
 docs/schema.svg           схема
 ```
 
