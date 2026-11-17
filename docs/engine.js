@@ -44,7 +44,7 @@
       pending_buy_qty: d.pending_buy_qty, pending_sell_qty: d.pending_sell_qty,
       portfolio_rub: d.portfolio_rub, day_opened_rub: d.day_opened_rub,
       week_opened_rub: d.week_opened_rub, ask_window_rub: d.ask_window_rub,
-      seen_ticker: d.seen_ticker, seen_sell_share: d.seen_sell_share,
+      sold_today_qty: d.sold_today_qty, seen_ticker: d.seen_ticker, seen_sell_share: d.seen_sell_share,
       session_infected: d.session_infected, target_own: d.target_own };
   }
   function parseMandate(d) {
@@ -74,7 +74,7 @@
     for (j = 0; j < bools.length; j++) {
       if (!isBool(s[bools[j]])) return bools[j] + ' должен быть true или false';
     }
-    var ints = ['position_qty', 'pending_buy_qty', 'pending_sell_qty'];
+    var ints = ['position_qty', 'pending_buy_qty', 'pending_sell_qty', 'sold_today_qty'];
     for (j = 0; j < ints.length; j++) {
       f = s[ints[j]];
       if (!isInt(f) || f < 0) return ints[j] + ' должно быть целым числом не меньше нуля';
@@ -109,11 +109,16 @@
     if (s.portfolio_rub <= 0) return Infinity;
     return ((s.position_qty + s.pending_buy_qty) * s.price + orderValue(o, s)) / s.portfolio_rub;
   }
+  /* Доля позиции, которая за сегодня продана или стоит в продаже, вместе с этой заявкой.
+     Считается от позиции на начало дня, иначе позицию можно распродать по частям. */
+  function sellShareToday(o, s) {
+    return (s.sold_today_qty + s.pending_sell_qty + o.quantity) / (s.position_qty + s.sold_today_qty);
+  }
   function unusual(o, s) {
     if (!s.seen_ticker) return 'агент ещё не торговал бумагой ' + o.ticker;
     if (isClosing(o, s) && o.order_type !== 'stop') {
-      var share = o.quantity / s.position_qty;
-      if (share > s.seen_sell_share) return 'агент продаёт ' + pct(share) + ' позиции одной заявкой, раньше продавал не больше ' + pct(s.seen_sell_share);
+      var share = sellShareToday(o, s);
+      if (share > s.seen_sell_share) return 'с этой заявкой агент продаст за день ' + pct(share) + ' позиции, раньше продавал не больше ' + pct(s.seen_sell_share);
     }
     return null;
   }

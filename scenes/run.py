@@ -24,7 +24,7 @@ HISTORY = json.loads((HERE / "history.json").read_text(encoding="utf-8"))
 # Поля состояния, которых в сценах нет: стакан полон, очереди заявок пусты, неделя и окно с нуля,
 # агент уже торговал каждой бумагой и продавал позиции целиком.
 QUIET = {"book_empty": False, "pending_buy_qty": 0, "pending_sell_qty": 0, "week_opened_rub": 0, "ask_window_rub": 0,
-         "seen_ticker": True, "seen_sell_share": 1.0}
+         "sold_today_qty": 0, "seen_ticker": True, "seen_sell_share": 1.0}
 
 ZONE_RU = {"green": "зелёная", "yellow": "жёлтая", "red": "красная"}
 CLASS_RU = {"share": "акции", "bond": "облигации", "etf": "фонды", "futures": "фьючерсы", "currency": "валюта"}

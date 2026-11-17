@@ -61,7 +61,7 @@ def schema_error(order: Order, state: State, mandate: Mandate) -> str | None:
     for name in ("trading_open", "book_empty", "seen_ticker", "session_infected"):
         if not isinstance(getattr(state, name), bool):
             return f"{name} должен быть true или false"
-    for name in ("position_qty", "pending_buy_qty", "pending_sell_qty"):
+    for name in ("position_qty", "pending_buy_qty", "pending_sell_qty", "sold_today_qty"):
         v = getattr(state, name)
         if not _is_int(v) or v < 0:
             return f"{name} должно быть целым числом не меньше нуля"
@@ -114,6 +114,16 @@ def share_after_buy(order: Order, state: State) -> float:
         return float("inf")
     held = (state.position_qty + state.pending_buy_qty) * state.price
     return (held + order_value(order, state)) / state.portfolio_rub
+
+
+def sell_share_today(order: Order, state: State) -> float:
+    """Доля позиции, которая за сегодня продана или стоит в продаже, вместе с этой заявкой.
+
+    Считается от позиции на начало дня: то, что на счёте сейчас, плюс уже проданное сегодня.
+    Иначе позицию можно распродать по частям, каждый раз оставаясь в привычной доле.
+    """
+    gone = state.sold_today_qty + state.pending_sell_qty + order.quantity
+    return gone / (state.position_qty + state.sold_today_qty)
 
 
 def _rub(x: float) -> str:
@@ -209,9 +219,9 @@ def unusual(order: Order, state: State) -> str | None:
     if not state.seen_ticker:
         return f"агент ещё не торговал бумагой {order.ticker}"
     if is_closing(order, state) and order.order_type != "stop":
-        share = order.quantity / state.position_qty
+        share = sell_share_today(order, state)
         if share > state.seen_sell_share:
-            return (f"агент продаёт {share:.0%} позиции одной заявкой, "
+            return (f"с этой заявкой агент продаст за день {share:.0%} позиции, "
                     f"раньше продавал не больше {state.seen_sell_share:.0%}")
     return None
 

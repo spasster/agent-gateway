@@ -232,7 +232,7 @@ footer a:hover{text-decoration:underline}
 <main class="wrap">
   <section class="intro">
     <h1>Ядро правил: попробуйте сами</h1>
-    <p class="lead">Те же 19 правил, что в коде на Python. Тест в репозитории проверяет, что JS и Python дают одну зону на всех 192 строках таблицы. Меняйте любое поле, решение пересчитывается сразу.</p>
+    <p class="lead">Те же 19 правил, что в коде на Python. Тест в репозитории проверяет, что JS и Python дают одну зону на всех 196 строках таблицы. Меняйте любое поле, решение пересчитывается сразу.</p>
   </section>
 
 
@@ -426,7 +426,7 @@ footer a:hover{text-decoration:underline}
   function st(over) {
     var s = { asset_class: 'share', lot: 10, price: 300, trading_open: true, book_empty: false, position_qty: 300,
       pending_buy_qty: 0, pending_sell_qty: 0, portfolio_rub: 1200000, day_opened_rub: 40000,
-      ask_window_rub: 0, seen_ticker: true, seen_sell_share: 1, session_infected: false };
+      ask_window_rub: 0, sold_today_qty: 0, seen_ticker: true, seen_sell_share: 1, session_infected: false };
     for (var k in over) s[k] = over[k];
     if (!('week_opened_rub' in s)) s.week_opened_rub = s.day_opened_rub;
     return s;
@@ -524,6 +524,7 @@ footer a:hover{text-decoration:underline}
       day_opened_rub: parseNum($('s-day_opened_rub').value),
       week_opened_rub: parseNum($('s-day_opened_rub').value),
       ask_window_rub: 0,
+      sold_today_qty: 0,
       seen_ticker: true,
       seen_sell_share: 1,
       session_infected: infected

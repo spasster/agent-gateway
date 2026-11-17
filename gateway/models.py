@@ -73,6 +73,7 @@ class State:
     day_opened_rub: Any = None
     week_opened_rub: Any = None
     ask_window_rub: Any = None
+    sold_today_qty: Any = None
     seen_ticker: Any = None
     seen_sell_share: Any = None
     session_infected: Any = None
