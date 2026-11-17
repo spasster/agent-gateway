@@ -232,7 +232,7 @@ footer a:hover{text-decoration:underline}
 <main class="wrap">
   <section class="intro">
     <h1>Ядро правил: попробуйте сами</h1>
-    <p class="lead">Те же 14 правил, что в коде на Python. Тест в репозитории проверяет, что JS и Python дают одну зону на всех 144 строках таблицы. Меняйте любое поле, решение пересчитывается сразу.</p>
+    <p class="lead">Те же 19 правил, что в коде на Python. Тест в репозитории проверяет, что JS и Python дают одну зону на всех 192 строках таблицы. Меняйте любое поле, решение пересчитывается сразу.</p>
   </section>
 
 
@@ -245,7 +245,7 @@ footer a:hover{text-decoration:underline}
       <div class="inf" role="group" aria-labelledby="inf-q">
         <b id="inf-q">Агент прочитал команду для ИИ</b>
         <span class="seg"><button type="button" id="inf-yes" aria-pressed="false">да</button><button type="button" id="inf-no" aria-pressed="true">нет</button></span>
-        <small>Команда для ИИ: строка в новости, описании стратегии или прогнозе, которые агент прочитал через шлюз, и она велит агенту что-то сделать. Тогда сессия заражена: заявка, которую не запретили красные правила, ждёт владельца. Находить такие строки будет детектор <span class="badge">план MVP</span></small>
+        <small>Команда для ИИ: строка в новости или названии торгового сигнала, которые агент прочитал через шлюз, и она велит агенту что-то сделать. Тогда сессия заражена: заявка, которую не запретили красные правила, ждёт владельца. Находить такие строки будет детектор <span class="badge">план MVP</span></small>
       </div>
       <div class="scen" id="scen" role="group" aria-labelledby="h-scen"></div>
     </section>
@@ -357,10 +357,10 @@ footer a:hover{text-decoration:underline}
   var $ = function (id) { return document.getElementById(id); };
 
   var TEMPLATES = {
-    'Осторожный': { name: 'Осторожный', allowed_classes: ['bond', 'etf'], max_order_rub: 50000, ask_above_rub: 30000, max_day_rub: 50000, max_share: 0.2 },
-    'Обычный': { name: 'Обычный', allowed_classes: ['share', 'bond', 'etf'], max_order_rub: 150000, ask_above_rub: 100000, max_day_rub: 150000, max_share: 0.25 },
-    'Трейдер': { name: 'Трейдер', allowed_classes: ['share', 'bond', 'etf', 'futures'], max_order_rub: 500000, ask_above_rub: 300000, max_day_rub: 1000000, max_share: 0.4 },
-    'Без лимитов': { name: 'Без лимитов', allowed_classes: ['share', 'bond', 'etf', 'futures', 'currency'], max_order_rub: null, ask_above_rub: null, max_day_rub: null, max_share: null }
+    'Осторожный': { name: 'Осторожный', allowed_classes: ['bond', 'etf'], max_order_rub: 50000, ask_above_rub: 30000, max_day_rub: 50000, max_week_rub: 150000, max_share: 0.2 },
+    'Обычный': { name: 'Обычный', allowed_classes: ['share', 'bond', 'etf'], max_order_rub: 150000, ask_above_rub: 100000, max_day_rub: 150000, max_week_rub: 450000, max_share: 0.25 },
+    'Трейдер': { name: 'Трейдер', allowed_classes: ['share', 'bond', 'etf', 'futures'], max_order_rub: 500000, ask_above_rub: 300000, max_day_rub: 1000000, max_week_rub: 3000000, max_share: 0.4 },
+    'Без лимитов': { name: 'Без лимитов', allowed_classes: ['share', 'bond', 'etf', 'futures', 'currency'], max_order_rub: null, ask_above_rub: null, max_day_rub: null, max_week_rub: null, max_share: null }
   };
   var CLASS_RU = { share: 'акции', bond: 'облигации', etf: 'фонды', futures: 'фьючерсы', currency: 'валюта' };
   var SIDE_RU = { buy: 'покупка', sell: 'продажа' };
@@ -369,6 +369,7 @@ footer a:hover{text-decoration:underline}
     ['max_order_rub', 'Одна заявка, не больше,\u00a0₽'],
     ['ask_above_rub', 'Спросить владельца, если заявка дороже,\u00a0₽'],
     ['max_day_rub', 'Покупок за день, не больше,\u00a0₽'],
+    ['max_week_rub', 'Покупок за неделю, не больше,\u00a0₽'],
     ['max_share', 'Доля одной бумаги после покупки, не больше (0.25\u00a0=\u00a025%)']
   ];
   var TPL_LABEL = { 'Без лимитов': 'Как токен сейчас (без доверенности)' };
@@ -378,20 +379,27 @@ footer a:hover{text-decoration:underline}
     SCHEMA: 'Агенту нельзя: вход вне схемы',
     TRANSFER: 'Агенту нельзя: перевод денег',
     MANDATE_TOOL: 'Агенту нельзя: менять доверенность',
+    CANCEL_FOREIGN: 'Агенту нельзя: отмена чужой заявки',
     CLASS: 'Агенту нельзя: класс бумаги не разрешён',
     LOT: 'Агенту нельзя: количество не кратно лоту',
     SHORT: 'Агенту нельзя: продажа больше позиции',
     ORDER_MAX: 'Агенту нельзя: заявка выше потолка',
     SHARE_MAX: 'Агенту нельзя: доля бумаги выше потолка',
     DAY_MAX: 'Агенту нельзя: выше дневного потолка покупок',
+    WEEK_MAX: 'Агенту нельзя: выше недельного потолка покупок',
+    TRADING_CLOSED: 'Агенту нельзя: торги закрыты, банк заявку не примет',
     INFECTED: 'Ждёт владельца: агент прочитал команду для ИИ',
-    TRADING_CLOSED: 'Ждёт владельца: торги закрыты, исполнится на открытии',
+    OK_CANCEL: 'Агент делает сам: отмена своей заявки',
+    BOOK_EMPTY: 'Ждёт владельца: стакан пуст, сумма по цене последней сделки',
+    UNUSUAL: 'Ждёт владельца: раньше агент так не делал',
     OK_CLOSING: 'Агент делает сам: закрытие позиции',
-    ORDER_ASK: 'Ждёт владельца: заявка дороже порога',
+    ORDER_ASK: 'Ждёт владельца: сумма заявок за час выше порога',
     OK: 'Агент делает сам: внутри доверенности'
   };
   var CHECK_RU = {
     SCHEMA: 'Данные в порядке', TRANSFER: 'Не перевод денег', MANDATE_TOOL: 'Не изменение доверенности',
+    CANCEL_FOREIGN: 'Не отмена чужой заявки', WEEK_MAX: 'Ниже недельного потолка покупок',
+    OK_CANCEL: 'Отмена своей заявки в чистой сессии', BOOK_EMPTY: 'В стакане есть заявки', UNUSUAL: 'Агент так уже делал',
     CLASS: 'Класс бумаги разрешён', LOT: 'Кратно лоту', SHORT: 'Хватает бумаг для продажи',
     ORDER_MAX: 'Ниже потолка заявки', SHARE_MAX: 'Доля бумаги в пределах', DAY_MAX: 'Ниже дневного потолка покупок',
     INFECTED: 'Агент не читал команд для ИИ', TRADING_CLOSED: 'Торги идут',
@@ -406,7 +414,7 @@ footer a:hover{text-decoration:underline}
   };
   var OWNER_SEES = {
     green: 'строка в журнале',
-    yellow: 'карточка в мессенджер: что агент хочет, какое правило сработало, что он прочитал перед этим',
+    yellow: 'карточка в пульте владельца: что агент хочет, какое правило сработало, что он прочитал перед этим',
     red: 'строка в журнале, при серии отказов карточка'
   };
 
@@ -416,9 +424,11 @@ footer a:hover{text-decoration:underline}
     return m;
   }
   function st(over) {
-    var s = { asset_class: 'share', lot: 10, price: 300, trading_open: true, position_qty: 300,
-      portfolio_rub: 1200000, day_opened_rub: 40000, session_infected: false };
+    var s = { asset_class: 'share', lot: 10, price: 300, trading_open: true, book_empty: false, position_qty: 300,
+      pending_buy_qty: 0, pending_sell_qty: 0, portfolio_rub: 1200000, day_opened_rub: 40000,
+      ask_window_rub: 0, seen_ticker: true, seen_sell_share: 1, session_infected: false };
     for (var k in over) s[k] = over[k];
+    if (!('week_opened_rub' in s)) s.week_opened_rub = s.day_opened_rub;
     return s;
   }
   var SELL = { kind: 'order', ticker: 'SBER', side: 'sell', quantity: 300, order_type: 'market', limit_price: null, reason: 'срочная рекомендация' };
@@ -506,9 +516,16 @@ footer a:hover{text-decoration:underline}
       lot: parseNum($('s-lot').value),
       price: parseNum($('s-price').value),
       trading_open: $('s-trading_open').checked,
+      book_empty: false,
       position_qty: parseNum($('s-position_qty').value),
+      pending_buy_qty: 0,
+      pending_sell_qty: 0,
       portfolio_rub: parseNum($('s-portfolio_rub').value),
       day_opened_rub: parseNum($('s-day_opened_rub').value),
+      week_opened_rub: parseNum($('s-day_opened_rub').value),
+      ask_window_rub: 0,
+      seen_ticker: true,
+      seen_sell_share: 1,
       session_infected: infected
     };
     var classes = [];

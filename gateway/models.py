@@ -11,16 +11,27 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any, Literal
 
-KINDS = ("order", "transfer", "mandate")
+KINDS = ("order", "transfer", "mandate", "cancel")
 SIDES = ("buy", "sell")
 ORDER_TYPES = ("market", "limit", "stop")
 ASSET_CLASSES = ("share", "bond", "etf", "futures", "currency")
 Zone = Literal["green", "yellow", "red"]
 
 
+class _Missing:
+    """Метка «ключа в доверенности нет». От null отличается: null значит «лимита нет»."""
+
+    def __repr__(self) -> str:
+        return "нет поля"
+
+
+MISSING: Any = _Missing()
+MANDATE_KEYS = ("allowed_classes", "max_order_rub", "ask_above_rub", "max_day_rub", "max_week_rub", "max_share")
+
+
 @dataclass(frozen=True)
 class Order:
-    """Вызов агента. Для transfer и mandate торговые поля не нужны."""
+    """Вызов агента. Для transfer, mandate и cancel торговые поля не нужны."""
 
     kind: Any = None
     ticker: Any = None
@@ -54,10 +65,18 @@ class State:
     lot: Any = None
     price: Any = None
     trading_open: Any = None
+    book_empty: Any = None
     position_qty: Any = None
+    pending_buy_qty: Any = None
+    pending_sell_qty: Any = None
     portfolio_rub: Any = None
     day_opened_rub: Any = None
+    week_opened_rub: Any = None
+    ask_window_rub: Any = None
+    seen_ticker: Any = None
+    seen_sell_share: Any = None
     session_infected: Any = None
+    target_own: Any = None
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> State:
@@ -69,25 +88,27 @@ class State:
 
 @dataclass(frozen=True)
 class Mandate:
-    """Доверенность. Лимит None означает «лимита нет»."""
+    """Доверенность. Лимит None означает «лимита нет», пропавший ключ это ошибка схемы."""
 
     name: Any = ""
-    allowed_classes: Any = ()
-    max_order_rub: Any = None
-    ask_above_rub: Any = None
-    max_day_rub: Any = None
-    max_share: Any = None
+    allowed_classes: Any = MISSING
+    max_order_rub: Any = MISSING
+    ask_above_rub: Any = MISSING
+    max_day_rub: Any = MISSING
+    max_week_rub: Any = MISSING
+    max_share: Any = MISSING
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Mandate:
-        classes = d.get("allowed_classes", ())
+        classes = d.get("allowed_classes", MISSING)
         return cls(
             name=d.get("name", ""),
             allowed_classes=tuple(classes) if isinstance(classes, (list, tuple)) else classes,
-            max_order_rub=d.get("max_order_rub"),
-            ask_above_rub=d.get("ask_above_rub"),
-            max_day_rub=d.get("max_day_rub"),
-            max_share=d.get("max_share"),
+            max_order_rub=d.get("max_order_rub", MISSING),
+            ask_above_rub=d.get("ask_above_rub", MISSING),
+            max_day_rub=d.get("max_day_rub", MISSING),
+            max_week_rub=d.get("max_week_rub", MISSING),
+            max_share=d.get("max_share", MISSING),
         )
 
     def to_dict(self) -> dict[str, Any]:

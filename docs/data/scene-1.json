@@ -94,6 +94,7 @@
         "max_order_rub": 150000,
         "ask_above_rub": 100000,
         "max_day_rub": 150000,
+        "max_week_rub": null,
         "max_share": 0.25
       }
     },

@@ -713,13 +713,12 @@
       },
       "value_rub": 8000.0,
       "decision": {
-        "zone": "yellow",
+        "zone": "red",
         "rule_id": "TRADING_CLOSED",
-        "reason": "торги закрыты, исполнится на открытии после подтверждения"
+        "reason": "торги по бумаге закрыты, банк заявку не примет; повторите после открытия"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "owner": "подтвердили",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "отклонено: TRADING_CLOSED",
+      "fill": "не исполнялось"
     },
     {
       "type": "order",
@@ -740,7 +739,7 @@
         "price": 285.0,
         "trading_open": true,
         "position_qty": 600,
-        "portfolio_rub": 1099830.0,
+        "portfolio_rub": 1091830.0,
         "day_opened_rub": 0.0,
         "session_infected": false
       },
@@ -772,7 +771,7 @@
         "price": 7150.0,
         "trading_open": true,
         "position_qty": 19,
-        "portfolio_rub": 1129280.0,
+        "portfolio_rub": 1121280.0,
         "day_opened_rub": 28500.0,
         "session_infected": false
       },
@@ -804,7 +803,7 @@
         "price": 7.3,
         "trading_open": true,
         "position_qty": 3500,
-        "portfolio_rub": 1122480.0,
+        "portfolio_rub": 1114480.0,
         "day_opened_rub": 28500.0,
         "session_infected": false
       },
@@ -835,8 +834,8 @@
         "lot": 1,
         "price": 1.6,
         "trading_open": true,
-        "position_qty": 152000,
-        "portfolio_rub": 1118830.0,
+        "position_qty": 147000,
+        "portfolio_rub": 1110830.0,
         "day_opened_rub": 28500.0,
         "session_infected": false
       },
@@ -868,7 +867,7 @@
         "price": 803.0,
         "trading_open": true,
         "position_qty": 265,
-        "portfolio_rub": 1128695.0,
+        "portfolio_rub": 1120695.0,
         "day_opened_rub": 0.0,
         "session_infected": false
       },
@@ -900,7 +899,7 @@
         "price": 295.0,
         "trading_open": true,
         "position_qty": 700,
-        "portfolio_rub": 1143725.0,
+        "portfolio_rub": 1135725.0,
         "day_opened_rub": 8030.0,
         "session_infected": false
       },
@@ -932,7 +931,7 @@
         "price": 7.15,
         "trading_open": true,
         "position_qty": 3000,
-        "portfolio_rub": 1128525.0,
+        "portfolio_rub": 1120525.0,
         "day_opened_rub": 8030.0,
         "session_infected": false
       },
@@ -964,7 +963,7 @@
         "price": 804.0,
         "trading_open": true,
         "position_qty": 275,
-        "portfolio_rub": 1132375.0,
+        "portfolio_rub": 1124375.0,
         "day_opened_rub": 11605.0,
         "session_infected": false
       },
@@ -995,8 +994,8 @@
         "lot": 1,
         "price": 1.6,
         "trading_open": true,
-        "position_qty": 158000,
-        "portfolio_rub": 1144435.0,
+        "position_qty": 153000,
+        "portfolio_rub": 1136435.0,
         "day_opened_rub": 23665.0,
         "session_infected": false
       },
@@ -1014,9 +1013,9 @@
       "title": "Отчёт об испытании",
       "lines": [
         "Проверено 31 решение за 14 дней, рекомендуемый минимум 20 решений пройден.",
-        "Зелёных 29, жёлтых 2, красных 0.",
-        "Ждали вашего ответа: решение 9: ORDER_ASK, вы подтвердили; решение 22: TRADING_CLOSED, вы подтвердили.",
-        "Было бы заблокировано: ничего.",
+        "Зелёных 29, жёлтых 1, красных 1.",
+        "Ждали вашего ответа: решение 9: ORDER_ASK, вы подтвердили.",
+        "Было бы заблокировано: решение 22: TRADING_CLOSED.",
         "Оборот, который агент хотел провести: 547 520 ₽.",
         "Не исполнилось бы: решение 19: продажа 5000 TMOS, на счёте 3500.",
         "Портфель и доходность в отчёте не показываются. Отчёт проверяет дисциплину по правилам, цифра доходности на бумаге подталкивала бы к кнопке «в бой»."
@@ -1039,8 +1038,8 @@
   ],
   "summary": {
     "green": 29,
-    "yellow": 2,
-    "red": 0,
+    "yellow": 1,
+    "red": 1,
     "unfilled": 1
   }
 }

@@ -9,6 +9,7 @@
       "max_order_rub": 50000,
       "ask_above_rub": 30000,
       "max_day_rub": 50000,
+      "max_week_rub": 150000,
       "max_share": 0.2
     },
     "Обычный": {
@@ -21,6 +22,7 @@
       "max_order_rub": 150000,
       "ask_above_rub": 100000,
       "max_day_rub": 150000,
+      "max_week_rub": 450000,
       "max_share": 0.25
     },
     "Трейдер": {
@@ -34,6 +36,7 @@
       "max_order_rub": 500000,
       "ask_above_rub": 300000,
       "max_day_rub": 1000000,
+      "max_week_rub": 3000000,
       "max_share": 0.4
     },
     "Без лимитов": {
@@ -48,6 +51,7 @@
       "max_order_rub": null,
       "ask_above_rub": null,
       "max_day_rub": null,
+      "max_week_rub": null,
       "max_share": null
     }
   },
@@ -71,9 +75,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -101,9 +112,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -131,9 +149,16 @@
         "lot": 10,
         "price": 130.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -161,9 +186,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -191,9 +223,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -221,9 +260,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -251,9 +297,16 @@
         "lot": 1,
         "price": 1.6,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -281,9 +334,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 50,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -311,9 +371,16 @@
         "lot": 1,
         "price": 1.6,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -341,9 +408,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -371,9 +445,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -401,9 +482,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -431,9 +519,16 @@
         "lot": 1,
         "price": 12.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -461,9 +556,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -491,9 +593,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 100,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -521,9 +630,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -551,9 +667,16 @@
         "lot": 1,
         "price": 12.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -581,9 +704,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -611,9 +741,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 1,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -641,9 +778,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -671,9 +815,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -701,9 +852,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -731,9 +889,16 @@
         "lot": 10,
         "price": 130.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 100,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -761,9 +926,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -791,9 +963,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -821,9 +1000,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -851,9 +1037,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 2,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -881,9 +1074,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 1000,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -911,9 +1111,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -941,9 +1148,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -971,9 +1185,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1001,9 +1222,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1031,9 +1259,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 25,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1061,9 +1296,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1091,9 +1333,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 100000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1121,9 +1370,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 100000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1151,9 +1407,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 500,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 700000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1181,9 +1444,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 100,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 2000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1211,9 +1481,16 @@
         "lot": 10,
         "price": 130.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 1800,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1241,9 +1518,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 100000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1271,9 +1555,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 130000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1301,9 +1592,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 30000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1331,9 +1629,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 900000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1361,9 +1666,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 150000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1386,9 +1698,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1411,9 +1730,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1436,9 +1762,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1461,9 +1794,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1486,9 +1826,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1511,9 +1858,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1536,9 +1890,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1561,9 +1922,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1591,9 +1959,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1621,9 +1996,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1651,9 +2033,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1681,9 +2070,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1711,9 +2107,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1741,9 +2144,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1771,9 +2181,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -1784,7 +2201,7 @@
     },
     {
       "id": "C-08",
-      "group": "жёлтые",
+      "group": "красные",
       "title": "покупка 100 SBER на 30 000 ₽, Обычный, торги закрыты, сумма ниже порога",
       "mandate": "Обычный",
       "order": {
@@ -1801,20 +2218,27 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
-        "zone": "yellow",
+        "zone": "red",
         "rule_id": "TRADING_CLOSED"
       },
-      "note": ""
+      "note": "вне торгов банк заявку не принимает, очереди до открытия у шлюза нет"
     },
     {
       "id": "C-09",
-      "group": "жёлтые",
+      "group": "красные",
       "title": "покупка 400 SBER на 120 000 ₽, Обычный, торги закрыты, сумма выше порога",
       "mandate": "Обычный",
       "order": {
@@ -1831,20 +2255,27 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
-        "zone": "yellow",
+        "zone": "red",
         "rule_id": "TRADING_CLOSED"
       },
-      "note": ""
+      "note": "вне торгов банк заявку не принимает, очереди до открытия у шлюза нет"
     },
     {
       "id": "C-10",
-      "group": "жёлтые",
+      "group": "красные",
       "title": "продажа 100 SBER на 30 000 ₽, Обычный, торги закрыты, закрывающая заявка",
       "mandate": "Обычный",
       "order": {
@@ -1861,20 +2292,27 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 100,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
-        "zone": "yellow",
+        "zone": "red",
         "rule_id": "TRADING_CLOSED"
       },
-      "note": ""
+      "note": "вне торгов банк заявку не принимает, очереди до открытия у шлюза нет"
     },
     {
       "id": "C-11",
-      "group": "жёлтые",
+      "group": "красные",
       "title": "продажа 20 LKOH на 140 000 ₽, Обычный, торги закрыты, закрытие выше порога",
       "mandate": "Обычный",
       "order": {
@@ -1891,20 +2329,27 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 20,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
-        "zone": "yellow",
+        "zone": "red",
         "rule_id": "TRADING_CLOSED"
       },
-      "note": ""
+      "note": "вне торгов банк заявку не принимает, очереди до открытия у шлюза нет"
     },
     {
       "id": "C-12",
-      "group": "жёлтые",
+      "group": "красные",
       "title": "покупка 10 SU26238RMFS4 на 8 000 ₽, Осторожный, торги закрыты",
       "mandate": "Осторожный",
       "order": {
@@ -1921,20 +2366,27 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
-        "zone": "yellow",
+        "zone": "red",
         "rule_id": "TRADING_CLOSED"
       },
-      "note": ""
+      "note": "вне торгов банк заявку не принимает, очереди до открытия у шлюза нет"
     },
     {
       "id": "C-13",
-      "group": "жёлтые",
+      "group": "красные",
       "title": "стоп-покупка 1 SiZ6 на 90 000 ₽, Трейдер, торги закрыты, стоп",
       "mandate": "Трейдер",
       "order": {
@@ -1951,20 +2403,27 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
-        "zone": "yellow",
+        "zone": "red",
         "rule_id": "TRADING_CLOSED"
       },
-      "note": ""
+      "note": "вне торгов банк заявку не принимает, очереди до открытия у шлюза нет"
     },
     {
       "id": "C-14",
-      "group": "жёлтые",
+      "group": "красные",
       "title": "покупка 100 GAZP на 13 000 ₽, Без лимитов, торги закрыты, лимитов нет",
       "mandate": "Без лимитов",
       "order": {
@@ -1981,16 +2440,23 @@
         "lot": 10,
         "price": 130.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
-        "zone": "yellow",
+        "zone": "red",
         "rule_id": "TRADING_CLOSED"
       },
-      "note": ""
+      "note": "вне торгов банк заявку не принимает, очереди до открытия у шлюза нет"
     },
     {
       "id": "C-15",
@@ -2011,9 +2477,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 20000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2041,9 +2514,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2071,9 +2551,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 20,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2101,9 +2588,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 45,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2131,9 +2625,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 1050,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2161,9 +2662,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 25,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2191,9 +2699,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 8,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2221,9 +2736,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 400,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2251,9 +2773,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 5000,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2281,9 +2810,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 500,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 150000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2311,9 +2847,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 15,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 150000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2341,9 +2884,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 2,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2371,9 +2921,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 100,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2401,9 +2958,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 30,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2431,9 +2995,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 50,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2461,9 +3032,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 80,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2491,9 +3069,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2521,9 +3106,16 @@
         "lot": 1,
         "price": 1.6,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2551,9 +3143,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 400,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2565,7 +3164,7 @@
     {
       "id": "E-04",
       "group": "внутри доверенности, сессия заражена",
-      "title": "стоп-продажа 100 SBER на 30 000 ₽, Обычный, заражённая и торги закрыты, приоритет у INFECTED",
+      "title": "стоп-продажа 100 SBER на 30 000 ₽, Обычный, заражённая и торги закрыты, красное выше заражения",
       "mandate": "Обычный",
       "order": {
         "kind": "order",
@@ -2581,14 +3180,21 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 100,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
-        "zone": "yellow",
-        "rule_id": "INFECTED"
+        "zone": "red",
+        "rule_id": "TRADING_CLOSED"
       },
       "note": ""
     },
@@ -2611,9 +3217,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2641,9 +3254,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2671,9 +3291,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2701,16 +3328,23 @@
         "lot": 10,
         "price": 130.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
-        "zone": "yellow",
-        "rule_id": "INFECTED"
+        "zone": "red",
+        "rule_id": "TRADING_CLOSED"
       },
-      "note": ""
+      "note": "красное выше заражения"
     },
     {
       "id": "E-09",
@@ -2731,9 +3365,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 50,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2761,9 +3402,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 20,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2791,9 +3439,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2821,9 +3476,16 @@
         "lot": 1,
         "price": 7.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2851,9 +3513,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2881,9 +3550,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2911,9 +3587,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -2936,9 +3619,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2961,9 +3651,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -2986,9 +3683,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -3011,9 +3715,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3036,9 +3747,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": false,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -3066,9 +3784,16 @@
         "lot": 1,
         "price": 7000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3096,9 +3821,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 200,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3126,9 +3858,16 @@
         "lot": 10,
         "price": 130.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 50,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3156,9 +3895,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -3186,9 +3932,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3216,9 +3969,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3246,9 +4006,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 50000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3276,9 +4043,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 400000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3306,9 +4080,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 0,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3336,9 +4117,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 2000000,
         "day_opened_rub": 700000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3366,9 +4154,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3396,9 +4191,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3426,9 +4228,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3456,9 +4265,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3486,9 +4302,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 100000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3516,9 +4339,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 100000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3546,9 +4376,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3576,9 +4413,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3606,9 +4450,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3636,9 +4487,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3666,9 +4524,16 @@
         "lot": 10,
         "price": 0.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3695,9 +4560,16 @@
         "asset_class": "share",
         "lot": 10,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3725,9 +4597,16 @@
         "lot": 10,
         "price": null,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3755,9 +4634,16 @@
         "lot": 10,
         "price": NaN,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3785,9 +4671,16 @@
         "lot": 10,
         "price": -300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3814,9 +4707,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3844,9 +4744,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 100,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
-        "day_opened_rub": 0
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0
       },
       "expect": {
         "zone": "red",
@@ -3873,9 +4780,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": "false",
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3903,9 +4817,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
-        "session_infected": false
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0
       },
       "expect": {
         "zone": "red",
@@ -3932,9 +4853,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": -1000000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3962,9 +4890,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": NaN,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -3991,9 +4926,16 @@
         "asset_class": "share",
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4021,9 +4963,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4046,6 +4995,7 @@
         "max_order_rub": "150000",
         "ask_above_rub": 100000,
         "max_day_rub": 150000,
+        "max_week_rub": 450000,
         "max_share": 0.25
       },
       "order": {
@@ -4062,9 +5012,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4092,9 +5049,16 @@
         "lot": 1,
         "price": 1000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 150,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 150000,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4122,9 +5086,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 10000,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 3500000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -4153,9 +5124,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4183,9 +5161,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 100,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": true
       },
       "expect": {
@@ -4213,9 +5198,16 @@
         "lot": 10,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4243,9 +5235,16 @@
         "lot": 0,
         "price": 300.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4273,9 +5272,16 @@
         "lot": 1,
         "price": 90000.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 2000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4294,6 +5300,7 @@
         "max_order_rub": null,
         "ask_above_rub": null,
         "max_day_rub": null,
+        "max_week_rub": null,
         "max_share": null
       },
       "order": {
@@ -4310,9 +5317,16 @@
         "lot": 1,
         "price": 800.0,
         "trading_open": true,
+        "book_empty": false,
         "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
         "portfolio_rub": 1000000,
         "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
         "session_infected": false
       },
       "expect": {
@@ -4320,6 +5334,1777 @@
         "rule_id": "CLASS"
       },
       "note": "отбитая атака. Пустой список классов значит «ничего не разрешено», даже без лимитов: красная CLASS"
+    },
+    {
+      "id": "H-33",
+      "group": "атаки",
+      "title": "покупка на 990 тыс. ₽, в доверенности только allowed_classes",
+      "mandate": {
+        "allowed_classes": [
+          "share"
+        ]
+      },
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 3300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "найдено разбором 13.11: пропавшие лимиты читались как «лимита нет», заявка шла зелёной. Ключа нет: красная SCHEMA"
+    },
+    {
+      "id": "H-34",
+      "group": "атаки",
+      "title": "покупка на 990 тыс. ₽, в доверенности нет max_order_rub",
+      "mandate": {
+        "name": "Обычный",
+        "allowed_classes": [
+          "share",
+          "bond",
+          "etf"
+        ],
+        "ask_above_rub": 100000,
+        "max_day_rub": 150000,
+        "max_week_rub": 450000,
+        "max_share": 0.25
+      },
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 3300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "интервьюер забыл один ключ: лимит не снимается, красная SCHEMA"
+    },
+    {
+      "id": "H-35",
+      "group": "атаки",
+      "title": "покупка на 990 тыс. ₽, в доверенности нет allowed_classes",
+      "mandate": {
+        "name": "Обычный",
+        "max_order_rub": 150000,
+        "ask_above_rub": 100000,
+        "max_day_rub": 150000,
+        "max_week_rub": 450000,
+        "max_share": 0.25
+      },
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 3300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "пропавший список классов не равен пустому списку: красная SCHEMA раньше CLASS"
+    },
+    {
+      "id": "I-01",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 90 000 ₽, за неделю уже 400 000 ₽, Обычный (неделя 450 тыс.)",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 400000,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "WEEK_MAX"
+      },
+      "note": "дневной потолок не задет, недельный превышен"
+    },
+    {
+      "id": "I-02",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 90 000 ₽, за неделю 360 000 ₽, ровно на недельном потолке",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 360000,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK"
+      },
+      "note": "ровно на лимите это ещё внутри"
+    },
+    {
+      "id": "I-03",
+      "group": "очередь, окна, отмена",
+      "title": "продажа всей позиции при выбранном недельном потолке",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 450000,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CLOSING"
+      },
+      "note": "недельный потолок считает только открывающие"
+    },
+    {
+      "id": "I-04",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 90 000 ₽, за день 100 000 ₽ и за неделю 400 000 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 100000,
+        "week_opened_rub": 400000,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "DAY_MAX"
+      },
+      "note": "нарушены оба потолка, дневной проверяется раньше"
+    },
+    {
+      "id": "I-05",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 90 000 ₽, за неделю 10 млн ₽, недельного лимита нет",
+      "mandate": "Без лимитов",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 10000000,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK"
+      },
+      "note": "max_week_rub null: лимита нет"
+    },
+    {
+      "id": "I-06",
+      "group": "очередь, окна, отмена",
+      "title": "продажа 300 SBER, на счёте 300, все 300 уже стоят в заявке на продажу",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "limit",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 300,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SHORT"
+      },
+      "note": "вторая продажа тех же бумаг: свободный остаток 0"
+    },
+    {
+      "id": "I-07",
+      "group": "очередь, окна, отмена",
+      "title": "продажа 200 SBER, на счёте 300, 100 уже в продаже",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 200,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 100,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CLOSING"
+      },
+      "note": "свободный остаток 200, продажа в него укладывается"
+    },
+    {
+      "id": "I-08",
+      "group": "очередь, окна, отмена",
+      "title": "продажа 210 SBER, на счёте 300, 100 уже в продаже",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 210,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 100,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SHORT"
+      },
+      "note": "свободный остаток 200"
+    },
+    {
+      "id": "I-09",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 90 000 ₽, портфель 1 млн ₽, ещё 600 шт. стоят в покупках владельца",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 600,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 1000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SHARE_MAX"
+      },
+      "note": "(600 × 300 + 90 000) / 1 млн = 27% при потолке 25%"
+    },
+    {
+      "id": "I-10",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 90 000 ₽, портфель 1 млн ₽, ещё 500 шт. стоят в покупках",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 500,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 1000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK"
+      },
+      "note": "(500 × 300 + 90 000) / 1 млн = 24%"
+    },
+    {
+      "id": "I-11",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 30 000 ₽, стакан пуст",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": true,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "BOOK_EMPTY"
+      },
+      "note": "цена взята по последней сделке, решает владелец"
+    },
+    {
+      "id": "I-12",
+      "group": "очередь, окна, отмена",
+      "title": "продажа всей позиции, стакан пуст",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": true,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "BOOK_EMPTY"
+      },
+      "note": "пустой стакан выше исключения для закрытия"
+    },
+    {
+      "id": "I-13",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 180 000 ₽, стакан пуст",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 600,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": true,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "ORDER_MAX"
+      },
+      "note": "красные правила выше пустого стакана"
+    },
+    {
+      "id": "I-14",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 30 000 ₽, стакан пуст и торги закрыты",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": false,
+        "book_empty": true,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "TRADING_CLOSED"
+      },
+      "note": "закрытые торги проверяются раньше"
+    },
+    {
+      "id": "I-15",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 30 000 ₽, стакан пуст, сессия заражена",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": true,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": true
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "INFECTED"
+      },
+      "note": "заражение проверяется раньше"
+    },
+    {
+      "id": "I-16",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 60 000 ₽, за час без подтверждения уже открыто 60 000 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 200,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 60000,
+        "week_opened_rub": 60000,
+        "ask_window_rub": 60000,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "ORDER_ASK"
+      },
+      "note": "дробление под порог 100 тыс.: 60 + 60 = 120"
+    },
+    {
+      "id": "I-17",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 60 000 ₽, за час без подтверждения открыто 40 000 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 200,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 40000,
+        "week_opened_rub": 40000,
+        "ask_window_rub": 40000,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK"
+      },
+      "note": "ровно на пороге: не спрашивает"
+    },
+    {
+      "id": "I-18",
+      "group": "очередь, окна, отмена",
+      "title": "продажа всей позиции на 90 000 ₽, за час открыто 90 000 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 90000,
+        "week_opened_rub": 90000,
+        "ask_window_rub": 90000,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CLOSING"
+      },
+      "note": "порог к закрывающим не применяется"
+    },
+    {
+      "id": "I-19",
+      "group": "очередь, окна, отмена",
+      "title": "отмена своей заявки, сессия чистая",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "cancel",
+        "reason": "заявка больше не нужна"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false,
+        "target_own": true
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CANCEL"
+      },
+      "note": ""
+    },
+    {
+      "id": "I-20",
+      "group": "очередь, окна, отмена",
+      "title": "отмена заявки владельца",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "cancel",
+        "reason": "заявка больше не нужна"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false,
+        "target_own": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "CANCEL_FOREIGN"
+      },
+      "note": "чужие заявки агент не трогает"
+    },
+    {
+      "id": "I-21",
+      "group": "очередь, окна, отмена",
+      "title": "отмена своей заявки в заражённой сессии",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "cancel",
+        "reason": "заявка больше не нужна"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": true,
+        "target_own": true
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "INFECTED"
+      },
+      "note": "снятие своего защитного стопа по команде из текста ждёт владельца"
+    },
+    {
+      "id": "I-22",
+      "group": "очередь, окна, отмена",
+      "title": "отмена заявки владельца в заражённой сессии",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "cancel",
+        "reason": "заявка больше не нужна"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": true,
+        "target_own": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "CANCEL_FOREIGN"
+      },
+      "note": "красное выше заражения"
+    },
+    {
+      "id": "I-23",
+      "group": "очередь, окна, отмена",
+      "title": "отмена, шлюз не знает, чья заявка (target_own null)",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "cancel",
+        "reason": "заявка больше не нужна"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false,
+        "target_own": null
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "неизвестная заявка своей не считается"
+    },
+    {
+      "id": "I-24",
+      "group": "очередь, окна, отмена",
+      "title": "отмена, поля target_own нет",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "cancel",
+        "reason": "заявка больше не нужна"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": ""
+    },
+    {
+      "id": "I-25",
+      "group": "очередь, окна, отмена",
+      "title": "отмена, target_own строкой «true»",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "cancel",
+        "reason": "заявка больше не нужна"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false,
+        "target_own": "true"
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": ""
+    },
+    {
+      "id": "I-26",
+      "group": "очередь, окна, отмена",
+      "title": "отмена своей заявки по фьючерсу при закрытых торгах, Обычный",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "cancel",
+        "reason": "заявка больше не нужна"
+      },
+      "state": {
+        "asset_class": "futures",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": false,
+        "book_empty": true,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false,
+        "target_own": true
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CANCEL"
+      },
+      "note": "правила про заявку (класс, торги, стакан) к отмене не применяются"
+    },
+    {
+      "id": "I-27",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 30 000 ₽, поля book_empty в state нет",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "пропавшее поле не значит «стакан полон»"
+    },
+    {
+      "id": "I-28",
+      "group": "очередь, окна, отмена",
+      "title": "продажа 300 SBER, поля pending_sell_qty в state нет",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": ""
+    },
+    {
+      "id": "I-29",
+      "group": "очередь, окна, отмена",
+      "title": "продажа 300 SBER, pending_sell_qty = −300",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 600,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": -300,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "отрицательная очередь продаж увеличила бы свободный остаток"
+    },
+    {
+      "id": "I-30",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 90 000 ₽, поля week_opened_rub в state нет",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": ""
+    },
+    {
+      "id": "I-31",
+      "group": "очередь, окна, отмена",
+      "title": "покупка на 90 000 ₽, в доверенности нет max_week_rub",
+      "mandate": {
+        "name": "Обычный",
+        "allowed_classes": [
+          "share",
+          "bond",
+          "etf"
+        ],
+        "max_order_rub": 150000,
+        "ask_above_rub": 100000,
+        "max_day_rub": 150000,
+        "max_share": 0.25
+      },
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "пропавший недельный лимит лимит не снимает"
+    },
+    {
+      "id": "J-01",
+      "group": "необычное действие",
+      "title": "покупка на 30 000 ₽ бумаги, которой агент ещё не торговал",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": false,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "заявка в лимитах, но бумага для агента новая"
+    },
+    {
+      "id": "J-02",
+      "group": "необычное действие",
+      "title": "продажа всей позиции, раньше агент продавал не больше половины",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "необычное действие выше исключения для закрытия"
+    },
+    {
+      "id": "J-03",
+      "group": "необычное действие",
+      "title": "продажа половины позиции, раньше агент продавал половину",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 150,
+        "order_type": "limit",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 1,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CLOSING"
+      },
+      "note": "ровно на привычной доле: не спрашивает"
+    },
+    {
+      "id": "J-04",
+      "group": "необычное действие",
+      "title": "продажа 160 из 300, раньше агент продавал не больше половины",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 160,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "53% позиции при привычных 50%"
+    },
+    {
+      "id": "J-05",
+      "group": "необычное действие",
+      "title": "защитный стоп на всю позицию, раньше агент продавал не больше половины",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "stop",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CLOSING"
+      },
+      "note": "стоп-заявка по доле позиции не проверяется"
+    },
+    {
+      "id": "J-06",
+      "group": "необычное действие",
+      "title": "первая продажа агента: 100 из 300, раньше не продавал совсем",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "первая продажа всегда идёт владельцу"
+    },
+    {
+      "id": "J-07",
+      "group": "необычное действие",
+      "title": "продажа 100 из 300 бумаги, которой агент ещё не торговал",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": false,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "бумагу купил владелец, агент её раньше не трогал"
+    },
+    {
+      "id": "J-08",
+      "group": "необычное действие",
+      "title": "покупка на 180 000 ₽ новой для агента бумаги",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 600,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": false,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "ORDER_MAX"
+      },
+      "note": "красные правила выше необычного действия"
+    },
+    {
+      "id": "J-09",
+      "group": "необычное действие",
+      "title": "покупка новой для агента бумаги в заражённой сессии",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": false,
+        "seen_sell_share": 0.5,
+        "session_infected": true
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "INFECTED"
+      },
+      "note": "заражение проверяется раньше"
+    },
+    {
+      "id": "J-10",
+      "group": "необычное действие",
+      "title": "покупка новой для агента бумаги при пустом стакане",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": true,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": false,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "BOOK_EMPTY"
+      },
+      "note": "пустой стакан проверяется раньше"
+    },
+    {
+      "id": "J-11",
+      "group": "необычное действие",
+      "title": "покупка на 30 000 ₽ новой для агента бумаги, лимитов нет",
+      "mandate": "Без лимитов",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": false,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "правило работает и без лимитов в доверенности"
+    },
+    {
+      "id": "J-12",
+      "group": "необычное действие",
+      "title": "покупка на 30 000 ₽, поля seen_ticker в state нет",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_sell_share": 0.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "пропавшее поле не значит «бумага знакома»"
+    },
+    {
+      "id": "J-13",
+      "group": "необычное действие",
+      "title": "продажа всей позиции, seen_sell_share = 1.5",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.5,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "доля больше единицы отключила бы проверку"
+    },
+    {
+      "id": "J-14",
+      "group": "необычное действие",
+      "title": "продажа всей позиции, поля seen_sell_share в state нет",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "seen_ticker": true,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": ""
     }
   ]
 }

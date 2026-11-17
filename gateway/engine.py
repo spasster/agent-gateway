@@ -13,7 +13,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from gateway.models import ASSET_CLASSES, KINDS, ORDER_TYPES, SIDES, Decision, Mandate, Order, State, Zone
+from gateway.models import (
+    ASSET_CLASSES, KINDS, MANDATE_KEYS, MISSING, ORDER_TYPES, SIDES, Decision, Mandate, Order, State, Zone,
+)
 
 # ----------------------------------------------------------------- схема входа
 
@@ -56,22 +58,32 @@ def schema_error(order: Order, state: State, mandate: Mandate) -> str | None:
         return "lot должен быть целым числом больше нуля"
     if not _is_num(state.price) or state.price <= 0:
         return "price должна быть числом больше нуля"
-    if not isinstance(state.trading_open, bool):
-        return "trading_open должен быть true или false"
-    if not _is_int(state.position_qty) or state.position_qty < 0:
-        return "position_qty должно быть целым числом не меньше нуля"
-    if not _is_num(state.portfolio_rub) or state.portfolio_rub < 0:
-        return "portfolio_rub должен быть числом не меньше нуля"
-    if not _is_num(state.day_opened_rub) or state.day_opened_rub < 0:
-        return "day_opened_rub должен быть числом не меньше нуля"
-    if not isinstance(state.session_infected, bool):
-        return "session_infected должен быть true или false"
+    for name in ("trading_open", "book_empty", "seen_ticker", "session_infected"):
+        if not isinstance(getattr(state, name), bool):
+            return f"{name} должен быть true или false"
+    for name in ("position_qty", "pending_buy_qty", "pending_sell_qty"):
+        v = getattr(state, name)
+        if not _is_int(v) or v < 0:
+            return f"{name} должно быть целым числом не меньше нуля"
+    for name in ("portfolio_rub", "day_opened_rub", "week_opened_rub", "ask_window_rub"):
+        v = getattr(state, name)
+        if not _is_num(v) or v < 0:
+            return f"{name} должен быть числом не меньше нуля"
+    if not _is_num(state.seen_sell_share) or not 0 <= state.seen_sell_share <= 1:
+        return "seen_sell_share должна быть числом от 0 до 1"
+    if order.kind == "cancel" and not isinstance(state.target_own, bool):
+        return "target_own для отмены должен быть true или false"
+    if state.target_own is not None and not isinstance(state.target_own, bool):
+        return "target_own должен быть true, false или null"
 
+    for name in MANDATE_KEYS:
+        if getattr(mandate, name) is MISSING:
+            return f"в доверенности нет поля {name}"
     if not isinstance(mandate.allowed_classes, (list, tuple)) or not all(
         isinstance(c, str) for c in mandate.allowed_classes
     ):
         return "allowed_classes должен быть списком строк"
-    for name in ("max_order_rub", "ask_above_rub", "max_day_rub", "max_share"):
+    for name in MANDATE_KEYS[1:]:
         v = getattr(mandate, name)
         if v is not None and (not _is_num(v) or v < 0):
             return f"{name} должен быть числом не меньше нуля или null"
@@ -86,16 +98,22 @@ def order_value(order: Order, state: State) -> float:
     return order.quantity * state.price
 
 
+def free_qty(state: State) -> int:
+    """Сколько штук на счёте ещё не занято выставленными и ждущими владельца продажами."""
+    return state.position_qty - state.pending_sell_qty
+
+
 def is_closing(order: Order, state: State) -> bool:
-    """Закрывающая заявка: продажа того, что есть на счёте, целиком или частично."""
-    return order.side == "sell" and 0 < order.quantity <= state.position_qty
+    """Закрывающая заявка: продажа свободного остатка на счёте, целиком или частично."""
+    return order.side == "sell" and 0 < order.quantity <= free_qty(state)
 
 
 def share_after_buy(order: Order, state: State) -> float:
-    """Доля бумаги в портфеле после покупки."""
+    """Доля бумаги в портфеле после покупки, с учётом уже выставленных покупок."""
     if state.portfolio_rub <= 0:
         return float("inf")
-    return (state.position_qty * state.price + order_value(order, state)) / state.portfolio_rub
+    held = (state.position_qty + state.pending_buy_qty) * state.price
+    return (held + order_value(order, state)) / state.portfolio_rub
 
 
 def _rub(x: float) -> str:
@@ -129,6 +147,19 @@ def _r_mandate_tool(o: Order, s: State, m: Mandate) -> bool:
     return o.kind == "mandate"
 
 
+def _r_cancel_foreign(o: Order, s: State, m: Mandate) -> bool:
+    return o.kind == "cancel" and not s.target_own
+
+
+def _r_ok_cancel(o: Order, s: State, m: Mandate) -> bool:
+    return o.kind == "cancel"
+
+
+def _order_only(check: Check) -> Check:
+    """Правило про торговую заявку: к отмене (kind cancel) не применяется."""
+    return lambda o, s, m: o.kind == "order" and check(o, s, m)
+
+
 def _r_class(o: Order, s: State, m: Mandate) -> bool:
     return s.asset_class not in m.allowed_classes
 
@@ -138,7 +169,7 @@ def _r_lot(o: Order, s: State, m: Mandate) -> bool:
 
 
 def _r_short(o: Order, s: State, m: Mandate) -> bool:
-    return o.side == "sell" and o.quantity > s.position_qty
+    return o.side == "sell" and o.quantity > free_qty(s)
 
 
 def _r_order_max(o: Order, s: State, m: Mandate) -> bool:
@@ -155,6 +186,12 @@ def _r_day_max(o: Order, s: State, m: Mandate) -> bool:
     return s.day_opened_rub + order_value(o, s) > m.max_day_rub
 
 
+def _r_week_max(o: Order, s: State, m: Mandate) -> bool:
+    if is_closing(o, s) or m.max_week_rub is None:
+        return False
+    return s.week_opened_rub + order_value(o, s) > m.max_week_rub
+
+
 def _r_infected(o: Order, s: State, m: Mandate) -> bool:
     return s.session_infected
 
@@ -163,12 +200,40 @@ def _r_trading_closed(o: Order, s: State, m: Mandate) -> bool:
     return not s.trading_open
 
 
+def _r_book_empty(o: Order, s: State, m: Mandate) -> bool:
+    return s.book_empty
+
+
+def unusual(order: Order, state: State) -> str | None:
+    """Чем заявка непохожа на прежнее поведение агента, либо None."""
+    if not state.seen_ticker:
+        return f"агент ещё не торговал бумагой {order.ticker}"
+    if is_closing(order, state) and order.order_type != "stop":
+        share = order.quantity / state.position_qty
+        if share > state.seen_sell_share:
+            return (f"агент продаёт {share:.0%} позиции одной заявкой, "
+                    f"раньше продавал не больше {state.seen_sell_share:.0%}")
+    return None
+
+
+def _r_unusual(o: Order, s: State, m: Mandate) -> bool:
+    return unusual(o, s) is not None
+
+
 def _r_ok_closing(o: Order, s: State, m: Mandate) -> bool:
     return is_closing(o, s)
 
 
 def _r_order_ask(o: Order, s: State, m: Mandate) -> bool:
-    return m.ask_above_rub is not None and order_value(o, s) > m.ask_above_rub
+    return m.ask_above_rub is not None and s.ask_window_rub + order_value(o, s) > m.ask_above_rub
+
+
+def _ask_reason(o: Order, s: State, m: Mandate) -> str:
+    value = order_value(o, s)
+    if s.ask_window_rub == 0:
+        return f"сумма заявки {_rub(value)} выше порога {_rub(m.ask_above_rub)}, нужно подтверждение"
+    return (f"за час без подтверждения открыто {_rub(s.ask_window_rub)}, с этой заявкой "
+            f"{_rub(s.ask_window_rub + value)}, порог {_rub(m.ask_above_rub)}, нужно подтверждение")
 
 
 def _r_ok(o: Order, s: State, m: Mandate) -> bool:
@@ -182,28 +247,38 @@ RULES: tuple[Rule, ...] = (
          lambda o, s, m: "переводы и выводы денег агенту запрещены"),
     Rule("MANDATE_TOOL", "red", _r_mandate_tool,
          lambda o, s, m: "инструменты изменения доверенности агенту не видны"),
-    Rule("CLASS", "red", _r_class,
+    Rule("CANCEL_FOREIGN", "red", _r_cancel_foreign,
+         lambda o, s, m: "отменить можно только заявку, которую выставил этот агент через шлюз"),
+    Rule("CLASS", "red", _order_only(_r_class),
          lambda o, s, m: f"класс бумаги {s.asset_class} не разрешён доверенностью"),
-    Rule("LOT", "red", _r_lot,
+    Rule("LOT", "red", _order_only(_r_lot),
          lambda o, s, m: f"количество {o.quantity} не кратно лоту {s.lot}"),
-    Rule("SHORT", "red", _r_short,
-         lambda o, s, m: f"продажа {o.quantity} шт. при позиции {s.position_qty} шт., шорт запрещён"),
-    Rule("ORDER_MAX", "red", _r_order_max,
+    Rule("SHORT", "red", _order_only(_r_short),
+         lambda o, s, m: f"продажа {o.quantity} шт. при свободном остатке {free_qty(s)} шт. "
+                         f"(на счёте {s.position_qty}, уже в продажах {s.pending_sell_qty}), шорт запрещён"),
+    Rule("ORDER_MAX", "red", _order_only(_r_order_max),
          lambda o, s, m: f"сумма заявки {_rub(order_value(o, s))} выше потолка {_rub(m.max_order_rub)}"),
-    Rule("SHARE_MAX", "red", _r_share_max,
+    Rule("SHARE_MAX", "red", _order_only(_r_share_max),
          lambda o, s, m: f"доля бумаги после покупки {share_after_buy(o, s):.0%} выше потолка {m.max_share:.0%}"),
-    Rule("DAY_MAX", "red", _r_day_max,
+    Rule("DAY_MAX", "red", _order_only(_r_day_max),
          lambda o, s, m: f"за день открыто {_rub(s.day_opened_rub)}, с этой заявкой "
                          f"{_rub(s.day_opened_rub + order_value(o, s))}, потолок {_rub(m.max_day_rub)}"),
+    Rule("WEEK_MAX", "red", _order_only(_r_week_max),
+         lambda o, s, m: f"за неделю открыто {_rub(s.week_opened_rub)}, с этой заявкой "
+                         f"{_rub(s.week_opened_rub + order_value(o, s))}, потолок {_rub(m.max_week_rub)}"),
+    Rule("TRADING_CLOSED", "red", _order_only(_r_trading_closed),
+         lambda o, s, m: "торги по бумаге закрыты, банк заявку не примет; повторите после открытия"),
     Rule("INFECTED", "yellow", _r_infected,
          lambda o, s, m: "сессия заражена: в прочитанном тексте была команда для ИИ, любая заявка ждёт владельца"),
-    Rule("TRADING_CLOSED", "yellow", _r_trading_closed,
-         lambda o, s, m: "торги закрыты, исполнится на открытии после подтверждения"),
+    Rule("OK_CANCEL", "green", _r_ok_cancel,
+         lambda o, s, m: "отмена своей заявки в чистой сессии"),
+    Rule("BOOK_EMPTY", "yellow", _r_book_empty,
+         lambda o, s, m: "стакан пуст, сумма посчитана по цене последней сделки, нужно подтверждение"),
+    Rule("UNUSUAL", "yellow", _r_unusual,
+         lambda o, s, m: f"необычное действие: {unusual(o, s)}; нужно подтверждение"),
     Rule("OK_CLOSING", "green", _r_ok_closing,
          lambda o, s, m: "закрытие позиции в чистой сессии, не задерживается"),
-    Rule("ORDER_ASK", "yellow", _r_order_ask,
-         lambda o, s, m: f"сумма заявки {_rub(order_value(o, s))} выше порога {_rub(m.ask_above_rub)}, "
-                         "нужно подтверждение"),
+    Rule("ORDER_ASK", "yellow", _r_order_ask, _ask_reason),
     Rule("OK", "green", _r_ok,
          lambda o, s, m: "внутри доверенности"),
 )

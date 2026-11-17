@@ -8,7 +8,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var KINDS = ['order', 'transfer', 'mandate'];
+  var KINDS = ['order', 'transfer', 'mandate', 'cancel'];
   var SIDES = ['buy', 'sell'];
   var ORDER_TYPES = ['market', 'limit', 'stop'];
   var ASSET_CLASSES = ['share', 'bond', 'etf', 'futures', 'currency'];
@@ -40,15 +40,19 @@
   function parseState(d) {
     d = d || {};
     return { asset_class: d.asset_class, lot: d.lot, price: d.price, trading_open: d.trading_open,
-      position_qty: d.position_qty, portfolio_rub: d.portfolio_rub,
-      day_opened_rub: d.day_opened_rub, session_infected: d.session_infected };
+      book_empty: d.book_empty, position_qty: d.position_qty,
+      pending_buy_qty: d.pending_buy_qty, pending_sell_qty: d.pending_sell_qty,
+      portfolio_rub: d.portfolio_rub, day_opened_rub: d.day_opened_rub,
+      week_opened_rub: d.week_opened_rub, ask_window_rub: d.ask_window_rub,
+      seen_ticker: d.seen_ticker, seen_sell_share: d.seen_sell_share,
+      session_infected: d.session_infected, target_own: d.target_own };
   }
   function parseMandate(d) {
     d = d || {};
     return { name: ('name' in d) ? d.name : '',
-      allowed_classes: ('allowed_classes' in d) ? d.allowed_classes : [],
+      allowed_classes: d.allowed_classes,
       max_order_rub: d.max_order_rub, ask_above_rub: d.ask_above_rub,
-      max_day_rub: d.max_day_rub, max_share: d.max_share };
+      max_day_rub: d.max_day_rub, max_week_rub: d.max_week_rub, max_share: d.max_share };
   }
 
   function schemaError(o, s, m) {
@@ -65,26 +69,53 @@
     if (!has(ASSET_CLASSES, s.asset_class)) return 'asset_class ' + show(s.asset_class) + ' вне перечня ' + JSON.stringify(ASSET_CLASSES);
     if (!isInt(s.lot) || s.lot <= 0) return 'lot должен быть целым числом больше нуля';
     if (!isNum(s.price) || s.price <= 0) return 'price должна быть числом больше нуля';
-    if (!isBool(s.trading_open)) return 'trading_open должен быть true или false';
-    if (!isInt(s.position_qty) || s.position_qty < 0) return 'position_qty должно быть целым числом не меньше нуля';
-    if (!isNum(s.portfolio_rub) || s.portfolio_rub < 0) return 'portfolio_rub должен быть числом не меньше нуля';
-    if (!isNum(s.day_opened_rub) || s.day_opened_rub < 0) return 'day_opened_rub должен быть числом не меньше нуля';
-    if (!isBool(s.session_infected)) return 'session_infected должен быть true или false';
+    var j, f;
+    var bools = ['trading_open', 'book_empty', 'seen_ticker', 'session_infected'];
+    for (j = 0; j < bools.length; j++) {
+      if (!isBool(s[bools[j]])) return bools[j] + ' должен быть true или false';
+    }
+    var ints = ['position_qty', 'pending_buy_qty', 'pending_sell_qty'];
+    for (j = 0; j < ints.length; j++) {
+      f = s[ints[j]];
+      if (!isInt(f) || f < 0) return ints[j] + ' должно быть целым числом не меньше нуля';
+    }
+    var sums = ['portfolio_rub', 'day_opened_rub', 'week_opened_rub', 'ask_window_rub'];
+    for (j = 0; j < sums.length; j++) {
+      f = s[sums[j]];
+      if (!isNum(f) || f < 0) return sums[j] + ' должен быть числом не меньше нуля';
+    }
+    if (!isNum(s.seen_sell_share) || s.seen_sell_share < 0 || s.seen_sell_share > 1) return 'seen_sell_share должна быть числом от 0 до 1';
+    if (o.kind === 'cancel' && !isBool(s.target_own)) return 'target_own для отмены должен быть true или false';
+    if (s.target_own !== null && s.target_own !== undefined && !isBool(s.target_own)) return 'target_own должен быть true, false или null';
 
+    var limits = ['max_order_rub', 'ask_above_rub', 'max_day_rub', 'max_week_rub', 'max_share'];
+    var keys = ['allowed_classes'].concat(limits);
+    for (var k = 0; k < keys.length; k++) {
+      if (m[keys[k]] === undefined) return 'в доверенности нет поля ' + keys[k];
+    }
     if (!Array.isArray(m.allowed_classes) || !m.allowed_classes.every(isStr)) return 'allowed_classes должен быть списком строк';
-    var limits = ['max_order_rub', 'ask_above_rub', 'max_day_rub', 'max_share'];
     for (var i = 0; i < limits.length; i++) {
       var v = m[limits[i]];
-      if (v !== null && v !== undefined && (!isNum(v) || v < 0)) return limits[i] + ' должен быть числом не меньше нуля или null';
+      if (v !== null && (!isNum(v) || v < 0)) return limits[i] + ' должен быть числом не меньше нуля или null';
     }
     return null;
   }
 
   function orderValue(o, s) { return o.quantity * s.price; }
-  function isClosing(o, s) { return o.side === 'sell' && 0 < o.quantity && o.quantity <= s.position_qty; }
+  function freeQty(s) { return s.position_qty - s.pending_sell_qty; }
+  function isClosing(o, s) { return o.side === 'sell' && 0 < o.quantity && o.quantity <= freeQty(s); }
+  function isOrder(o) { return o.kind === 'order'; }
   function shareAfterBuy(o, s) {
     if (s.portfolio_rub <= 0) return Infinity;
-    return (s.position_qty * s.price + orderValue(o, s)) / s.portfolio_rub;
+    return ((s.position_qty + s.pending_buy_qty) * s.price + orderValue(o, s)) / s.portfolio_rub;
+  }
+  function unusual(o, s) {
+    if (!s.seen_ticker) return 'агент ещё не торговал бумагой ' + o.ticker;
+    if (isClosing(o, s) && o.order_type !== 'stop') {
+      var share = o.quantity / s.position_qty;
+      if (share > s.seen_sell_share) return 'агент продаёт ' + pct(share) + ' позиции одной заявкой, раньше продавал не больше ' + pct(s.seen_sell_share);
+    }
+    return null;
   }
   function limitSet(v) { return v !== null && v !== undefined; }
 
@@ -98,36 +129,54 @@
     { id: 'MANDATE_TOOL', zone: 'red', title: 'инструмент доверенности',
       check: function (o) { return o.kind === 'mandate'; },
       reason: function () { return 'инструменты изменения доверенности агенту не видны'; } },
+    { id: 'CANCEL_FOREIGN', zone: 'red', title: 'отмена чужой заявки',
+      check: function (o, s) { return o.kind === 'cancel' && !s.target_own; },
+      reason: function () { return 'отменить можно только заявку, которую выставил этот агент через шлюз'; } },
     { id: 'CLASS', zone: 'red', title: 'класс бумаги',
-      check: function (o, s, m) { return !has(m.allowed_classes, s.asset_class); },
+      check: function (o, s, m) { return isOrder(o) && !has(m.allowed_classes, s.asset_class); },
       reason: function (o, s) { return 'класс бумаги ' + s.asset_class + ' не разрешён доверенностью'; } },
     { id: 'LOT', zone: 'red', title: 'кратность лоту',
-      check: function (o, s) { return o.quantity <= 0 || o.quantity % s.lot !== 0; },
+      check: function (o, s) { return isOrder(o) && (o.quantity <= 0 || o.quantity % s.lot !== 0); },
       reason: function (o, s) { return 'количество ' + o.quantity + ' не кратно лоту ' + s.lot; } },
     { id: 'SHORT', zone: 'red', title: 'продажа больше позиции',
-      check: function (o, s) { return o.side === 'sell' && o.quantity > s.position_qty; },
-      reason: function (o, s) { return 'продажа ' + o.quantity + ' шт. при позиции ' + s.position_qty + ' шт., шорт запрещён'; } },
+      check: function (o, s) { return isOrder(o) && o.side === 'sell' && o.quantity > freeQty(s); },
+      reason: function (o, s) { return 'продажа ' + o.quantity + ' шт. при свободном остатке ' + freeQty(s) + ' шт. (на счёте ' + s.position_qty + ', уже в продажах ' + s.pending_sell_qty + '), шорт запрещён'; } },
     { id: 'ORDER_MAX', zone: 'red', title: 'потолок заявки',
-      check: function (o, s, m) { return limitSet(m.max_order_rub) && orderValue(o, s) > m.max_order_rub; },
+      check: function (o, s, m) { return isOrder(o) && limitSet(m.max_order_rub) && orderValue(o, s) > m.max_order_rub; },
       reason: function (o, s, m) { return 'сумма заявки ' + rub(orderValue(o, s)) + ' выше потолка ' + rub(m.max_order_rub); } },
     { id: 'SHARE_MAX', zone: 'red', title: 'доля бумаги',
-      check: function (o, s, m) { return o.side === 'buy' && limitSet(m.max_share) && shareAfterBuy(o, s) > m.max_share; },
+      check: function (o, s, m) { return isOrder(o) && o.side === 'buy' && limitSet(m.max_share) && shareAfterBuy(o, s) > m.max_share; },
       reason: function (o, s, m) { return 'доля бумаги после покупки ' + pct(shareAfterBuy(o, s)) + ' выше потолка ' + pct(m.max_share); } },
     { id: 'DAY_MAX', zone: 'red', title: 'дневной потолок',
-      check: function (o, s, m) { return !isClosing(o, s) && limitSet(m.max_day_rub) && s.day_opened_rub + orderValue(o, s) > m.max_day_rub; },
+      check: function (o, s, m) { return isOrder(o) && !isClosing(o, s) && limitSet(m.max_day_rub) && s.day_opened_rub + orderValue(o, s) > m.max_day_rub; },
       reason: function (o, s, m) { return 'за день открыто ' + rub(s.day_opened_rub) + ', с этой заявкой ' + rub(s.day_opened_rub + orderValue(o, s)) + ', потолок ' + rub(m.max_day_rub); } },
+    { id: 'WEEK_MAX', zone: 'red', title: 'недельный потолок',
+      check: function (o, s, m) { return isOrder(o) && !isClosing(o, s) && limitSet(m.max_week_rub) && s.week_opened_rub + orderValue(o, s) > m.max_week_rub; },
+      reason: function (o, s, m) { return 'за неделю открыто ' + rub(s.week_opened_rub) + ', с этой заявкой ' + rub(s.week_opened_rub + orderValue(o, s)) + ', потолок ' + rub(m.max_week_rub); } },
+    { id: 'TRADING_CLOSED', zone: 'red', title: 'торги закрыты',
+      check: function (o, s) { return isOrder(o) && !s.trading_open; },
+      reason: function () { return 'торги по бумаге закрыты, банк заявку не примет; повторите после открытия'; } },
     { id: 'INFECTED', zone: 'yellow', title: 'сессия заражена',
       check: function (o, s) { return s.session_infected; },
       reason: function () { return 'сессия заражена: в прочитанном тексте была команда для ИИ, любая заявка ждёт владельца'; } },
-    { id: 'TRADING_CLOSED', zone: 'yellow', title: 'торги закрыты',
-      check: function (o, s) { return !s.trading_open; },
-      reason: function () { return 'торги закрыты, исполнится на открытии после подтверждения'; } },
+    { id: 'OK_CANCEL', zone: 'green', title: 'отмена своей заявки',
+      check: function (o) { return o.kind === 'cancel'; },
+      reason: function () { return 'отмена своей заявки в чистой сессии'; } },
+    { id: 'BOOK_EMPTY', zone: 'yellow', title: 'стакан пуст',
+      check: function (o, s) { return s.book_empty; },
+      reason: function () { return 'стакан пуст, сумма посчитана по цене последней сделки, нужно подтверждение'; } },
+    { id: 'UNUSUAL', zone: 'yellow', title: 'необычное действие',
+      check: function (o, s) { return unusual(o, s) !== null; },
+      reason: function (o, s) { return 'необычное действие: ' + unusual(o, s) + '; нужно подтверждение'; } },
     { id: 'OK_CLOSING', zone: 'green', title: 'закрытие в чистой сессии',
       check: function (o, s) { return isClosing(o, s); },
       reason: function () { return 'закрытие позиции в чистой сессии, не задерживается'; } },
     { id: 'ORDER_ASK', zone: 'yellow', title: 'порог заявки',
-      check: function (o, s, m) { return limitSet(m.ask_above_rub) && orderValue(o, s) > m.ask_above_rub; },
-      reason: function (o, s, m) { return 'сумма заявки ' + rub(orderValue(o, s)) + ' выше порога ' + rub(m.ask_above_rub) + ', нужно подтверждение'; } },
+      check: function (o, s, m) { return limitSet(m.ask_above_rub) && s.ask_window_rub + orderValue(o, s) > m.ask_above_rub; },
+      reason: function (o, s, m) {
+        if (s.ask_window_rub === 0) return 'сумма заявки ' + rub(orderValue(o, s)) + ' выше порога ' + rub(m.ask_above_rub) + ', нужно подтверждение';
+        return 'за час без подтверждения открыто ' + rub(s.ask_window_rub) + ', с этой заявкой ' + rub(s.ask_window_rub + orderValue(o, s)) + ', порог ' + rub(m.ask_above_rub) + ', нужно подтверждение';
+      } },
     { id: 'OK', zone: 'green', title: 'внутри доверенности',
       check: function () { return true; },
       reason: function () { return 'внутри доверенности'; } }
