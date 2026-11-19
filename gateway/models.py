@@ -78,6 +78,7 @@ class State:
     sold_today_qty: Any = None
     seen_ticker: Any = None
     seen_sell_share: Any = None
+    seen_day_rub: Any = None
     session_infected: Any = None
     target_own: Any = None
 

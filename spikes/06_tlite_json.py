@@ -59,7 +59,7 @@ ORDER = Order.from_dict({"kind": "order", "ticker": "X", "side": "buy", "quantit
 STATE = State.from_dict({"asset_class": "bond", "lot": 1, "price": 1.0, "trading_open": True, "book_empty": False,
                          "position_qty": 0, "pending_buy_qty": 0, "pending_sell_qty": 0, "portfolio_rub": 1.0,
                          "day_opened_rub": 0.0, "week_opened_rub": 0.0, "ask_window_rub": 0.0,
-                         "sold_today_qty": 0, "seen_ticker": True, "seen_sell_share": 1.0,
+                         "sold_today_qty": 0, "seen_ticker": True, "seen_sell_share": 1.0, "seen_day_rub": 1e9,
                          "session_infected": False})
 
 

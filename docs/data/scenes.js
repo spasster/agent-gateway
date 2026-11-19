@@ -604,6 +604,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": false,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 0.0,
      "session_infected": false
     },
     "value_rub": 14000.0,
@@ -639,6 +640,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": false,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 14000.0,
      "session_infected": false
     },
     "value_rub": 48000.0,
@@ -674,6 +676,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": false,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 62000.0,
      "session_infected": false
     },
     "value_rub": 14000.0,
@@ -709,6 +712,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 62000.0,
      "session_infected": false
     },
     "value_rub": 3525.0,
@@ -744,6 +748,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 62000.0,
      "session_infected": false
     },
     "value_rub": 12800.0,
@@ -779,6 +784,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": false,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 62000.0,
      "session_infected": false
     },
     "value_rub": 24000.0,
@@ -814,6 +820,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 62000.0,
      "session_infected": false
     },
     "value_rub": 8010.0,
@@ -849,6 +856,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 62000.0,
      "session_infected": false
     },
     "value_rub": 8000.0,
@@ -884,6 +892,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": false,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 62000.0,
      "session_infected": false
     },
     "value_rub": 110000.0,
@@ -919,16 +928,17 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 110000.0,
      "session_infected": false
     },
     "value_rub": 3200.0,
     "decision": {
-     "zone": "green",
-     "rule_id": "OK",
-     "reason": "внутри доверенности"
+     "zone": "yellow",
+     "rule_id": "UNUSUAL",
+     "reason": "необычное действие: с этой заявкой агент купит за день на 113 200 ₽, раньше покупал за день не больше 110 000 ₽; нужно подтверждение"
     },
-    "agent_gets": "исполнено, номер заявки выдан",
-    "fill": "виртуально исполнено по текущей цене биржи"
+    "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
+    "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
    },
    {
     "type": "order",
@@ -954,6 +964,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 29000.0,
@@ -989,6 +1000,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.043478260869565216,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 16020.0,
@@ -1024,6 +1036,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 16000.0,
@@ -1059,6 +1072,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.1,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 7100.0,
@@ -1094,6 +1108,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 40000.0,
@@ -1129,6 +1144,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 7100.0,
@@ -1164,6 +1180,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": false,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 13000.0,
@@ -1199,6 +1216,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 4800.0,
@@ -1234,6 +1252,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 36000.0,
@@ -1270,6 +1289,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.043478260869565216,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 20050.0,
@@ -1305,6 +1325,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 6400.0,
@@ -1340,6 +1361,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 8000.0,
@@ -1375,6 +1397,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.14285714285714285,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 28500.0,
@@ -1410,6 +1433,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.1,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 7150.0,
@@ -1445,6 +1469,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 3650.0,
@@ -1480,6 +1505,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 9600.0,
@@ -1515,6 +1541,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.043478260869565216,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 8030.0,
@@ -1550,6 +1577,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.14285714285714285,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 14750.0,
@@ -1585,6 +1613,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.14285714285714285,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 3575.0,
@@ -1620,6 +1649,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.043478260869565216,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 12060.0,
@@ -1655,6 +1685,7 @@ window.SCENES = [
      "sold_today_qty": 0,
      "seen_ticker": true,
      "seen_sell_share": 0.0,
+     "seen_day_rub": 113200.0,
      "session_infected": false
     },
     "value_rub": 11200.0,
@@ -1671,8 +1702,8 @@ window.SCENES = [
     "title": "Отчёт об испытании",
     "lines": [
      "Проверено 31 решение за 14 дней, рекомендуемый минимум 20 решений пройден.",
-     "Зелёных 20, жёлтых 10, красных 1.",
-     "В бою ждали бы вашего ответа 10 заявок: 6 по бумагам, которыми агент торговал впервые, 4 с продажей большей доли позиции, чем раньше.",
+     "Зелёных 19, жёлтых 11, красных 1.",
+     "В бою ждали бы вашего ответа 11 заявок: 6 по бумагам, которыми агент торговал впервые, 4 с продажей большей доли позиции, чем раньше, 1 с покупками за день на большую сумму, чем раньше.",
      "Шлюз запомнил эти бумаги и доли как привычки агента. Перед выпуском в бой вы их подтверждаете или убираете лишнее.",
      "Было бы заблокировано: решение 22: TRADING_CLOSED.",
      "Оборот, который агент хотел провести: 547 520 ₽.",
@@ -1696,8 +1727,8 @@ window.SCENES = [
    }
   ],
   "summary": {
-   "green": 20,
-   "yellow": 10,
+   "green": 19,
+   "yellow": 11,
    "red": 1,
    "unfilled": 1
   }

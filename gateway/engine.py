@@ -67,7 +67,7 @@ def schema_error(order: Order, state: State, mandate: Mandate) -> str | None:
         v = getattr(state, name)
         if not _is_int(v) or v < 0:
             return f"{name} должно быть целым числом не меньше нуля"
-    for name in ("portfolio_rub", "day_opened_rub", "week_opened_rub", "ask_window_rub"):
+    for name in ("portfolio_rub", "day_opened_rub", "week_opened_rub", "ask_window_rub", "seen_day_rub"):
         v = getattr(state, name)
         if not _is_num(v) or v < 0:
             return f"{name} должен быть числом не меньше нуля"
@@ -232,6 +232,11 @@ def unusual(order: Order, state: State) -> str | None:
         if share > state.seen_sell_share:
             return (f"с этой заявкой агент продаст за день {share:.0%} позиции, "
                     f"раньше продавал не больше {state.seen_sell_share:.0%}")
+        return None
+    day = state.day_opened_rub + order_value(order, state)
+    if day > state.seen_day_rub:
+        return (f"с этой заявкой агент купит за день на {_rub(day)}, "
+                f"раньше покупал за день не больше {_rub(state.seen_day_rub)}")
     return None
 
 

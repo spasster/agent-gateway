@@ -24,7 +24,8 @@ HISTORY = json.loads((HERE / "history.json").read_text(encoding="utf-8"))
 # Поля состояния, которых в сценах нет: стакан полон, очереди заявок пусты, неделя и окно с нуля,
 # агент уже торговал каждой бумагой и продавал позиции целиком.
 QUIET = {"book_empty": False, "pending_buy_qty": 0, "pending_sell_qty": 0, "week_opened_rub": 0, "ask_window_rub": 0,
-         "sold_today_qty": 0, "seen_ticker": True, "seen_sell_share": 1.0}
+         "sold_today_qty": 0, "seen_ticker": True, "seen_sell_share": 1.0,
+         "seen_day_rub": 1000000000}
 
 ZONE_RU = {"green": "зелёная", "yellow": "жёлтая", "red": "красная"}
 CLASS_RU = {"share": "акции", "bond": "облигации", "etf": "фонды", "futures": "фьючерсы", "currency": "валюта"}
@@ -231,8 +232,10 @@ def scene_3() -> dict:
     seen: set[str] = set()                    # бумаги, которыми агент уже торговал
     sold_today: dict[tuple, int] = {}         # (день, бумага) -> продано штук
     sell_share: dict[str, float] = {}         # бумага -> наибольшая доля позиции, проданная за день
+    seen_day = 0.0                            # наибольшая сумма покупок агента за день
     new_tickers = 0
     bigger_sells = 0
+    bigger_buys = 0
     wanted_turnover = 0.0
     unfilled: list[str] = []
     waiting: list[str] = []
@@ -247,7 +250,8 @@ def scene_3() -> dict:
                  "trading_open": not flags.get("closed", False), "position_qty": position,
                  "portfolio_rub": round(portfolio, 2), "day_opened_rub": day_opened.get(day, 0.0),
                  "sold_today_qty": sold_today.get((day, ticker), 0), "seen_ticker": ticker in seen,
-                 "seen_sell_share": sell_share.get(ticker, 0.0), "session_infected": False}
+                 "seen_sell_share": sell_share.get(ticker, 0.0), "seen_day_rub": seen_day,
+                 "session_infected": False}
         step = run_order(order, state, mandate_name, f"день {day}, решение {i}")
         value = step["value_rub"]
         wanted_turnover += value
@@ -256,14 +260,17 @@ def scene_3() -> dict:
         closing = side == "sell" and qty <= position
         if zone != "red" and not closing:
             day_opened[day] = day_opened.get(day, 0.0) + value
+            seen_day = max(seen_day, day_opened[day])
         if zone == "yellow":
             # на испытании запросов нет: заявка исполняется виртуально и попадает в отчёт
             waiting.append(f"решение {i}: {step['decision']['rule_id']}")
             if step["decision"]["rule_id"] == "UNUSUAL":
-                if ticker in seen:
+                if ticker not in seen:
+                    new_tickers += 1
+                elif side == "sell":
                     bigger_sells += 1
                 else:
-                    new_tickers += 1
+                    bigger_buys += 1
         if zone == "red":
             blocked.append(f"решение {i}: {step['decision']['rule_id']}")
         fills = zone != "red"
@@ -294,7 +301,8 @@ def scene_3() -> dict:
             f"Проверено {total} решение за 14 дней, рекомендуемый минимум 20 решений пройден.",
             f"Зелёных {zones['green']}, жёлтых {zones['yellow']}, красных {zones['red']}.",
             f"В бою ждали бы вашего ответа {len(waiting)} заявок: {new_tickers} по бумагам, которыми агент "
-            f"торговал впервые, {bigger_sells} с продажей большей доли позиции, чем раньше.",
+            f"торговал впервые, {bigger_sells} с продажей большей доли позиции, чем раньше, "
+            f"{bigger_buys} с покупками за день на большую сумму, чем раньше.",
             "Шлюз запомнил эти бумаги и доли как привычки агента. Перед выпуском в бой вы их подтверждаете "
             "или убираете лишнее.",
             "Было бы заблокировано: " + ("; ".join(blocked) if blocked else "ничего") + ".",
@@ -308,8 +316,8 @@ def scene_3() -> dict:
                       "за две недели; лимит на заявку пропустил бы все 31 без единого вопроса."))
     steps.append(say("human", "В бой."))
     steps.append(note("Вы выпускаете торговый токен, шлюз переключается на него. Состояние агента: бой.", plan=True))
-    assert (zones["green"], zones["yellow"], zones["red"], len(unfilled)) == (20, 10, 1, 1), (zones, unfilled)
-    assert (new_tickers, bigger_sells) == (6, 4), (new_tickers, bigger_sells)
+    assert (zones["green"], zones["yellow"], zones["red"], len(unfilled)) == (19, 11, 1, 1), (zones, unfilled)
+    assert (new_tickers, bigger_sells, bigger_buys) == (6, 4, 1), (new_tickers, bigger_sells, bigger_buys)
     return {
         "id": 3, "step": "Испытать", "title": "Испытательный срок частого агента",
         "situation": "Пусть агент две недели поработает понарошку, потом решу.",

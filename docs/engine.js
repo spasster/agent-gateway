@@ -45,6 +45,7 @@
       portfolio_rub: d.portfolio_rub, day_opened_rub: d.day_opened_rub,
       week_opened_rub: d.week_opened_rub, ask_window_rub: d.ask_window_rub,
       sold_today_qty: d.sold_today_qty, seen_ticker: d.seen_ticker, seen_sell_share: d.seen_sell_share,
+      seen_day_rub: d.seen_day_rub,
       session_infected: d.session_infected, target_own: d.target_own };
   }
   function parseMandate(d) {
@@ -80,7 +81,7 @@
       f = s[ints[j]];
       if (!isInt(f) || f < 0) return ints[j] + ' должно быть целым числом не меньше нуля';
     }
-    var sums = ['portfolio_rub', 'day_opened_rub', 'week_opened_rub', 'ask_window_rub'];
+    var sums = ['portfolio_rub', 'day_opened_rub', 'week_opened_rub', 'ask_window_rub', 'seen_day_rub'];
     for (j = 0; j < sums.length; j++) {
       f = s[sums[j]];
       if (!isNum(f) || f < 0) return sums[j] + ' должен быть числом не меньше нуля';
@@ -129,7 +130,10 @@
     if (isClosing(o, s)) {
       var share = sellShareToday(o, s);
       if (share > s.seen_sell_share) return 'с этой заявкой агент продаст за день ' + pct(share) + ' позиции, раньше продавал не больше ' + pct(s.seen_sell_share);
+      return null;
     }
+    var day = s.day_opened_rub + orderValue(o, s);
+    if (day > s.seen_day_rub) return 'с этой заявкой агент купит за день на ' + rub(day) + ', раньше покупал за день не больше ' + rub(s.seen_day_rub);
     return null;
   }
   function limitSet(v) { return v !== null && v !== undefined; }

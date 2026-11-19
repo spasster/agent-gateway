@@ -86,6 +86,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -124,6 +125,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -162,6 +164,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -200,6 +203,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -238,6 +242,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -276,6 +281,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -314,6 +320,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -352,6 +359,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -390,6 +398,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -428,6 +437,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -466,6 +476,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -504,6 +515,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -542,6 +554,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -580,6 +593,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -618,6 +632,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -656,6 +671,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -694,6 +710,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -732,6 +749,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -770,6 +788,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -808,6 +827,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -846,6 +866,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -884,6 +905,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -922,6 +944,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -960,6 +983,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -998,6 +1022,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1036,6 +1061,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1074,6 +1100,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1112,6 +1139,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1150,6 +1178,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1188,6 +1217,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1226,6 +1256,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1264,6 +1295,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1302,6 +1334,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1340,6 +1373,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1378,6 +1412,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1416,6 +1451,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1454,6 +1490,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1492,6 +1529,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1530,6 +1568,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1568,6 +1607,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1606,6 +1646,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1644,6 +1685,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1682,6 +1724,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1720,6 +1763,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1753,6 +1797,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1786,6 +1831,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1819,6 +1865,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1852,6 +1899,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1885,6 +1933,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1918,6 +1967,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1951,6 +2001,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -1984,6 +2035,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2022,6 +2074,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2060,6 +2113,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2098,6 +2152,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2136,6 +2191,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2174,6 +2230,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2212,6 +2269,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2250,6 +2308,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2288,6 +2347,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2326,6 +2386,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2364,6 +2425,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2402,6 +2464,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2440,6 +2503,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2478,6 +2542,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2516,6 +2581,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2554,6 +2620,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2592,6 +2659,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2630,6 +2698,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2668,6 +2737,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2706,6 +2776,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2744,6 +2815,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2782,6 +2854,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2820,6 +2893,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2858,6 +2932,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2896,6 +2971,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2934,6 +3010,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -2972,6 +3049,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3010,6 +3088,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3048,6 +3127,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3086,6 +3166,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3124,6 +3205,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3162,6 +3244,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3200,6 +3283,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3238,6 +3322,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3276,6 +3361,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3314,6 +3400,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3352,6 +3439,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3390,6 +3478,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3428,6 +3517,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3466,6 +3556,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3504,6 +3595,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3542,6 +3634,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3580,6 +3673,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3618,6 +3712,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3656,6 +3751,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3694,6 +3790,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3727,6 +3824,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3760,6 +3858,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3793,6 +3892,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3826,6 +3926,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3859,6 +3960,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -3897,6 +3999,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3935,6 +4038,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -3973,6 +4077,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4011,6 +4116,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -4049,6 +4155,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4087,6 +4194,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4125,6 +4233,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4163,6 +4272,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4201,6 +4311,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4239,6 +4350,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4277,6 +4389,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4315,6 +4428,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4353,6 +4467,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4391,6 +4506,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4429,6 +4545,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4467,6 +4584,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4505,6 +4623,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4543,6 +4662,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4581,6 +4701,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4619,6 +4740,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4657,6 +4779,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4694,6 +4817,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4732,6 +4856,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4770,6 +4895,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4808,6 +4934,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4845,6 +4972,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4882,7 +5010,8 @@
         "ask_window_rub": 0,
         "sold_today_qty": 0,
         "seen_ticker": true,
-        "seen_sell_share": 1.0
+        "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000
       },
       "expect": {
         "zone": "red",
@@ -4920,6 +5049,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -4955,6 +5085,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false,
         "week_opened_rub": 0,
         "ask_window_rub": 0
@@ -4995,6 +5126,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5033,6 +5165,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5070,6 +5203,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5108,6 +5242,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5158,6 +5293,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5196,6 +5332,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5234,6 +5371,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -5273,6 +5411,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5311,6 +5450,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -5349,6 +5489,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5387,6 +5528,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5425,6 +5567,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5471,6 +5614,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5513,6 +5657,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5562,6 +5707,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5607,6 +5753,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5645,6 +5792,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5683,6 +5831,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5721,6 +5870,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5759,6 +5909,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5797,6 +5948,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5835,6 +5987,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5873,6 +6026,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5911,6 +6065,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5949,6 +6104,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -5987,6 +6143,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6025,6 +6182,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6063,6 +6221,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6101,6 +6260,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6139,6 +6299,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6177,6 +6338,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -6215,6 +6377,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6253,6 +6416,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6291,6 +6455,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6324,6 +6489,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false,
         "target_own": true
       },
@@ -6358,6 +6524,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false,
         "target_own": false
       },
@@ -6392,6 +6559,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true,
         "target_own": true
       },
@@ -6426,6 +6594,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": true,
         "target_own": false
       },
@@ -6460,6 +6629,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false,
         "target_own": null
       },
@@ -6494,6 +6664,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6527,6 +6698,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false,
         "target_own": "true"
       },
@@ -6561,6 +6733,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false,
         "target_own": true
       },
@@ -6599,6 +6772,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6636,6 +6810,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6674,6 +6849,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6711,6 +6887,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6760,6 +6937,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6798,6 +6976,7 @@
         "sold_today_qty": 0,
         "seen_ticker": false,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6836,6 +7015,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6874,6 +7054,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6912,6 +7093,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6950,6 +7132,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -6988,6 +7171,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7026,6 +7210,7 @@
         "sold_today_qty": 0,
         "seen_ticker": false,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7064,6 +7249,7 @@
         "sold_today_qty": 0,
         "seen_ticker": false,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7102,6 +7288,7 @@
         "sold_today_qty": 0,
         "seen_ticker": false,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": true
       },
       "expect": {
@@ -7140,6 +7327,7 @@
         "sold_today_qty": 0,
         "seen_ticker": false,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7178,6 +7366,7 @@
         "sold_today_qty": 0,
         "seen_ticker": false,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7214,6 +7403,7 @@
         "week_opened_rub": 0,
         "ask_window_rub": 0,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7252,6 +7442,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7289,7 +7480,8 @@
         "ask_window_rub": 0,
         "sold_today_qty": 0,
         "seen_ticker": true,
-        "session_infected": false
+        "session_infected": false,
+        "seen_day_rub": 1000000000
       },
       "expect": {
         "zone": "red",
@@ -7327,6 +7519,7 @@
         "sold_today_qty": 150,
         "seen_ticker": true,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7365,6 +7558,7 @@
         "sold_today_qty": 60,
         "seen_ticker": true,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7403,6 +7597,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7440,6 +7635,7 @@
         "ask_window_rub": 0,
         "seen_ticker": true,
         "seen_sell_share": 0.5,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7479,6 +7675,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7518,6 +7715,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7557,6 +7755,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7596,6 +7795,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7635,6 +7835,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7674,6 +7875,7 @@
         "sold_today_qty": 0,
         "seen_ticker": true,
         "seen_sell_share": 1.0,
+        "seen_day_rub": 1000000000,
         "session_infected": false
       },
       "expect": {
@@ -7681,6 +7883,278 @@
         "rule_id": "SCHEMA"
       },
       "note": ""
+    },
+    {
+      "id": "J-19",
+      "group": "необычное действие",
+      "title": "покупка на 60 000 ₽, раньше агент покупал за день не больше 50 000 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 200,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "seen_day_rub": 50000,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "в лимитах и ниже порога «спросить», но крупнее привычного"
+    },
+    {
+      "id": "J-20",
+      "group": "необычное действие",
+      "title": "вторая покупка за день: уже куплено на 30 000 ₽, ещё на 30 000 ₽ при привычных 50 000 ₽ за день",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 30000,
+        "week_opened_rub": 30000,
+        "ask_window_rub": 30000,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "seen_day_rub": 50000,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "по частям тоже: за день выйдет 60 000 ₽"
+    },
+    {
+      "id": "J-21",
+      "group": "необычное действие",
+      "title": "вторая покупка за день: уже куплено на 20 000 ₽, ещё на 30 000 ₽ при привычных 50 000 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 20000,
+        "week_opened_rub": 20000,
+        "ask_window_rub": 20000,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "seen_day_rub": 50000,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK"
+      },
+      "note": "ровно на привычной сумме: не спрашивает"
+    },
+    {
+      "id": "J-22",
+      "group": "необычное действие",
+      "title": "покупка на 30 000 ₽ в десять раз больше задуманной: агент хотел 10 акций, отправил 100",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "seen_day_rub": 5000,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
+      },
+      "note": "ошибка в количестве внутри всех лимитов: раньше агент покупал за день не больше 5 000 ₽"
+    },
+    {
+      "id": "J-23",
+      "group": "необычное действие",
+      "title": "продажа 100 из 300 у агента, который ещё ничего не покупал",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "seen_day_rub": 0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CLOSING"
+      },
+      "note": "привычная сумма покупок к продажам не относится"
+    },
+    {
+      "id": "J-24",
+      "group": "необычное действие",
+      "title": "покупка на 180 000 ₽ при привычных 50 000 ₽ за день",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 600,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "seen_day_rub": 50000,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "ORDER_MAX"
+      },
+      "note": "красные правила выше необычного действия"
+    },
+    {
+      "id": "J-25",
+      "group": "необычное действие",
+      "title": "покупка на 30 000 ₽, поля seen_day_rub в state нет",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "market",
+        "limit_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": "пропавшее поле не значит «агент покупал на любую сумму»"
     }
   ]
 }
