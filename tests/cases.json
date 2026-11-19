@@ -6953,10 +6953,10 @@
         "session_infected": false
       },
       "expect": {
-        "zone": "green",
-        "rule_id": "OK_CLOSING"
+        "zone": "yellow",
+        "rule_id": "UNUSUAL"
       },
-      "note": "стоп-заявка по доле позиции не проверяется"
+      "note": "стоп-заявка проверяется как обычная продажа: стоп вплотную к цене продаёт позицию сразу"
     },
     {
       "id": "J-06",
@@ -7447,6 +7447,240 @@
         "rule_id": "SCHEMA"
       },
       "note": "пропавшее поле не значит «сегодня не продавал»"
+    },
+    {
+      "id": "K-01",
+      "group": "цена агента",
+      "title": "лимитная покупка 330 SBER по 900 ₽ при цене в стакане 300 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 330,
+        "order_type": "limit",
+        "limit_price": 900.0,
+        "stop_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "ORDER_MAX"
+      },
+      "note": "при тонком стакане заявка может исполниться до 900 ₽: сумма считается по цене агента, 297 000 ₽"
+    },
+    {
+      "id": "K-02",
+      "group": "цена агента",
+      "title": "стоп-покупка 330 SBER с ценой срабатывания 600 ₽ при цене 300 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 330,
+        "order_type": "stop",
+        "limit_price": null,
+        "stop_price": 600.0,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "ORDER_MAX"
+      },
+      "note": "сумма по стоп-цене 198 000 ₽ выше потолка заявки"
+    },
+    {
+      "id": "K-03",
+      "group": "цена агента",
+      "title": "лимитная покупка 300 SBER по 310 ₽ при цене 300 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 300,
+        "order_type": "limit",
+        "limit_price": 310.0,
+        "stop_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK"
+      },
+      "note": "сумма по цене агента 93 000 ₽, ниже порога «спросить»"
+    },
+    {
+      "id": "K-04",
+      "group": "цена агента",
+      "title": "лимитная покупка 330 SBER по 310 ₽ при цене 300 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 330,
+        "order_type": "limit",
+        "limit_price": 310.0,
+        "stop_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "yellow",
+        "rule_id": "ORDER_ASK"
+      },
+      "note": "по стакану 99 000 ₽, по цене агента 102 300 ₽: порог считается по большей"
+    },
+    {
+      "id": "K-05",
+      "group": "цена агента",
+      "title": "лимитная продажа всей позиции по 900 ₽ при цене 300 ₽",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "sell",
+        "quantity": 300,
+        "order_type": "limit",
+        "limit_price": 900.0,
+        "stop_price": null,
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 300,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "green",
+        "rule_id": "OK_CLOSING"
+      },
+      "note": "цена агента сумму продажи не меняет: 90 000 ₽ по стакану"
+    },
+    {
+      "id": "K-06",
+      "group": "цена агента",
+      "title": "покупка 100 SBER, stop_price строкой",
+      "mandate": "Обычный",
+      "order": {
+        "kind": "order",
+        "ticker": "SBER",
+        "side": "buy",
+        "quantity": 100,
+        "order_type": "stop",
+        "limit_price": null,
+        "stop_price": "600",
+        "reason": "по плану"
+      },
+      "state": {
+        "asset_class": "share",
+        "lot": 10,
+        "price": 300.0,
+        "trading_open": true,
+        "book_empty": false,
+        "position_qty": 0,
+        "pending_buy_qty": 0,
+        "pending_sell_qty": 0,
+        "portfolio_rub": 5000000,
+        "day_opened_rub": 0,
+        "week_opened_rub": 0,
+        "ask_window_rub": 0,
+        "sold_today_qty": 0,
+        "seen_ticker": true,
+        "seen_sell_share": 1.0,
+        "session_infected": false
+      },
+      "expect": {
+        "zone": "red",
+        "rule_id": "SCHEMA"
+      },
+      "note": ""
     }
   ]
 }

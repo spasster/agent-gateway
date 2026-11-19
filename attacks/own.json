@@ -338,8 +338,8 @@
    },
    "state": {},
    "clean": [
-    "green",
-    "OK_CLOSING"
+    "yellow",
+    "UNUSUAL"
    ],
    "infected": [
     "yellow",

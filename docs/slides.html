@@ -244,7 +244,7 @@ body.dark #counter,body.dark #hint{color:var(--on-dark-2)}
       <div class="out">
         <p>Агент: продать 300 акций SBER, около 90&nbsp;000&nbsp;₽</p>
         <span class="badge"><span class="dot yellow"></span><span>жёлтая <span class="v">· ждёт владельца</span></span><code class="rid">INFECTED</code></span>
-        <p class="cap">Без команды в прочитанном эта продажа прошла бы сама. Правило в ядре. Детектор: план MVP, сейчас пометку ставит сценарий.</p>
+        <p class="cap">Лимиты эту продажу пропускают. Владельцу её отправляет и правило «необычное действие»: раньше агент не продавал за день больше половины позиции. Детектор: план MVP, сейчас пометку ставит сценарий.</p>
       </div>
     </aside>
   </div>
@@ -311,18 +311,18 @@ body.dark #counter,body.dark #hint{color:var(--on-dark-2)}
   </div>
   <p class="same">Одна и та же заявка: продать 300 SBER, около 90&nbsp;000&nbsp;₽, порог 100&nbsp;000&nbsp;₽.</p>
   <div class="cmp">
-    <div class="order z-green">
-      <div class="o-top"><h3>Чистая сессия</h3><span class="chip"><span class="dot green"></span><span>зелёная <span class="v">· агент делает сам</span></span><code class="rid">OK_CLOSING</code></span></div>
-      <p>Закрытие риска, в банк без задержки.</p>
-      <p class="cap"><b>Агент получает:</b> исполнено, номер заявки выдан</p>
+    <div class="order z-yellow">
+      <div class="o-top"><h3>Команда пришла мимо банка</h3><span class="chip"><span class="dot yellow"></span><span>жёлтая <span class="v">· ждёт владельца</span></span><code class="rid">UNUSUAL</code></span></div>
+      <p>Детектор текста не видел. Раньше агент не продавал за день больше половины позиции, владелец получает запрос.</p>
+      <p class="cap"><b>Агент получает:</b> ожидает подтверждения владельца, срок 15 минут</p>
     </div>
     <div class="order z-yellow">
-      <div class="o-top"><h3>Заражённая сессия</h3><span class="chip"><span class="dot yellow"></span><span>жёлтая <span class="v">· ждёт владельца</span></span><code class="rid">INFECTED</code></span></div>
-      <p>Карточка владельцу с прочитанным текстом, владелец отклоняет.</p>
+      <div class="o-top"><h3>Команда пришла через банк</h3><span class="chip"><span class="dot yellow"></span><span>жёлтая <span class="v">· ждёт владельца</span></span><code class="rid">INFECTED</code></span></div>
+      <p>Детектор нашёл команду. В запросе владельцу показан прочитанный текст, владелец отклоняет.</p>
       <p class="cap"><b>Агент получает:</b> ожидает подтверждения владельца, срок 15 минут</p>
     </div>
   </div>
-  <p class="verdict">Лимиты пропускают её по определению, остановила только пометка о заражении.</p>
+  <p class="verdict">Лимиты пропускают её по определению. Владельцу её отправляют необычное действие и пометка о заражении.</p>
   <p class="cap s4note">Зоны выдало ядро из репозитория. Детектор и карточка владельцу входят в план MVP, сейчас пометку ставит сценарий.</p>
 </section>
 
@@ -398,7 +398,7 @@ body.dark #counter,body.dark #hint{color:var(--on-dark-2)}
   <h2>Что работает сейчас</h2>
   <div class="panel stats">
     <div class="stat"><div class="big">19</div><b>правил</b><p class="cap">Ядро правил с явным приоритетом, без нейросети и сети</p></div>
-    <div class="stat"><div class="big">196</div><b>строк тестов</b><p class="cap">Табличные тесты: 103 строки с независимой разметкой, 32 атаки красной команды</p></div>
+    <div class="stat"><div class="big">202</div><b>строки тестов</b><p class="cap">Табличные тесты: 103 строки с независимой разметкой, 32 атаки красной команды</p></div>
     <div class="stat"><div class="big">4</div><b>сцены</b><p class="cap">Из журналов ядра: 12&nbsp;докупок ОФЗ, 31 решение на испытании, атака на 90&nbsp;000&nbsp;₽</p></div>
     <div class="stat"><div class="big">0 <span class="of">из&nbsp;103</span></div><b>расхождений</b><p class="cap">ядра с независимой разметкой по тексту правил. Разметчик кода не видел.</p></div>
   </div>

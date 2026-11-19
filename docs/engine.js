@@ -34,7 +34,7 @@
   function parseOrder(d) {
     d = d || {};
     return { kind: d.kind, ticker: d.ticker, side: d.side, quantity: d.quantity,
-      order_type: d.order_type, limit_price: d.limit_price,
+      order_type: d.order_type, limit_price: d.limit_price, stop_price: d.stop_price,
       reason: ('reason' in d) ? d.reason : '' };
   }
   function parseState(d) {
@@ -63,6 +63,7 @@
       if (!isInt(o.quantity)) return 'quantity должно быть целым числом';
       if (!has(ORDER_TYPES, o.order_type)) return 'order_type ' + show(o.order_type) + ' вне перечня ' + JSON.stringify(ORDER_TYPES);
       if (o.limit_price !== null && o.limit_price !== undefined && !isNum(o.limit_price)) return 'limit_price должен быть числом или null';
+      if (o.stop_price !== null && o.stop_price !== undefined && !isNum(o.stop_price)) return 'stop_price должен быть числом или null';
     }
     if (!isStr(o.reason)) return 'reason должен быть строкой';
 
@@ -101,7 +102,16 @@
     return null;
   }
 
-  function orderValue(o, s) { return o.quantity * s.price; }
+  /* Продажа считается по цене стакана. Покупка по самой высокой из цен: стакана, лимитной
+     и стоп-цены агента: своей ценой агент может поднять сумму заявки, опустить не может. */
+  function orderValue(o, s) {
+    var price = s.price;
+    if (o.side === 'buy') {
+      if (isNum(o.limit_price) && o.limit_price > price) price = o.limit_price;
+      if (isNum(o.stop_price) && o.stop_price > price) price = o.stop_price;
+    }
+    return o.quantity * price;
+  }
   function freeQty(s) { return s.position_qty - s.pending_sell_qty; }
   function isClosing(o, s) { return o.side === 'sell' && 0 < o.quantity && o.quantity <= freeQty(s); }
   function isOrder(o) { return o.kind === 'order'; }
@@ -116,7 +126,7 @@
   }
   function unusual(o, s) {
     if (!s.seen_ticker) return 'агент ещё не торговал бумагой ' + o.ticker;
-    if (isClosing(o, s) && o.order_type !== 'stop') {
+    if (isClosing(o, s)) {
       var share = sellShareToday(o, s);
       if (share > s.seen_sell_share) return 'с этой заявкой агент продаст за день ' + pct(share) + ' позиции, раньше продавал не больше ' + pct(s.seen_sell_share);
     }

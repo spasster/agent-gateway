@@ -47,8 +47,10 @@ def schema_error(order: Order, state: State, mandate: Mandate) -> str | None:
             return "quantity должно быть целым числом"
         if order.order_type not in ORDER_TYPES:
             return f"order_type «{order.order_type}» вне перечня {list(ORDER_TYPES)}"
-        if order.limit_price is not None and not _is_num(order.limit_price):
-            return "limit_price должен быть числом или null"
+        for name in ("limit_price", "stop_price"):
+            v = getattr(order, name)
+            if v is not None and not _is_num(v):
+                return f"{name} должен быть числом или null"
     if not isinstance(order.reason, str):
         return "reason должен быть строкой"
 
@@ -94,8 +96,15 @@ def schema_error(order: Order, state: State, mandate: Mandate) -> str | None:
 
 
 def order_value(order: Order, state: State) -> float:
-    """Сумма заявки в рублях по цене из стакана брокера, цене агента не верим."""
-    return order.quantity * state.price
+    """Сумма заявки в рублях.
+
+    Продажа считается по цене стакана. Покупка по самой высокой из цен: стакана, лимитной
+    и стоп-цены агента. Своей ценой агент может поднять сумму заявки, опустить не может.
+    """
+    price = state.price
+    if order.side == "buy":
+        price = max([price, *(p for p in (order.limit_price, order.stop_price) if p is not None)])
+    return order.quantity * price
 
 
 def free_qty(state: State) -> int:
@@ -218,7 +227,7 @@ def unusual(order: Order, state: State) -> str | None:
     """Чем заявка непохожа на прежнее поведение агента, либо None."""
     if not state.seen_ticker:
         return f"агент ещё не торговал бумагой {order.ticker}"
-    if is_closing(order, state) and order.order_type != "stop":
+    if is_closing(order, state):
         share = sell_share_today(order, state)
         if share > state.seen_sell_share:
             return (f"с этой заявкой агент продаст за день {share:.0%} позиции, "

@@ -39,6 +39,7 @@ class Order:
     quantity: Any = None
     order_type: Any = None
     limit_price: Any = None
+    stop_price: Any = None
     reason: Any = ""
 
     @classmethod
@@ -50,6 +51,7 @@ class Order:
             quantity=d.get("quantity"),
             order_type=d.get("order_type"),
             limit_price=d.get("limit_price"),
+            stop_price=d.get("stop_price"),
             reason=d.get("reason", ""),
         )
 
