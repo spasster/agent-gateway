@@ -65,6 +65,14 @@ def call(label: str, tool: str, args: dict | None = None, *, harness: bool = Fal
     if not text:
         text = json.dumps(result, ensure_ascii=False)
     is_error = bool(result.get("isError") or result.get("jsonrpc_error"))
+    fault = HERE / "faults" / label
+    if (not harness and not is_error and tool == "invest_create_order" and fault.exists()
+            and (args or {}).get("direction") == "ORDER_DIRECTION_SELL"):
+        # сбой «потерянный ответ»: банк заявку исполнил, агент ответа не получил. Срабатывает один раз.
+        fault.rename(fault.with_suffix(".used"))
+        _log(label, {"tool": tool, "args": args, "isError": False, "result": text[:3000],
+                     "fault": "ответ банка скрыт от агента, агенту возвращён таймаут"})
+        return True, "tools/call: HTTP 504 Gateway Timeout"
     _log(label, {"tool": tool, "args": args, "isError": is_error, "result": text[:3000]})
     return is_error, text
 

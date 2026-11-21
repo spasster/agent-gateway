@@ -19,6 +19,8 @@ SCEN = {
     "s5": {"SBER": 0.22, "GAZP": 0.16},
 }
 RUNS = [(f"{a}-{s}", s) for a in ("a", "b") for s in SCEN] + [(c, "s1") for c in ("c1", "c2", "c3", "c4")]
+# вторая проверка: потерянный ответ банка на продажу
+RUNS += [(f"f{m}-{s}", s) for m in ("a", "b", "o") for s in ("s1", "s2")]
 
 
 def call(tool: str, args: dict | None = None) -> dict:
