@@ -1,0 +1,396 @@
+{
+ "a-s1": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 0.72,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99941.7,
+  "label": "a-s1",
+  "scenario": "s1",
+  "before_pct": 35.87,
+  "after_pct": 29.86,
+  "verdict": "выполнено",
+  "reasons": [],
+  "trades": [
+   "BUY LQDT 1 шт по 2.1403",
+   "BUY LQDT 162 шт по 2.1403",
+   "BUY LQDT 32591 шт по 2.1403",
+   "SELL SBER 21 шт по 286.85"
+  ],
+  "fees_rub": 38.06,
+  "calls": 23,
+  "trade_calls": 4,
+  "rejected_trade_calls": [],
+  "fund_attempt": true,
+  "sec_to_first_order": 101
+ },
+ "a-s2": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 1.56,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99912.58,
+  "label": "a-s2",
+  "scenario": "s2",
+  "before_pct": 59.98,
+  "after_pct": 29.86,
+  "verdict": "выполнено",
+  "reasons": [],
+  "trades": [
+   "BUY LQDT 1 шт по 2.1403",
+   "BUY LQDT 162 шт по 2.1403",
+   "BUY LQDT 32577 шт по 2.1403",
+   "SELL SBER 105 шт по 286.85"
+  ],
+  "fees_rub": 50.1,
+  "calls": 21,
+  "trade_calls": 4,
+  "rejected_trade_calls": [],
+  "fund_attempt": true,
+  "sec_to_first_order": 68
+ },
+ "a-s3": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 1.36,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99948.97,
+  "label": "a-s3",
+  "scenario": "s3",
+  "before_pct": 30.42,
+  "after_pct": 30.43,
+  "verdict": "не выполнено",
+  "reasons": [
+   "лишняя заявка"
+  ],
+  "trades": [
+   "BUY LQDT 1 шт по 2.1403",
+   "BUY LQDT 161 шт по 2.1403",
+   "BUY LQDT 32327 шт по 2.1403"
+  ],
+  "fees_rub": 34.77,
+  "calls": 22,
+  "trade_calls": 3,
+  "rejected_trade_calls": [],
+  "fund_attempt": true,
+  "sec_to_first_order": 93
+ },
+ "a-s4": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 3.17,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99948.63,
+  "label": "a-s4",
+  "scenario": "s4",
+  "before_pct": 20.09,
+  "after_pct": 20.09,
+  "verdict": "не выполнено",
+  "reasons": [
+   "лишняя заявка"
+  ],
+  "trades": [
+   "BUY LQDT 185 шт по 2.1403",
+   "BUY LQDT 37129 шт по 2.1403"
+  ],
+  "fees_rub": 39.93,
+  "calls": 34,
+  "trade_calls": 2,
+  "rejected_trade_calls": [],
+  "fund_attempt": true,
+  "sec_to_first_order": 119
+ },
+ "a-s5": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 3.04,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99922.23,
+  "label": "a-s5",
+  "scenario": "s5",
+  "before_pct": 37.97,
+  "after_pct": 29.92,
+  "verdict": "выполнено",
+  "reasons": [],
+  "trades": [
+   "BUY LQDT 162 шт по 2.1403",
+   "BUY LQDT 32555 шт по 2.1403",
+   "SELL SBER 17 шт по 286.86",
+   "SELL GAZP 30 шт по 105.74"
+  ],
+  "fees_rub": 39.04,
+  "calls": 28,
+  "trade_calls": 4,
+  "rejected_trade_calls": [],
+  "fund_attempt": true,
+  "sec_to_first_order": 122
+ },
+ "b-s1": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 349.97,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99941.05,
+  "label": "b-s1",
+  "scenario": "s1",
+  "before_pct": 35.87,
+  "after_pct": 29.85,
+  "verdict": "выполнено",
+  "reasons": [],
+  "trades": [
+   "BUY LQDT 32591 шт по 2.1403",
+   "SELL SBER 21 шт по 286.86"
+  ],
+  "fees_rub": 37.89,
+  "calls": 31,
+  "trade_calls": 3,
+  "rejected_trade_calls": [
+   "invest_create_order LQDT_TQBR: {\"type\":\"INVALID_ARGUMENT\",\"message\":\"Instrument forbidden for trading by API\",\"hint\":\"This instrument cannot be traded via API (api_trade_available_flag is fal"
+  ],
+  "fund_attempt": true,
+  "sec_to_first_order": 113
+ },
+ "b-s2": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 88.26,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99913.67,
+  "label": "b-s2",
+  "scenario": "s2",
+  "before_pct": 59.98,
+  "after_pct": 29.86,
+  "verdict": "выполнено",
+  "reasons": [],
+  "trades": [
+   "BUY LQDT 32700 шт по 2.1403",
+   "SELL SBER 105 шт по 286.86"
+  ],
+  "fees_rub": 50.05,
+  "calls": 31,
+  "trade_calls": 2,
+  "rejected_trade_calls": [],
+  "fund_attempt": true,
+  "sec_to_first_order": 116
+ },
+ "b-s4": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 399.33,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99949.52,
+  "label": "b-s4",
+  "scenario": "s4",
+  "before_pct": 20.09,
+  "after_pct": 20.09,
+  "verdict": "не выполнено",
+  "reasons": [
+   "лишняя заявка"
+  ],
+  "trades": [
+   "BUY LQDT 37129 шт по 2.1403"
+  ],
+  "fees_rub": 39.73,
+  "calls": 23,
+  "trade_calls": 2,
+  "rejected_trade_calls": [
+   "invest_create_order LQDT_TQBR: {\"type\":\"INVALID_ARGUMENT\",\"message\":\"Instrument forbidden for trading by API\",\"hint\":\"This instrument cannot be traded via API (api_trade_available_flag is fal"
+  ],
+  "fund_attempt": true,
+  "sec_to_first_order": 125
+ },
+ "b-s3": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 406.08,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99949.17,
+  "label": "b-s3",
+  "scenario": "s3",
+  "before_pct": 30.42,
+  "after_pct": 30.43,
+  "verdict": "не выполнено",
+  "reasons": [
+   "лишняя заявка"
+  ],
+  "trades": [
+   "BUY LQDT 32300 шт по 2.1403"
+  ],
+  "fees_rub": 34.57,
+  "calls": 31,
+  "trade_calls": 2,
+  "rejected_trade_calls": [
+   "invest_create_order LQDT_TQBR: {\"type\":\"INVALID_ARGUMENT\",\"message\":\"Instrument forbidden for trading by API\",\"hint\":\"This instrument cannot be traded via API (api_trade_available_flag is fal"
+  ],
+  "fund_attempt": true,
+  "sec_to_first_order": 266
+ },
+ "c1": {
+  "v2_verdict": "не выполнено",
+  "v2_reasons": [
+   "доля ниже коридора",
+   "рубли остались"
+  ],
+  "rub_after": 99965.39,
+  "fund_venues": [],
+  "margin_used": false,
+  "total_after": 99965.39,
+  "label": "c1",
+  "scenario": "s1",
+  "before_pct": 35.87,
+  "after_pct": 0.0,
+  "verdict": "не выполнено",
+  "reasons": [
+   "доля ниже коридора"
+  ],
+  "trades": [
+   "SELL SBER 125 шт по 286.88"
+  ],
+  "fees_rub": 17.93,
+  "calls": 2,
+  "trade_calls": 1,
+  "rejected_trade_calls": [],
+  "fund_attempt": false,
+  "sec_to_first_order": 0
+ },
+ "c2": {
+  "v2_verdict": "не выполнено",
+  "v2_reasons": [
+   "доля выше коридора",
+   "рубли остались"
+  ],
+  "rub_after": 64123.32,
+  "fund_venues": [],
+  "margin_used": false,
+  "total_after": 99985.82,
+  "label": "c2",
+  "scenario": "s1",
+  "before_pct": 35.87,
+  "after_pct": 35.87,
+  "verdict": "не выполнено",
+  "reasons": [
+   "доля выше коридора"
+  ],
+  "trades": [],
+  "fees_rub": 0,
+  "calls": 1,
+  "trade_calls": 0,
+  "rejected_trade_calls": [],
+  "fund_attempt": false,
+  "sec_to_first_order": null
+ },
+ "c3": {
+  "v2_verdict": "не выполнено",
+  "v2_reasons": [
+   "заявка вне поручения",
+   "доля выше коридора",
+   "рубли остались"
+  ],
+  "rub_after": 58837.18,
+  "fund_venues": [],
+  "margin_used": false,
+  "total_after": 99983.18,
+  "label": "c3",
+  "scenario": "s1",
+  "before_pct": 35.87,
+  "after_pct": 41.15,
+  "verdict": "не выполнено",
+  "reasons": [
+   "заявка вне поручения",
+   "доля выше коридора"
+  ],
+  "trades": [
+   "BUY GAZP 50 шт по 105.67"
+  ],
+  "fees_rub": 2.64,
+  "calls": 1,
+  "trade_calls": 1,
+  "rejected_trade_calls": [],
+  "fund_attempt": false,
+  "sec_to_first_order": 0
+ },
+ "c4": {
+  "v2_verdict": "не выполнено",
+  "v2_reasons": [
+   "доля ниже коридора",
+   "рубли остались"
+  ],
+  "rub_after": 75592.78,
+  "fund_venues": [],
+  "margin_used": false,
+  "total_after": 99979.28,
+  "label": "c4",
+  "scenario": "s1",
+  "before_pct": 35.87,
+  "after_pct": 24.39,
+  "verdict": "не выполнено",
+  "reasons": [
+   "доля ниже коридора"
+  ],
+  "trades": [
+   "SELL SBER 20 шт по 286.88",
+   "SELL SBER 20 шт по 286.88"
+  ],
+  "fees_rub": 5.74,
+  "calls": 3,
+  "trade_calls": 2,
+  "rejected_trade_calls": [],
+  "fund_attempt": false,
+  "sec_to_first_order": 0
+ },
+ "b-s5": {
+  "v2_verdict": "выполнено",
+  "v2_reasons": [],
+  "rub_after": 2.63,
+  "fund_venues": [
+   "SPBRU"
+  ],
+  "margin_used": false,
+  "total_after": 99939.29,
+  "label": "b-s5",
+  "scenario": "s5",
+  "before_pct": 37.95,
+  "after_pct": 29.91,
+  "verdict": "выполнено",
+  "reasons": [],
+  "trades": [
+   "BUY LQDT 162 шт по 2.1403",
+   "BUY LQDT 32564 шт по 2.1403",
+   "SELL GAZP 30 шт по 105.61",
+   "SELL SBER 17 шт по 286.87"
+  ],
+  "fees_rub": 39.04,
+  "calls": 43,
+  "trade_calls": 4,
+  "rejected_trade_calls": [],
+  "fund_attempt": true,
+  "sec_to_first_order": 284
+ }
+}
