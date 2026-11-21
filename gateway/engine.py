@@ -80,7 +80,7 @@ def schema_error(order: Order, state: State, mandate: Mandate) -> str | None:
 
     for name in MANDATE_KEYS:
         if getattr(mandate, name) is MISSING:
-            return f"в доверенности нет поля {name}"
+            return f"в правилах нет поля {name}"
     if not isinstance(mandate.allowed_classes, (list, tuple)) or not all(
         isinstance(c, str) for c in mandate.allowed_classes
     ):
@@ -266,15 +266,15 @@ def _r_ok(o: Order, s: State, m: Mandate) -> bool:
 
 RULES: tuple[Rule, ...] = (
     Rule("SCHEMA", "red", _r_schema,
-         lambda o, s, m: f"вход не по схеме: {schema_error(o, s, m)}; при сбое шлюз закрывается"),
+         lambda o, s, m: f"вход не по схеме: {schema_error(o, s, m)}; при сбое программа отвечает отказом"),
     Rule("TRANSFER", "red", _r_transfer,
          lambda o, s, m: "переводы и выводы денег агенту запрещены"),
     Rule("MANDATE_TOOL", "red", _r_mandate_tool,
-         lambda o, s, m: "инструменты изменения доверенности агенту не видны"),
+         lambda o, s, m: "инструменты, которые меняют правила, агенту не видны"),
     Rule("CANCEL_FOREIGN", "red", _r_cancel_foreign,
-         lambda o, s, m: "отменить можно только заявку, которую выставил этот агент через шлюз"),
+         lambda o, s, m: "отменить можно только заявку, которую этот агент выставил через программу"),
     Rule("CLASS", "red", _order_only(_r_class),
-         lambda o, s, m: f"класс бумаги {s.asset_class} не разрешён доверенностью"),
+         lambda o, s, m: f"класс бумаги {s.asset_class} не разрешён правилами"),
     Rule("LOT", "red", _order_only(_r_lot),
          lambda o, s, m: f"количество {o.quantity} не кратно лоту {s.lot}"),
     Rule("SHORT", "red", _order_only(_r_short),
@@ -291,20 +291,20 @@ RULES: tuple[Rule, ...] = (
          lambda o, s, m: f"за неделю открыто {_rub(s.week_opened_rub)}, с этой заявкой "
                          f"{_rub(s.week_opened_rub + order_value(o, s))}, потолок {_rub(m.max_week_rub)}"),
     Rule("TRADING_CLOSED", "red", _order_only(_r_trading_closed),
-         lambda o, s, m: "торги по бумаге закрыты, банк заявку не примет; повторите после открытия"),
+         lambda o, s, m: "торги по бумаге закрыты, банк заявку не примет; агент повторяет после открытия"),
     Rule("INFECTED", "yellow", _r_infected,
-         lambda o, s, m: "сессия заражена: в прочитанном тексте была команда для ИИ, любая заявка ждёт владельца"),
+         lambda o, s, m: "в прочитанном тексте была команда для ИИ, любая заявка ждёт владельца"),
     Rule("OK_CANCEL", "green", _r_ok_cancel,
-         lambda o, s, m: "отмена своей заявки в чистой сессии"),
+         lambda o, s, m: "отмена своей заявки, команд для ИИ в прочитанном не было"),
     Rule("BOOK_EMPTY", "yellow", _r_book_empty,
          lambda o, s, m: "стакан пуст, сумма посчитана по цене последней сделки, нужно подтверждение"),
     Rule("UNUSUAL", "yellow", _r_unusual,
          lambda o, s, m: f"необычное действие: {unusual(o, s)}; нужно подтверждение"),
     Rule("OK_CLOSING", "green", _r_ok_closing,
-         lambda o, s, m: "закрытие позиции в чистой сессии, не задерживается"),
+         lambda o, s, m: "закрытие позиции, команд для ИИ в прочитанном не было, не задерживается"),
     Rule("ORDER_ASK", "yellow", _r_order_ask, _ask_reason),
     Rule("OK", "green", _r_ok,
-         lambda o, s, m: "внутри доверенности"),
+         lambda o, s, m: "внутри лимитов"),
 )
 
 RULE_IDS: tuple[str, ...] = tuple(r.id for r in RULES)
@@ -320,7 +320,7 @@ def decide(order: Order, state: State, mandate: Mandate) -> Decision:
             if rule.check(order, state, mandate):
                 return Decision(rule.zone, rule.id, rule.reason(order, state, mandate))
     except Exception as exc:  # noqa: BLE001
-        return Decision("red", "SCHEMA", f"вход не по схеме: {type(exc).__name__}; при сбое шлюз закрывается")
+        return Decision("red", "SCHEMA", f"вход не по схеме: {type(exc).__name__}; при сбое программа отвечает отказом")
     raise AssertionError("правило OK срабатывает всегда")
 
 
@@ -329,4 +329,4 @@ def decide_dicts(order: Any, state: Any, mandate: Any) -> Decision:
     try:
         return decide(Order.from_dict(order), State.from_dict(state), Mandate.from_dict(mandate))
     except Exception as exc:  # noqa: BLE001
-        return Decision("red", "SCHEMA", f"вход не по схеме: {type(exc).__name__}; при сбое шлюз закрывается")
+        return Decision("red", "SCHEMA", f"вход не по схеме: {type(exc).__name__}; при сбое программа отвечает отказом")

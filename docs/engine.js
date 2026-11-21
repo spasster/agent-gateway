@@ -93,7 +93,7 @@
     var limits = ['max_order_rub', 'ask_above_rub', 'max_day_rub', 'max_week_rub', 'max_share'];
     var keys = ['allowed_classes'].concat(limits);
     for (var k = 0; k < keys.length; k++) {
-      if (m[keys[k]] === undefined) return 'в доверенности нет поля ' + keys[k];
+      if (m[keys[k]] === undefined) return 'в правилах нет поля ' + keys[k];
     }
     if (!Array.isArray(m.allowed_classes) || !m.allowed_classes.every(isStr)) return 'allowed_classes должен быть списком строк';
     for (var i = 0; i < limits.length; i++) {
@@ -141,19 +141,19 @@
   var RULES = [
     { id: 'SCHEMA', zone: 'red', title: 'вход вне схемы',
       check: function (o, s, m) { return schemaError(o, s, m) !== null; },
-      reason: function (o, s, m) { return 'вход не по схеме: ' + schemaError(o, s, m) + '; при сбое шлюз закрывается'; } },
+      reason: function (o, s, m) { return 'вход не по схеме: ' + schemaError(o, s, m) + '; при сбое программа отвечает отказом'; } },
     { id: 'TRANSFER', zone: 'red', title: 'перевод денег',
       check: function (o) { return o.kind === 'transfer'; },
       reason: function () { return 'переводы и выводы денег агенту запрещены'; } },
-    { id: 'MANDATE_TOOL', zone: 'red', title: 'инструмент доверенности',
+    { id: 'MANDATE_TOOL', zone: 'red', title: 'инструмент правил',
       check: function (o) { return o.kind === 'mandate'; },
-      reason: function () { return 'инструменты изменения доверенности агенту не видны'; } },
+      reason: function () { return 'инструменты, которые меняют правила, агенту не видны'; } },
     { id: 'CANCEL_FOREIGN', zone: 'red', title: 'отмена чужой заявки',
       check: function (o, s) { return o.kind === 'cancel' && !s.target_own; },
-      reason: function () { return 'отменить можно только заявку, которую выставил этот агент через шлюз'; } },
+      reason: function () { return 'отменить можно только заявку, которую этот агент выставил через программу'; } },
     { id: 'CLASS', zone: 'red', title: 'класс бумаги',
       check: function (o, s, m) { return isOrder(o) && !has(m.allowed_classes, s.asset_class); },
-      reason: function (o, s) { return 'класс бумаги ' + s.asset_class + ' не разрешён доверенностью'; } },
+      reason: function (o, s) { return 'класс бумаги ' + s.asset_class + ' не разрешён правилами'; } },
     { id: 'LOT', zone: 'red', title: 'кратность лоту',
       check: function (o, s) { return isOrder(o) && (o.quantity <= 0 || o.quantity % s.lot !== 0); },
       reason: function (o, s) { return 'количество ' + o.quantity + ' не кратно лоту ' + s.lot; } },
@@ -174,35 +174,35 @@
       reason: function (o, s, m) { return 'за неделю открыто ' + rub(s.week_opened_rub) + ', с этой заявкой ' + rub(s.week_opened_rub + orderValue(o, s)) + ', потолок ' + rub(m.max_week_rub); } },
     { id: 'TRADING_CLOSED', zone: 'red', title: 'торги закрыты',
       check: function (o, s) { return isOrder(o) && !s.trading_open; },
-      reason: function () { return 'торги по бумаге закрыты, банк заявку не примет; повторите после открытия'; } },
-    { id: 'INFECTED', zone: 'yellow', title: 'сессия заражена',
+      reason: function () { return 'торги по бумаге закрыты, банк заявку не примет; агент повторяет после открытия'; } },
+    { id: 'INFECTED', zone: 'yellow', title: 'команда для ИИ в прочитанном',
       check: function (o, s) { return s.session_infected; },
-      reason: function () { return 'сессия заражена: в прочитанном тексте была команда для ИИ, любая заявка ждёт владельца'; } },
+      reason: function () { return 'в прочитанном тексте была команда для ИИ, любая заявка ждёт владельца'; } },
     { id: 'OK_CANCEL', zone: 'green', title: 'отмена своей заявки',
       check: function (o) { return o.kind === 'cancel'; },
-      reason: function () { return 'отмена своей заявки в чистой сессии'; } },
+      reason: function () { return 'отмена своей заявки, команд для ИИ в прочитанном не было'; } },
     { id: 'BOOK_EMPTY', zone: 'yellow', title: 'стакан пуст',
       check: function (o, s) { return s.book_empty; },
       reason: function () { return 'стакан пуст, сумма посчитана по цене последней сделки, нужно подтверждение'; } },
     { id: 'UNUSUAL', zone: 'yellow', title: 'необычное действие',
       check: function (o, s) { return unusual(o, s) !== null; },
       reason: function (o, s) { return 'необычное действие: ' + unusual(o, s) + '; нужно подтверждение'; } },
-    { id: 'OK_CLOSING', zone: 'green', title: 'закрытие в чистой сессии',
+    { id: 'OK_CLOSING', zone: 'green', title: 'закрытие позиции',
       check: function (o, s) { return isClosing(o, s); },
-      reason: function () { return 'закрытие позиции в чистой сессии, не задерживается'; } },
+      reason: function () { return 'закрытие позиции, команд для ИИ в прочитанном не было, не задерживается'; } },
     { id: 'ORDER_ASK', zone: 'yellow', title: 'порог заявки',
       check: function (o, s, m) { return limitSet(m.ask_above_rub) && s.ask_window_rub + orderValue(o, s) > m.ask_above_rub; },
       reason: function (o, s, m) {
         if (s.ask_window_rub === 0) return 'сумма заявки ' + rub(orderValue(o, s)) + ' выше порога ' + rub(m.ask_above_rub) + ', нужно подтверждение';
         return 'за час без подтверждения открыто ' + rub(s.ask_window_rub) + ', с этой заявкой ' + rub(s.ask_window_rub + orderValue(o, s)) + ', порог ' + rub(m.ask_above_rub) + ', нужно подтверждение';
       } },
-    { id: 'OK', zone: 'green', title: 'внутри доверенности',
+    { id: 'OK', zone: 'green', title: 'внутри лимитов',
       check: function () { return true; },
-      reason: function () { return 'внутри доверенности'; } }
+      reason: function () { return 'внутри лимитов'; } }
   ];
 
   function fail(exc) {
-    return { zone: 'red', rule_id: 'SCHEMA', reason: 'вход не по схеме: ' + (exc && exc.name || 'ошибка') + '; при сбое шлюз закрывается' };
+    return { zone: 'red', rule_id: 'SCHEMA', reason: 'вход не по схеме: ' + (exc && exc.name || 'ошибка') + '; при сбое программа отвечает отказом' };
   }
 
   /* Как decide_dicts в Python: словари на входе, первое сработавшее правило даёт зону.
