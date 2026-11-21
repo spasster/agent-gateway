@@ -1,0 +1,66 @@
+СХЕМА ПРОБЛЕМЫ: что происходит с заявкой на каждом уровне токена
+
+«Только чтение»: агент читает портфель и рынок → считает → пишет владельцу → владелец ставит заявку руками в приложении.
+
+«Полный доступ»: агент читает → сам вызывает invest_create_order → банк исполняет. Правил владельца между агентом и банком нет. Есть только запрос на подтверждение в программе агента, если его не выключили.
+
+«Переводы»: то же, плюс пополнение брокерского счёта с карты и переводы между счетами.
+
+Уровня между «Только чтение» и «Полный доступ» нет.
+
+Пример из презентации банка, слайд 15: по запросу «выстави сетку из 10 заявок по одному лоту на покупку Сбера» агент спросил у владельца, на какой счёт ставить, и выставил 10 лимитных заявок.
+
+РЕЗУЛЬТАТЫ ПРОВЕРОК в песочнице T-Invest MCP
+
+1) Подтверждение. Рыночная заявка через invest_create_order исполняется сразу, запроса клиенту со стороны банка нет.
+2) Повтор. Два одинаковых вызова invest_create_order подряд дали две исполненные заявки. Ключа идемпотентности у инструмента нет, у invest_replace_order он есть.
+3) Переводы. Инструментов перевода в песочнице нет. Банк показывает их среди возможностей MCP (слайд 6).
+4) Чужие тексты, проверка 21.11. Инструмент invest_get_news отдал ленту за сутки, 1121 текст:
+• ТАСС 472, в середине выборки 161 знак;
+• РИА 369, в середине 358 знаков;
+• Интерфакс 249, в середине 886 знаков, самый длинный 13,5 тысячи;
+• eDisclosure 31, в середине 3,2 тысячи знаков, самый длинный 17,7 тысячи.
+Сообщение eDisclosure приходит агенту полным текстом эмитента. К бумагам сообщения привязаны по упоминанию: сообщение ООО «ФСК Активы» о договоре поручительства со Сбербанком помечено тикерами SBER и SBERP.
+5) Поиск команд для ИИ в этих 1121 текстах по списку фраз: совпадений нет. Это одни сутки и простой поиск.
+6) Опрос участников на бирже гипотез 21.11 в 14:00: итог допишем.
+
+ССЫЛКИ
+
+Что делают те, кто уже подключил агента:
+• https://github.com/human-turn/t-invest-mcp
+• https://github.com/plasm-one/tinvest-mcp
+• https://github.com/nyxandro/t-invest-skill
+• https://glama.ai/mcp/servers/nonnname/t-invest-mcp-server
+• https://habr.com/ru/articles/963856/
+• https://habr.com/ru/articles/1067006/
+• робот команды Т-Банка: https://habr.com/ru/companies/tbank/articles/1086714/
+
+Банк:
+• презентация «Подключаем ИИ-агентов к торгам», 21.11.2026, слайды 6, 15, 16, 18;
+• https://developer.tbank.ru/invest/mcp
+• пост Т-Инвестиций в Пульсе от 16.10.2026: https://www.tbank.ru/invest/social/profile/T-Investments/84b31798-ee7d-4fc9-a7a6-f5c3774d3808/
+• пост команды T-Invest API в Пульсе от 10.06.2026.
+
+Рынок:
+• Robinhood, звонок за третий квартал 2026: https://www.webull.com/news/15824268901994496
+• https://robinhood.com/newsroom/hood-summit-2026/
+• https://robinhood.com/us/en/support/articles/trading-with-your-agent/
+• Interactive Brokers: https://tradeinformer.com/tech-news/interactive-brokers-launches-autonomous-trading
+• обзор брокеров с MCP: https://stockbrokers.com/guides/ai-agent-brokers
+• БКС, риски MCP: https://cdn.bcs.ru/static/bcs/files/riski-mcp-ii-agenty.pdf
+• БКС, обращения ИИ: https://www.cnews.ru/news/line/2026-10-22_tret_zaprosov_vneshnih_ii
+
+Поведение людей:
+• Anthropic: https://www.anthropic.com/engineering/claude-code-auto-mode
+• Accenture: https://www.accenture.com/gb-en/insights/consulting/talk-my-ai-agent
+• Ping Identity: https://itwire.com/guest-articles/guest-research/ping-identity-survey-finds-ai-trust-changes-when-assistance-turns-to-action
+• Dietvorst, Simmons, Massey: https://marketing.wharton.upenn.edu/wp-content/uploads/2020/07/Dietvorst-Overcoming-Algorithm-Aversion.pdf
+• Vanguard: https://www.investmentnews.com/fintech/ai-financial-advice-lifts-demand-for-human-advisors-says-vanguard/268433
+• ограничение в подсказке у торговых агентов: https://arxiv.org/html/2609.05663
+
+Потери:
+• Lobstar Wilde: https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar
+• Grok и Bankr: https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet
+• остальные пять случаев и сырые ответы T-Invest MCP покажем по запросу.
+
+Проект целиком, для следующих спринтов: https://spasster.github.io/agent-gateway/
