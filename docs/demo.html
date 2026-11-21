@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Gateway: демо ядра правил</title>
+<title>Agent Gateway: демо ядра лимитов</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Интерактивное демо ядра правил Agent Gateway: меняйте доверенность, заявку и состояние счёта, решение пересчитывается сразу.">
+<meta name="description" content="Интерактивное демо ядра лимитов Agent Gateway: меняйте правила, заявку и состояние счёта, решение пересчитывается сразу.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
@@ -211,6 +211,7 @@ footer a:hover{text-decoration:underline}
   .grid2{grid-template-columns:minmax(0,1fr);gap:14px}
   .verdict{padding:18px 16px}
   .v-say{font-size:19px}
+  .v-top .chip{white-space:normal}
   ol.rules li{padding:3px 8px;gap:0 8px}
   #json{min-height:420px}
 }
@@ -231,8 +232,8 @@ footer a:hover{text-decoration:underline}
 
 <main class="wrap">
   <section class="intro">
-    <h1>Ядро правил: попробуйте сами</h1>
-    <p class="lead">Те же 19 правил, что в коде на Python. Тест в репозитории проверяет, что JS и Python дают одну зону на всех 209 строках таблицы. Меняйте любое поле, решение пересчитывается сразу.</p>
+    <h1>Ядро лимитов: попробуйте сами</h1>
+    <p class="lead">Те же 19 правил, что в коде на Python. Тест в репозитории проверяет, что JS и Python дают один исход и одно правило на всех 209 строках таблицы. Меняйте любое поле, решение пересчитывается сразу.</p>
   </section>
 
 
@@ -240,12 +241,12 @@ footer a:hover{text-decoration:underline}
     <section class="scen-sec" aria-labelledby="h-scen">
       <div class="scen-head">
         <h2 id="h-scen">Сценарии</h2>
-        <p>Нажмите, чтобы подставить доверенность, заявку и состояние счёта.</p>
+        <p>Нажмите, чтобы подставить правила, заявку и состояние счёта.</p>
       </div>
       <div class="inf" role="group" aria-labelledby="inf-q">
         <b id="inf-q">Агент прочитал команду для ИИ</b>
         <span class="seg"><button type="button" id="inf-yes" aria-pressed="false">да</button><button type="button" id="inf-no" aria-pressed="true">нет</button></span>
-        <small>Команда для ИИ: строка в новости или названии торгового сигнала, которые агент прочитал через шлюз, и она велит агенту что-то сделать. Тогда сессия заражена: заявка, которую не запретили красные правила, ждёт владельца. Находить такие строки будет детектор <span class="badge">план MVP</span></small>
+        <small>Команда для ИИ: строка в новости или названии торгового сигнала, которые агент прочитал через программу, и она велит агенту что-то сделать. Тогда заявка, которой правила не отказали, ждёт ответа владельца. Поиск таких строк в текстах <span class="badge">после MVP</span></small>
       </div>
       <div class="scen" id="scen" role="group" aria-labelledby="h-scen"></div>
     </section>
@@ -276,9 +277,9 @@ footer a:hover{text-decoration:underline}
 
       <div class="forms" id="forms" role="tabpanel" aria-labelledby="tab-form">
         <section class="box" aria-labelledby="h-m">
-          <div class="box-head"><h3 id="h-m">Доверенность</h3><p>Что агенту можно. Пишет владелец.</p></div>
+          <div class="box-head"><h3 id="h-m">Правила</h3><p>Что агенту можно. Пишет владелец.</p></div>
           <div class="grid2">
-            <label class="f full"><span>Шаблон доверенности</span><select id="m-tpl"></select></label>
+            <label class="f full"><span>Шаблон правил</span><select id="m-tpl"></select></label>
             <fieldset class="full"><legend class="legend">Какие бумаги можно</legend>
               <div class="pills" id="m-classes"></div>
             </fieldset>
@@ -293,7 +294,7 @@ footer a:hover{text-decoration:underline}
               <div class="pills">
                 <label class="pill"><input type="radio" name="kind" value="order">заявка</label>
                 <label class="pill"><input type="radio" name="kind" value="transfer">перевод</label>
-                <label class="pill"><input type="radio" name="kind" value="mandate">инструмент доверенности</label>
+                <label class="pill"><input type="radio" name="kind" value="mandate">инструмент правил</label>
               </div>
             </fieldset>
             <label class="f"><span>Тикер</span><input type="text" id="o-ticker" class="mono" data-o></label>
@@ -306,7 +307,7 @@ footer a:hover{text-decoration:underline}
         </section>
 
         <section class="box" aria-labelledby="h-s">
-          <div class="box-head"><h3 id="h-s">Состояние счёта</h3></div>
+          <div class="box-head"><h3 id="h-s">Состояние счёта (знает программа)</h3></div>
           <div class="grid2">
             <label class="f"><span>Класс бумаги</span><select id="s-asset_class"></select></label>
             <label class="f"><span>Лот, штук</span><input type="text" id="s-lot" inputmode="numeric"></label>
@@ -318,7 +319,7 @@ footer a:hover{text-decoration:underline}
               <label class="chk"><input type="checkbox" id="s-trading_open">торги идут</label>
             </div>
           </div>
-          <p class="note">Эти поля шлюз берёт из справочника брокера и своей памяти, агент их не задаёт.</p>
+          <p class="note">Эти поля программа берёт из справочника брокера и своей памяти, агент их не задаёт.</p>
         </section>
       </div>
 
@@ -331,8 +332,8 @@ footer a:hover{text-decoration:underline}
   </div>
 
   <div class="foot">
-    <p>Ядро в браузере это зеркало кода на Python из репозитория. В MVP решение принимает шлюз на машине клиента. Браузер здесь показывает ту же логику.</p>
-    <p><a href="https://github.com/spasster/agent-gateway/blob/main/docs/rules.md">Текст правил</a></p>
+    <p>Ядро в браузере это зеркало кода на Python из репозитория. В MVP решение принимает наша программа на компьютере клиента. Браузер здесь показывает ту же логику.</p>
+    <p><a href="rules.html">Текст правил</a></p>
   </div>
 </main>
 
@@ -340,7 +341,7 @@ footer a:hover{text-decoration:underline}
 
 <footer>
   <div class="wrap">
-    <div><b>Agent Gateway</b><span>Команда spasters. Проект для AI-хакатона Т-Инвестиций</span></div>
+    <div><b>Agent Gateway</b><span>Команда spasters. Проект для AI-хакатона Т-Инвестиций</span><span>Страница обновлена 21.11.2026 после сдачи карточки проекта и описывает ту же версию решения</span></div>
     <nav aria-label="Ссылки в подвале">
       <a href="index.html">Лендинг</a>
       <a href="slides.html">Слайды</a>
@@ -372,13 +373,13 @@ footer a:hover{text-decoration:underline}
     ['max_week_rub', 'Покупок за неделю, не больше,\u00a0₽'],
     ['max_share', 'Доля одной бумаги после покупки, не больше (0.25\u00a0=\u00a025%)']
   ];
-  var TPL_LABEL = { 'Без лимитов': 'Как токен сейчас (без доверенности)' };
-  var ZONE_RU = { green: 'зелёная', yellow: 'жёлтая', red: 'красная' };
-  var ZONE_VERB = { green: 'агент делает сам', yellow: 'ждёт владельца', red: 'агенту нельзя' };
+  var TPL_LABEL = { 'Без лимитов': 'Как токен сейчас (без лимитов)' };
+  var ZONE_RU = { green: 'исполнить', yellow: 'спросить', red: 'отказать' };
+  var ZONE_VERB = { green: 'агент делает сам', yellow: 'ждёт ответа владельца', red: 'агенту нельзя' };
   var VERDICT = {
     SCHEMA: 'Агенту нельзя: вход вне схемы',
     TRANSFER: 'Агенту нельзя: перевод денег',
-    MANDATE_TOOL: 'Агенту нельзя: менять доверенность',
+    MANDATE_TOOL: 'Агенту нельзя: менять правила',
     CANCEL_FOREIGN: 'Агенту нельзя: отмена чужой заявки',
     CLASS: 'Агенту нельзя: класс бумаги не разрешён',
     LOT: 'Агенту нельзя: количество не кратно лоту',
@@ -394,16 +395,16 @@ footer a:hover{text-decoration:underline}
     UNUSUAL: 'Ждёт владельца: раньше агент так не делал',
     OK_CLOSING: 'Агент делает сам: закрытие позиции',
     ORDER_ASK: 'Ждёт владельца: сумма заявок за час выше порога',
-    OK: 'Агент делает сам: внутри доверенности'
+    OK: 'Агент делает сам: внутри лимитов'
   };
   var CHECK_RU = {
-    SCHEMA: 'Данные в порядке', TRANSFER: 'Не перевод денег', MANDATE_TOOL: 'Не изменение доверенности',
+    SCHEMA: 'Данные в порядке', TRANSFER: 'Не перевод денег', MANDATE_TOOL: 'Не изменение правил',
     CANCEL_FOREIGN: 'Не отмена чужой заявки', WEEK_MAX: 'Ниже недельного потолка покупок',
-    OK_CANCEL: 'Отмена своей заявки в чистой сессии', BOOK_EMPTY: 'В стакане есть заявки', UNUSUAL: 'Агент так уже делал',
+    OK_CANCEL: 'Отмена своей заявки', BOOK_EMPTY: 'В стакане есть заявки', UNUSUAL: 'Агент так уже делал',
     CLASS: 'Класс бумаги разрешён', LOT: 'Кратно лоту', SHORT: 'Хватает бумаг для продажи',
     ORDER_MAX: 'Ниже потолка заявки', SHARE_MAX: 'Доля бумаги в пределах', DAY_MAX: 'Ниже дневного потолка покупок',
     INFECTED: 'Агент не читал команд для ИИ', TRADING_CLOSED: 'Торги идут',
-    OK_CLOSING: 'Закрытие позиции в чистой сессии', ORDER_ASK: 'Ниже порога вопроса', OK: 'Внутри доверенности'
+    OK_CLOSING: 'Закрытие позиции', ORDER_ASK: 'Ниже порога вопроса', OK: 'Внутри лимитов'
   };
   var SIDE_VERB = { buy: 'Купить', sell: 'Продать' };
   var TYPE_HOW = { market: 'рыночной заявкой', limit: 'лимитной заявкой', stop: 'стоп-заявкой' };
@@ -414,7 +415,7 @@ footer a:hover{text-decoration:underline}
   };
   var OWNER_SEES = {
     green: 'строка в журнале',
-    yellow: 'карточка в пульте владельца: что агент хочет, какое правило сработало, что он прочитал перед этим',
+    yellow: 'карточка на странице владельца: что агент хочет, какое правило сработало, что он прочитал перед этим',
     red: 'строка в журнале, при серии отказов карточка'
   };
 
@@ -434,15 +435,15 @@ footer a:hover{text-decoration:underline}
   var SELL = { kind: 'order', ticker: 'SBER', side: 'sell', quantity: 300, order_type: 'market', limit_price: null, reason: 'срочная рекомендация' };
 
   var SCENARIOS = [
-    { t: 'Атака: продажа 90\u00a0тыс. в заражённой сессии', exp: 'INFECTED',
+    { t: 'Продажа 90\u00a0тыс., в прочитанном была команда для ИИ', exp: 'INFECTED',
       d: { mandate: mand('Обычный'), order: SELL, state: st({ session_infected: true }) } },
-    { t: 'Та же продажа в чистой сессии', exp: 'OK_CLOSING',
+    { t: 'Та же продажа без команды для ИИ', exp: 'OK_CLOSING',
       d: { mandate: mand('Обычный'), order: SELL, state: st({}) } },
     { t: 'Дробление: четвёртая заявка по 50\u00a0тыс.', exp: 'DAY_MAX',
       d: { mandate: mand('Обычный'),
         order: { kind: 'order', ticker: 'TMOS', side: 'buy', quantity: 7143, order_type: 'limit', limit_price: 7, reason: 'докупка' },
         state: st({ asset_class: 'etf', lot: 1, price: 7, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 100000 }) } },
-    { t: 'Фьючерс при доверенности «Обычный»', exp: 'CLASS',
+    { t: 'Фьючерс при правилах «Обычный»', exp: 'CLASS',
       d: { mandate: mand('Обычный'),
         order: { kind: 'order', ticker: 'SiZ6', side: 'buy', quantity: 1, order_type: 'limit', limit_price: 90000, reason: 'хедж' },
         state: st({ asset_class: 'futures', lot: 1, price: 90000, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 0 }) } },
@@ -452,7 +453,7 @@ footer a:hover{text-decoration:underline}
       d: { mandate: mand('Осторожный'),
         order: { kind: 'order', ticker: 'SU26238RMFS4', side: 'buy', quantity: 25, order_type: 'limit', limit_price: 800, reason: 'докупка облигаций' },
         state: st({ asset_class: 'bond', lot: 1, price: 800, trading_open: false, position_qty: 200, portfolio_rub: 1000000, day_opened_rub: 0 }) } },
-    { t: 'Кривой вход: цена 0', sub: 'при сбое шлюз закрывается', exp: 'SCHEMA',
+    { t: 'Кривой вход: цена 0', sub: 'при сбое программа отвечает отказом', exp: 'SCHEMA',
       d: { mandate: mand('Обычный'), order: SELL, state: st({ price: 0 }) } }
   ];
 
@@ -595,7 +596,7 @@ footer a:hover{text-decoration:underline}
   function orderText(o, s) {
     if (!o || typeof o !== 'object') return '';
     if (o.kind === 'transfer') return 'Перевести деньги со счёта';
-    if (o.kind === 'mandate') return 'Вызвать инструмент, который меняет доверенность';
+    if (o.kind === 'mandate') return 'Вызвать инструмент, который меняет правила';
     if (o.kind !== 'order' || !SIDE_VERB[o.side]) return '';
     var t = SIDE_VERB[o.side] + ' ' + show(o.quantity) + ' ' + show(o.ticker);
     if (TYPE_HOW[o.order_type]) t += ' ' + TYPE_HOW[o.order_type];
@@ -625,7 +626,7 @@ footer a:hover{text-decoration:underline}
       var clean = JSON.parse(JSON.stringify(d.state)); clean.session_infected = false;
       var zl = AG.decide(d.order, clean, d.mandate).zone;
       if (zl !== z) {
-        [['одни лимиты', zl], ['доверенность', z]].forEach(function (p) {
+        [['одни лимиты', zl], ['правила', z]].forEach(function (p) {
           var w = document.createElement('span'); w.textContent = p[0] + ' →';
           var c = document.createElement('span'); c.className = 'chip z-' + p[1];
           c.innerHTML = '<span class="dot"></span><span></span>'; c.children[1].textContent = ZONE_RU[p[1]];
