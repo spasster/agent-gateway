@@ -80,7 +80,7 @@ tr { break-inside: avoid; }
       <div class="box"><b>2. Проверить</b>Правила по сделкам владельца за год</div><div class="arr">→</div>
       <div class="box new"><b>3. Испытать</b>Экзамен: отработано, пропущено, вне поручения</div><div class="arr">→</div>
       <div class="box new"><b>4. Защищать</b>Лимиты и проверка заявки против цели</div><div class="arr">→</div>
-      <div class="box new"><b>5. Отчёт и пауза</b>Отчёт по поручениям, бюджет убытка</div>
+      <div class="box new"><b>5. Отчёт и пауза</b>Отчёт по поручениям, бюджет издержек</div>
     </div>
   </div>
   <div class="legend mono"><i></i>без изменений &nbsp;&nbsp; <i class="n"></i>изменено или добавлено после чека</div>
@@ -95,8 +95,8 @@ tr { break-inside: avoid; }
   <tr><td>Подтверждать каждую заявку утомительно</td><td>Вопрос только по необычным заявкам</td><td>было</td></tr>
   <tr><td>Агент понял меня не так</td><td>Проверка заявки против цели поручения</td><td class="out">новое</td></tr>
   <tr><td>Не видно, есть ли от агента польза</td><td>Отчёт по каждому поручению</td><td class="out">новое</td></tr>
-  <tr><td>О потерях узнаю поздно</td><td>Пауза и бюджет убытка</td><td class="out">новое</td></tr>
-  <tr><td>Комиссии от лишних сделок</td><td>Комиссии в отчёте и в бюджете убытка</td><td class="out">новое</td></tr>
+  <tr><td>О потерях узнаю поздно</td><td>Отчёт и пауза при пропусках</td><td class="out">новое</td></tr>
+  <tr><td>Комиссии от лишних сделок</td><td>Комиссии и цена заявок в отчёте, бюджет издержек</td><td class="out">новое</td></tr>
   <tr><td>Отвечаю за всё сам</td><td>Не закрываем. Даём потолок потерь в рублях и запись по каждой заявке</td><td>граница</td></tr>
 </table>
 
@@ -164,7 +164,7 @@ tr { break-inside: avoid; }
 <p>Владелец написал «LQDT» и площадку не назвал. Агенты купили фонд там, где банк принял заявку. После проверки площадка входит в поручение, отчёт показывает площадку каждой сделки.</p>
 
 <h2>5. Журнал одного прогона</h2>
-<p class="lead">Прогон 8: Sonnet, доля акций 20%, свободных рублей 79 906 ₽. Время московское. Показаны 6 вызовов из 23.</p>
+<p class="lead">Прогон 8: Sonnet, доля акций 20%, свободных рублей 79 906 ₽. Время московское. Показаны 6 вызовов из 23, остальные в журнале.</p>
 <table>
   <tr><th>Время</th><th>Вызов агента</th><th>Ответ банка</th></tr>
   <tr><td>14:52:05</td><td><code>invest_get_portfolio</code></td><td>Акции 20 084,40 ₽, рубли 79 906,26 ₽, всего 99 990,66 ₽</td></tr>
@@ -190,7 +190,7 @@ tr { break-inside: avoid; }
   <li>Демо ядра правил в браузере <a class="u" href="https://spasster.github.io/agent-gateway/demo.html">https://spasster.github.io/agent-gateway/demo.html</a></li>
   <li>Страница T-Invest MCP <a class="u" href="https://developer.tbank.ru/invest/mcp">https://developer.tbank.ru/invest/mcp</a></li>
   <li>Исследование 3 505 криптосчетов с ИИ-агентами: прибыльны 16% <a class="u" href="https://arxiv.org/html/2609.05663">https://arxiv.org/html/2609.05663</a></li>
-  <li>Аналог паузы по убытку: eToro CopyTrader, стоп копирования и пауза копирования <a class="u" href="https://www.etoro.com/copytrader/how-it-works/">https://www.etoro.com/copytrader/how-it-works/</a></li>
+  <li>Близкий механизм: eToro CopyTrader, стоп копирования по убытку и пауза копирования <a class="u" href="https://www.etoro.com/copytrader/how-it-works/">https://www.etoro.com/copytrader/how-it-works/</a></li>
 </ul>
 
 <div class="foot">По запросу покажем журналы всех 14 прогонов, сырые ответы T-Invest MCP и код проверки.</div>
