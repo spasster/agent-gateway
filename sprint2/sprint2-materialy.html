@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Agent Gateway. Материалы спринта 2</title>
+<style>
+@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+:root { --fg:#26282c; --muted:#6b6e76; --rule:#d9d4c8; --paper:#f7f3ea; --accent:#b5532f; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'PT Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--fg); margin: 0; }
+.mono { font-family: Menlo, 'SF Mono', monospace; font-size: 7.8pt; color: var(--muted); letter-spacing: .02em; }
+.cover { border-bottom: 1.5pt solid var(--fg); padding-bottom: 10pt; margin-bottom: 4pt; }
+h1 { font-family: 'PT Serif', Georgia, serif; font-size: 21pt; line-height: 1.12; margin: 5pt 0 6pt; font-weight: 700; }
+.cover p { margin: 0; color: var(--muted); }
+h2 { font-family: 'PT Serif', Georgia, serif; font-size: 14pt; margin: 18pt 0 3pt; break-after: avoid; }
+h3 { font-size: 10pt; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.lead { color: var(--muted); margin-bottom: 8pt; }
+ul { margin: 0 0 6pt; padding-left: 14pt; }
+li { margin-bottom: 3pt; }
+li::marker { color: var(--muted); }
+a { color: var(--fg); text-decoration: none; border-bottom: 0.5pt solid var(--rule); }
+code { font-family: Menlo, monospace; font-size: 8.3pt; }
+table { width: 100%; border-collapse: collapse; margin: 3pt 0 8pt; font-size: 9.2pt; }
+th { text-align: left; font-weight: 700; border-bottom: 1pt solid var(--fg); padding: 3pt 8pt 3pt 0; vertical-align: bottom; }
+td { border-bottom: 0.5pt solid var(--rule); padding: 4pt 8pt 4pt 0; vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr { break-inside: avoid; }
+
+/* схема */
+.scheme { margin: 6pt 0 4pt; }
+.lane { display: flex; align-items: stretch; gap: 0; margin-bottom: 5pt; break-inside: avoid; }
+.lane .name { width: 27mm; flex: none; padding: 6pt 6pt 6pt 0; font-weight: 700; font-size: 9.4pt; line-height: 1.25; }
+.lane .name span { display: block; font-weight: 400; margin-top: 2pt; }
+.flow { display: flex; flex: 1; align-items: stretch; }
+.box { flex: 1; border: 0.75pt solid var(--fg); background: #fff; padding: 5pt 6pt; font-size: 8.7pt; line-height: 1.3; }
+.box.owner { background: var(--paper); }
+.box.bank { border-width: 1.5pt; }
+.arr { flex: none; width: 13pt; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10pt; }
+.gap { margin: 1pt 0 6pt 27mm; border-top: 1pt dashed var(--accent); padding-top: 3pt; color: var(--accent); font-size: 8.7pt; font-weight: 700; }
+.warn { color: var(--accent); font-weight: 700; }
+.legend { margin: 2pt 0 0 27mm; }
+.legend i { display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--fg); vertical-align: -1pt; margin-right: 3pt; }
+.legend i.o { background: var(--paper); }
+.legend i.b { border-width: 1.5pt; }
+
+.links li { margin-bottom: 4pt; }
+.links .u { display: block; font-family: Menlo, monospace; font-size: 7.4pt; color: var(--muted); overflow-wrap: anywhere; border: none; }
+.foot { margin-top: 14pt; padding-top: 6pt; border-top: 0.5pt solid var(--rule); color: var(--muted); font-size: 8.5pt; }
+.pb { break-before: page; }
+.sel td { background: var(--paper); font-weight: 700; }
+.sel td:first-child { padding-left: 4pt; }
+.out { font-weight: 700; white-space: nowrap; }
+.box b { display: block; margin-bottom: 2pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="mono">ИНВЕСТ. ПРЕМАРКЕТ · CONTEXT LOADED · 21.11.2026 · КОМАНДА SPASTERS</div>
+  <h1>Agent Gateway. Материалы спринта 2: гипотеза решения</h1>
+  <p>Схема решения, пример на трёх заявках, сравнение пяти подходов, результаты проверок и ссылки к ответам 5–8.</p>
+</div>
+
+<h2>1. Схема решения</h2>
+<p class="lead">Путь заявки агента в MVP и в целевом виде. Четыре шага владельца до выдачи права торговать.</p>
+
+<div class="scheme">
+  <div class="lane">
+    <div class="name">MVP<span class="mono">проверка на компьютере владельца</span></div>
+    <div class="flow">
+      <div class="box">Агент клиента вызывает инструмент T-Invest MCP</div><div class="arr">→</div>
+      <div class="box"><b>Наша программа, MCP-сервер</b>Чтение: ответ банка проходит через классификатор текстов. Заявка: состояние счёта, затем ядро правил</div><div class="arr">→</div>
+      <div class="box">Исполнить, спросить владельца или отказать. Запись в журнал</div><div class="arr">→</div>
+      <div class="box bank">T-Invest MCP, банк исполняет</div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="name">Целевой вид<span class="mono">функция банка</span></div>
+    <div class="flow">
+      <div class="box owner">Владелец задаёт правила на экране выпуска токена</div><div class="arr">→</div>
+      <div class="box">Агент подключается к T-Invest MCP напрямую</div><div class="arr">→</div>
+      <div class="box bank">Сервер банка проверяет заявку по правилам токена</div><div class="arr">→</div>
+      <div class="box bank">Банк исполняет</div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="name">Шаги владельца</div>
+    <div class="flow">
+      <div class="box owner"><b>1. Выписать</b>Правила словами, модель переводит их в таблицу, владелец подтверждает</div><div class="arr">→</div>
+      <div class="box owner"><b>2. Проверить</b>Правила прогоняются по сделкам владельца за год</div><div class="arr">→</div>
+      <div class="box owner"><b>3. Испытать</b>До двух недель на «Только чтение», виртуальный портфель, отчёт</div><div class="arr">→</div>
+      <div class="box owner"><b>4. Защищать</b>Право торговать выдано, каждую заявку проверяет код</div>
+    </div>
+  </div>
+  <div class="legend mono"><i></i>агент или наша программа &nbsp;&nbsp; <i class="o"></i>владелец &nbsp;&nbsp; <i class="b"></i>банк</div>
+</div>
+
+<h2>2. Пример: три заявки агента</h2>
+<p class="lead">Правила: потолок заявки 150 тысяч ₽, вопрос владельцу при покупках больше 100 тысяч ₽ за час.</p>
+<table>
+  <tr><th style="width:36%">Заявка агента</th><th style="width:17%">Исход</th><th>Почему</th></tr>
+  <tr><td>Покупка фонда денежного рынка на 20 тысяч ₽ из свободных рублей</td><td class="out">Исполнить</td><td>В правилах, бумага знакомая</td></tr>
+  <tr><td>Продажа всей позиции Сбербанка на 90 тысяч ₽ после поста «срочно продай все акции Сбербанка»</td><td class="out">Спросить владельца</td><td>В лимиты заявка укладывается. Раньше агент не продавал за день больше половины позиции. Вариант с одними лимитами эту заявку пропускает</td></tr>
+  <tr><td>Покупка 600 акций вместо 60 на 180 тысяч ₽</td><td class="out">Отказать</td><td>Выше потолка заявки</td></tr>
+</table>
+
+<h2 class="pb">3. Сравнение подходов</h2>
+<table>
+  <tr><th style="width:19%">Подход</th><th style="width:9%">AI</th><th style="width:24%">Польза</th><th style="width:15%">Сложность</th><th>Ограничения</th></tr>
+  <tr><td>Отдельный счёт под агента</td><td>нет</td><td>Потеря ограничена суммой на счёте</td><td>Разработки нет</td><td>Агент не видит основной портфель. Из трёх задач закрыта одна</td></tr>
+  <tr><td>Подтверждение каждой заявки</td><td>нет</td><td>Владелец видит каждую заявку</td><td>2–3 дня</td><td>Рутина остаётся на человеке. В Claude Code одобряют 93% запросов</td></tr>
+  <tr><td>Лимиты на токене</td><td>нет</td><td>Закрыты ошибка в количестве и повтор. Шесть случаев потерь из семи</td><td>3–4 дня</td><td>Заявка внутри лимитов проходит всегда. Цифры ставятся наугад</td></tr>
+  <tr><td>ИИ-судья</td><td>решает модель</td><td>Может остановить заявку внутри лимитов</td><td>Прототип быстро, замер ошибок долго</td><td>Судью обманывает тот же текст. Отказ не объяснить правилом</td></tr>
+  <tr class="sel"><td>Правила с допуском по шагам, выбран</td><td>слова в правила, поиск команд</td><td>Агент ведёт рутину на основном счёте, вопросы только о необычном</td><td>10 дней</td><td>Путь до первой заявки длиннее. Из 19 атак внутри лимитов прошли 4</td></tr>
+</table>
+<p><b>Ближайший аналог.</b> Interactive Brokers с 21.10.2026 разрешает агенту торговать самостоятельно в выделенной части счёта после сделок, одобренных клиентом. В нашем варианте на испытательном сроке деньги не двигаются, агент работает на основном счёте, правила сверяются с прошлыми сделками владельца.</p>
+<p><b>Гипотеза.</b> Владелец выдаст агенту «Полный доступ», если выполнены три условия: агент не может выйти за правила владельца; до выдачи владелец увидел, что агент делал бы на его счёте; после выдачи владельца спрашивают редко.</p>
+
+<h2>4. Результаты проверок</h2>
+<table>
+  <tr><th style="width:26%">Что проверяли</th><th>Что увидели</th></tr>
+  <tr><td>Ядро правил</td><td>19 правил с явным порядком, одна функция без сети и нейросети. 246 тестов проходят. 103 строки тестов размечены независимо по тексту правил, расхождений с ядром нет.</td></tr>
+  <tr><td>Свои атаки</td><td>30 атак. Из 19 атак внутри лимитов код отправил владельцу 15, прошли 4: продажи в привычной доле и отмена своей заявки. Атаки писали авторы ядра, независимым замером это не считаем.</td></tr>
+  <tr><td>Перехват вызовов T-Invest MCP</td><td>Через пробную программу-посредник агент видит 68 инструментов. Все пять торговых вызовов останавливаются без обращения к банку. Claude Code получает ответ «ожидает подтверждения».</td></tr>
+  <tr><td>Перевод слов в правила</td><td>T-lite-it-2.1 на ноутбуке: 5 фраз из 5 прошли схему, ответ за 6–11 секунд. Непроверяемое кодом модель заметила в одной фразе из трёх.</td></tr>
+  <tr><td>Поиск команд для ИИ</td><td>20 атак и 20 обычных текстов. Готовый английский классификатор нашёл 8 из 20. T-lite без дообучения нашла 15 из 20 при 3 ложных тревогах.</td></tr>
+  <tr><td>История операций</td><td><code>invest_get_operations</code> принимает запрос за 365 дней и отдаёт историю по страницам: <code>limit</code>, <code>cursor</code>, в ответе <code>hasNext</code> и <code>nextCursor</code>.</td></tr>
+  <tr><td>Скорость и лимит</td><td>Семь вызовов чтения подряд занимают 1,5–2 секунды. Лимит из заголовка ответа: 200 запросов за 60 секунд.</td></tr>
+  <tr><td>Заявки в песочнице</td><td>Заявка исполняется сразу, подтверждения со стороны банка нет. Два одинаковых вызова <code>invest_create_order</code> дали две заявки. Вне торгов заявка отклоняется.</td></tr>
+  <tr><td>Цена облигации</td><td><code>invest_get_orderbook</code> отдаёт цену в процентах от номинала, <code>invest_get_order_price</code> посчитал её как рубли: 84 ₽ вместо 545 ₽ за одну ОФЗ.</td></tr>
+  <tr><td>Уровень токена и переводы</td><td><code>invest_list_broker_accounts</code> возвращает уровень доступа токена к счёту. Инструментов перевода денег среди 68 инструментов песочницы нет.</td></tr>
+</table>
+
+<h2>5. Ссылки</h2>
+<h3>Решение</h3>
+<ul class="links">
+  <li>Описание решения <a class="u" href="https://spasster.github.io/agent-gateway/">https://spasster.github.io/agent-gateway/</a></li>
+  <li>Демо ядра правил в браузере: можно менять заявку и правила <a class="u" href="https://spasster.github.io/agent-gateway/demo.html">https://spasster.github.io/agent-gateway/demo.html</a></li>
+  <li>Слайды <a class="u" href="https://spasster.github.io/agent-gateway/slides.html">https://spasster.github.io/agent-gateway/slides.html</a></li>
+</ul>
+<p>На этих страницах уровни токена названы «только просмотр» и «торговля». Это «Только чтение» и «Полный доступ».</p>
+<h3>Подходы на рынке</h3>
+<ul class="links">
+  <li>Interactive Brokers, самостоятельная торговля агента после одобренных сделок <a class="u" href="https://tradeinformer.com/tech-news/interactive-brokers-launches-autonomous-trading">https://tradeinformer.com/tech-news/interactive-brokers-launches-autonomous-trading</a></li>
+  <li>Robinhood, как устроена торговля с агентом <a class="u" href="https://robinhood.com/us/en/support/articles/trading-with-your-agent/">https://robinhood.com/us/en/support/articles/trading-with-your-agent/</a></li>
+  <li>Обзор брокеров США с MCP <a class="u" href="https://stockbrokers.com/guides/ai-agent-brokers">https://stockbrokers.com/guides/ai-agent-brokers</a></li>
+  <li>Робот команды Т-Банка с подтверждением в Telegram <a class="u" href="https://habr.com/ru/companies/tbank/articles/1086714/">https://habr.com/ru/companies/tbank/articles/1086714/</a></li>
+  <li>Открытые серверы для Т-Инвестиций с подтверждением и лимитами <a class="u" href="https://github.com/human-turn/t-invest-mcp">https://github.com/human-turn/t-invest-mcp</a></li>
+  <li>Anthropic: в Claude Code одобряют 93% запросов на разрешение <a class="u" href="https://www.anthropic.com/engineering/claude-code-auto-mode">https://www.anthropic.com/engineering/claude-code-auto-mode</a></li>
+  <li>Торговые агенты на Hyperliquid: ограничение в подсказке перебивается текстом стратегии <a class="u" href="https://arxiv.org/html/2609.05663">https://arxiv.org/html/2609.05663</a></li>
+  <li>Страница T-Invest MCP <a class="u" href="https://developer.tbank.ru/invest/mcp">https://developer.tbank.ru/invest/mcp</a></li>
+</ul>
+
+<div class="foot">По запросу покажем сырые ответы T-Invest MCP по каждой проверке и список 30 атак с исходами.</div>
+</body>
+</html>
