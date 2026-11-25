@@ -8,7 +8,6 @@ __pycache__/
 # рабочие документы разработки, в репу не идут
 CLAUDE.md
 .claude/
-docs/research-drugie-komandy/
 
 # сырые ответы банка из разведки
 spikes/out/
