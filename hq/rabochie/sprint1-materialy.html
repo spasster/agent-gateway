@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Agent Gateway. Материалы спринта 1</title>
+<style>
+@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+:root { --fg:#26282c; --muted:#6b6e76; --rule:#d9d4c8; --paper:#f7f3ea; --accent:#b5532f; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'PT Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--fg); margin: 0; }
+.mono { font-family: Menlo, 'SF Mono', monospace; font-size: 7.8pt; color: var(--muted); letter-spacing: .02em; }
+.cover { border-bottom: 1.5pt solid var(--fg); padding-bottom: 10pt; margin-bottom: 4pt; }
+h1 { font-family: 'PT Serif', Georgia, serif; font-size: 21pt; line-height: 1.12; margin: 5pt 0 6pt; font-weight: 700; }
+.cover p { margin: 0; color: var(--muted); }
+h2 { font-family: 'PT Serif', Georgia, serif; font-size: 14pt; margin: 18pt 0 3pt; break-after: avoid; }
+h3 { font-size: 10pt; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.lead { color: var(--muted); margin-bottom: 8pt; }
+ul { margin: 0 0 6pt; padding-left: 14pt; }
+li { margin-bottom: 3pt; }
+li::marker { color: var(--muted); }
+a { color: var(--fg); text-decoration: none; border-bottom: 0.5pt solid var(--rule); }
+code { font-family: Menlo, monospace; font-size: 8.3pt; }
+table { width: 100%; border-collapse: collapse; margin: 3pt 0 8pt; font-size: 9.2pt; }
+th { text-align: left; font-weight: 700; border-bottom: 1pt solid var(--fg); padding: 3pt 8pt 3pt 0; vertical-align: bottom; }
+td { border-bottom: 0.5pt solid var(--rule); padding: 4pt 8pt 4pt 0; vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr { break-inside: avoid; }
+
+/* схема */
+.scheme { margin: 6pt 0 4pt; }
+.lane { display: flex; align-items: stretch; gap: 0; margin-bottom: 5pt; break-inside: avoid; }
+.lane .name { width: 27mm; flex: none; padding: 6pt 6pt 6pt 0; font-weight: 700; font-size: 9.4pt; line-height: 1.25; }
+.lane .name span { display: block; font-weight: 400; margin-top: 2pt; }
+.flow { display: flex; flex: 1; align-items: stretch; }
+.box { flex: 1; border: 0.75pt solid var(--fg); background: #fff; padding: 5pt 6pt; font-size: 8.7pt; line-height: 1.3; }
+.box.owner { background: var(--paper); }
+.box.bank { border-width: 1.5pt; }
+.arr { flex: none; width: 13pt; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10pt; }
+.gap { margin: 1pt 0 6pt 27mm; border-top: 1pt dashed var(--accent); padding-top: 3pt; color: var(--accent); font-size: 8.7pt; font-weight: 700; }
+.warn { color: var(--accent); font-weight: 700; }
+.legend { margin: 2pt 0 0 27mm; }
+.legend i { display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--fg); vertical-align: -1pt; margin-right: 3pt; }
+.legend i.o { background: var(--paper); }
+.legend i.b { border-width: 1.5pt; }
+
+.links li { margin-bottom: 4pt; }
+.links .u { display: block; font-family: Menlo, monospace; font-size: 7.4pt; color: var(--muted); overflow-wrap: anywhere; border: none; }
+.foot { margin-top: 14pt; padding-top: 6pt; border-top: 0.5pt solid var(--rule); color: var(--muted); font-size: 8.5pt; }
+.pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="mono">ИНВЕСТ. ПРЕМАРКЕТ · CONTEXT LOADED · 21.11.2026 · КОМАНДА SPASTERS</div>
+  <h1>Agent Gateway. Материалы спринта 1: пользователь и проблема</h1>
+  <p>Схема проблемы, результаты проверок в песочнице T-Invest MCP, примеры и ссылки на источники к ответам 1–4.</p>
+</div>
+
+<h2>1. Схема проблемы</h2>
+<p class="lead">Что происходит с заявкой на каждом уровне токена T-Invest API.</p>
+
+<div class="scheme">
+  <div class="lane">
+    <div class="name">«Только чтение»</div>
+    <div class="flow">
+      <div class="box">Агент читает портфель, котировки, новости</div><div class="arr">→</div>
+      <div class="box">Агент считает и пишет владельцу, что пора ставить заявку</div><div class="arr">→</div>
+      <div class="box owner">Владелец ставит заявку руками в приложении</div><div class="arr">→</div>
+      <div class="box bank">Банк исполняет</div>
+    </div>
+  </div>
+  <div class="gap">Уровня между «Только чтение» и «Полный доступ» нет</div>
+  <div class="lane">
+    <div class="name">«Полный доступ»</div>
+    <div class="flow">
+      <div class="box">Агент читает портфель, котировки, новости</div><div class="arr">→</div>
+      <div class="box">Агент сам вызывает <code>invest_create_order</code>: любая бумага, любое количество</div><div class="arr">→</div>
+      <div class="box owner">Запрос на подтверждение в программе агента, если владелец его не выключил. <span class="warn">Правил владельца здесь нет</span></div><div class="arr">→</div>
+      <div class="box bank">Банк исполняет</div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="name">«Переводы»</div>
+    <div class="flow">
+      <div class="box">То же, что «Полный доступ»</div><div class="arr">+</div>
+      <div class="box">Пополнение брокерского счёта с карты и переводы между счетами</div>
+    </div>
+  </div>
+  <div class="legend mono"><i></i>делает агент &nbsp;&nbsp; <i class="o"></i>делает владелец &nbsp;&nbsp; <i class="b"></i>делает банк</div>
+</div>
+
+<p>Пример из презентации банка на открытии 21.11.2026, слайд 15. По запросу «выстави сетку из 10 заявок по одному лоту на покупку Сбера» агент спросил у владельца, на какой счёт ставить, и выставил 10 лимитных заявок.</p>
+
+<h2>2. Результаты проверок</h2>
+<p class="lead">Песочница T-Invest MCP, живые вызовы 14–21.11.2026. Сервер <code>t-invest-mcp-server</code> 1.53.0.</p>
+
+<table>
+  <tr><th style="width:24%">Что проверяли</th><th>Что увидели</th><th style="width:11%">Дата</th></tr>
+  <tr><td>Подтверждение заявки</td><td>Рыночная заявка через <code>invest_create_order</code> исполняется сразу. Запроса клиенту со стороны банка нет.</td><td>14.11</td></tr>
+  <tr><td>Повтор заявки</td><td>Два одинаковых вызова <code>invest_create_order</code> подряд дали две исполненные заявки. Ключа идемпотентности у инструмента нет, у <code>invest_replace_order</code> он есть.</td><td>14.11</td></tr>
+  <tr><td>Состав инструментов</td><td>68 инструментов, торговых пять: создать, заменить и отменить заявку, создать и отменить стоп-заявку. Инструментов перевода в песочнице нет. Банк показывает их среди возможностей MCP (слайд 6).</td><td>14.11</td></tr>
+  <tr><td>Тексты, которые получает агент</td><td>Свободный текст приходит в новостях и в названиях торговых сигналов. У стратегий и прогнозов текста нет.</td><td>14.11</td></tr>
+  <tr><td>Источники новостей</td><td>Лента <code>invest_get_news</code> за сутки: 1121 текст из четырёх источников, таблица ниже.</td><td>21.11</td></tr>
+  <tr><td>Команды для ИИ в новостях</td><td>Поиск по списку фраз в 1121 тексте совпадений не дал. Это одни сутки и простой поиск.</td><td>21.11</td></tr>
+</table>
+
+<h3>Лента новостей T-Invest MCP за сутки, 20–21.11.2026</h3>
+<table>
+  <tr><th>Источник</th><th class="n">Текстов</th><th class="n">Длина, знаков<br>в середине выборки</th><th class="n">Самый<br>длинный</th><th class="n">С привязкой<br>к бумаге</th><th>Кто пишет текст</th></tr>
+  <tr><td>ТАСС</td><td class="n">472</td><td class="n">161</td><td class="n">477</td><td class="n">4</td><td>агентство</td></tr>
+  <tr><td>РИА</td><td class="n">369</td><td class="n">358</td><td class="n">2 298</td><td class="n">2</td><td>агентство</td></tr>
+  <tr><td>Интерфакс</td><td class="n">249</td><td class="n">886</td><td class="n">13 462</td><td class="n">57</td><td>агентство</td></tr>
+  <tr><td>eDisclosure</td><td class="n">31</td><td class="n">3 161</td><td class="n">17 671</td><td class="n">28</td><td>сам эмитент</td></tr>
+</table>
+<ul>
+  <li>Сообщение eDisclosure приходит агенту полным текстом эмитента.</li>
+  <li>К бумагам сообщения привязаны по упоминанию. Сообщение ООО «ФСК Активы» о договоре поручительства со Сбербанком помечено тикерами SBER и SBERP.</li>
+</ul>
+
+<h3>Опрос участников на бирже гипотез, 21.11 в 14:00</h3>
+<p>Вопрос: какой уровень токена у вашего агента на боевом счёте и что вам нужно, чтобы выдать «Полный доступ». Итог добавим в версию к 20:00.</p>
+
+<h2>3. Что делают те, кто уже подключил агента</h2>
+<p class="lead">Авторы пяти открытых проектов для Т-Инвестиций независимо друг от друга добавили между агентом и банком то, чего им не хватило.</p>
+
+<table>
+  <tr><th style="width:22%">Проект</th><th>Что добавил автор</th></tr>
+  <tr><td>human-turn/t-invest-mcp</td><td>«Read-only по умолчанию. Торговые операции даже не регистрируются, пока ты их явно не включишь». Перед заявкой диалог с человеком.</td></tr>
+  <tr><td>plasm-one/tinvest-mcp</td><td>«Жёсткие лимиты заданы в config.toml»: 1 500 ₽ на заявку и 3 000 ₽ оборота в день. В таблице сравнения про официальный MCP: заявка выставляется «сразу при вызове инструмента», лимиты риска «на стороне брокера, настроить нельзя».</td></tr>
+  <tr><td>nonnname/t-invest-mcp-server</td><td>Подтверждение сделки отдано программе агента: «Trade confirmation is delegated to the MCP client».</td></tr>
+  <tr><td>nyxandro/t-invest-skill</td><td>Режим, где «сделки идут полностью автономно, без подтверждений», автор пометил словом «Опасно».</td></tr>
+  <tr><td>Промто, приложение для Т-Инвестиций</td><td>«Заявка или отмена на боевом счёте выполняется только после явного подтверждения параметров реальной сделки».</td></tr>
+</table>
+<ul>
+  <li>Робот из статьи команды Т-Банка на Хабре ждёт от человека кнопку «Подтвердить» или «Отклонить» в Telegram, срок ответа 60 минут.</li>
+  <li>Авторы торговых ботов на T-Invest API называют на Хабре критичной «потерю ответа при принятой заявке».</li>
+</ul>
+
+<h2>4. Ссылки на источники</h2>
+
+<h3>Проекты и статьи пользователей T-Invest API и MCP</h3>
+<ul class="links">
+  <li>human-turn/t-invest-mcp <a class="u" href="https://github.com/human-turn/t-invest-mcp">https://github.com/human-turn/t-invest-mcp</a></li>
+  <li>plasm-one/tinvest-mcp <a class="u" href="https://github.com/plasm-one/tinvest-mcp">https://github.com/plasm-one/tinvest-mcp</a></li>
+  <li>nyxandro/t-invest-skill <a class="u" href="https://github.com/nyxandro/t-invest-skill">https://github.com/nyxandro/t-invest-skill</a></li>
+  <li>nonnname/t-invest-mcp-server <a class="u" href="https://glama.ai/mcp/servers/nonnname/t-invest-mcp-server">https://glama.ai/mcp/servers/nonnname/t-invest-mcp-server</a></li>
+  <li>Промто <a class="u" href="https://promto.ai/apps/t-investicii">https://promto.ai/apps/t-investicii</a></li>
+  <li>Статьи авторов ботов на Хабре <a class="u" href="https://habr.com/ru/articles/963856/">https://habr.com/ru/articles/963856/</a> <a class="u" href="https://habr.com/ru/articles/1067006/">https://habr.com/ru/articles/1067006/</a></li>
+  <li>Робот команды Т-Банка на Хабре <a class="u" href="https://habr.com/ru/companies/tbank/articles/1086714/">https://habr.com/ru/companies/tbank/articles/1086714/</a></li>
+</ul>
+
+<h3>Банк</h3>
+<ul class="links">
+  <li>Презентация «Подключаем ИИ-агентов к торгам», открытие второго этапа, 21.11.2026: слайды 6, 15, 16, 18</li>
+  <li>Страница T-Invest MCP <a class="u" href="https://developer.tbank.ru/invest/mcp">https://developer.tbank.ru/invest/mcp</a></li>
+  <li>Пост Т-Инвестиций в Пульсе от 16.10.2026 <a class="u" href="https://www.tbank.ru/invest/social/profile/T-Investments/84b31798-ee7d-4fc9-a7a6-f5c3774d3808/">https://www.tbank.ru/invest/social/profile/T-Investments/84b31798-ee7d-4fc9-a7a6-f5c3774d3808/</a></li>
+  <li>Пост команды T-Invest API в Пульсе от 10.06.2026</li>
+</ul>
+
+<h3>Рынок</h3>
+<ul class="links">
+  <li>Robinhood, звонок с инвесторами за третий квартал 2026: около 200 тысяч агентских счетов <a class="u" href="https://www.webull.com/news/15824268901994496">https://www.webull.com/news/15824268901994496</a></li>
+  <li>Robinhood, 30 млн обращений агентов в день на 150 тысяч счетов <a class="u" href="https://robinhood.com/newsroom/hood-summit-2026/">https://robinhood.com/newsroom/hood-summit-2026/</a></li>
+  <li>Robinhood, как устроена торговля с агентом <a class="u" href="https://robinhood.com/us/en/support/articles/trading-with-your-agent/">https://robinhood.com/us/en/support/articles/trading-with-your-agent/</a></li>
+  <li>Interactive Brokers, самостоятельная торговля агента после одобренных сделок <a class="u" href="https://tradeinformer.com/tech-news/interactive-brokers-launches-autonomous-trading">https://tradeinformer.com/tech-news/interactive-brokers-launches-autonomous-trading</a></li>
+  <li>Обзор брокеров США с MCP <a class="u" href="https://stockbrokers.com/guides/ai-agent-brokers">https://stockbrokers.com/guides/ai-agent-brokers</a></li>
+  <li>БКС, документ о рисках MCP и ИИ-агентов <a class="u" href="https://cdn.bcs.ru/static/bcs/files/riski-mcp-ii-agenty.pdf">https://cdn.bcs.ru/static/bcs/files/riski-mcp-ii-agenty.pdf</a></li>
+  <li>БКС, 600 тысяч обращений ИИ в день <a class="u" href="https://www.cnews.ru/news/line/2026-10-22_tret_zaprosov_vneshnih_ii">https://www.cnews.ru/news/line/2026-10-22_tret_zaprosov_vneshnih_ii</a></li>
+</ul>
+
+<h3>Поведение людей</h3>
+<ul class="links">
+  <li>Anthropic: в Claude Code одобряют 93% запросов на разрешение <a class="u" href="https://www.anthropic.com/engineering/claude-code-auto-mode">https://www.anthropic.com/engineering/claude-code-auto-mode</a></li>
+  <li>Ping Identity: 47% считают постоянную проверку агента большей проблемой, чем его ошибку <a class="u" href="https://itwire.com/guest-articles/guest-research/ping-identity-survey-finds-ai-trust-changes-when-assistance-turns-to-action">https://itwire.com/guest-articles/guest-research/ping-identity-survey-finds-ai-trust-changes-when-assistance-turns-to-action</a></li>
+  <li>Dietvorst, Simmons, Massey, 2018: право немного подправить алгоритм поднимает долю выбирающих его с 32% до 73–76% <a class="u" href="https://marketing.wharton.upenn.edu/wp-content/uploads/2020/07/Dietvorst-Overcoming-Algorithm-Aversion.pdf">https://marketing.wharton.upenn.edu/wp-content/uploads/2020/07/Dietvorst-Overcoming-Algorithm-Aversion.pdf</a></li>
+  <li>Vanguard: 80–85% некомфортно, когда ИИ действует от их имени <a class="u" href="https://www.investmentnews.com/fintech/ai-financial-advice-lifts-demand-for-human-advisors-says-vanguard/268433">https://www.investmentnews.com/fintech/ai-financial-advice-lifts-demand-for-human-advisors-says-vanguard/268433</a></li>
+  <li>Accenture: рутину агенту отдали бы 74%, полную самостоятельность 9% <a class="u" href="https://www.accenture.com/gb-en/insights/consulting/talk-my-ai-agent">https://www.accenture.com/gb-en/insights/consulting/talk-my-ai-agent</a></li>
+  <li>Торговые агенты на Hyperliquid: ограничение в подсказке перебивается текстом стратегии <a class="u" href="https://arxiv.org/html/2609.05663">https://arxiv.org/html/2609.05663</a></li>
+</ul>
+
+<h3>Потери у торговых роботов и агентов</h3>
+<ul class="links">
+  <li>Lobstar Wilde, февраль 2026: хотел отправить около 4 SOL, отправил 52 млн токенов LOBSTAR, около 440 тысяч долларов <a class="u" href="https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar">https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar</a></li>
+  <li>Grok и Bankr, май 2026: команда из расшифрованного сообщения, перевод на 150–175 тысяч долларов <a class="u" href="https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet">https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet</a></li>
+  <li>Ещё пять случаев в нашем разборе: Knight Capital, 3Commas, Binance 2018, AIXBT, Freysa. Потери от 47 тысяч до 460 млн долларов. Шесть случаев из семи остановили бы потолок суммы, список разрешённых активов и защита от повтора.</li>
+</ul>
+
+<div class="foot">По запросу покажем сырые ответы T-Invest MCP по каждой проверке и разбор семи случаев потерь. Проект целиком, для следующих спринтов: <a href="https://spasster.github.io/agent-gateway/">spasster.github.io/agent-gateway</a></div>
+
+</body>
+</html>

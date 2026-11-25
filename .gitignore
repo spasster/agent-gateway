@@ -8,9 +8,6 @@ __pycache__/
 # рабочие документы разработки, в репу не идут
 CLAUDE.md
 .claude/
-docs/plan.md
-docs/decisions.md
-docs/spec.md
 docs/research-drugie-komandy/
 
 # сырые ответы банка из разведки

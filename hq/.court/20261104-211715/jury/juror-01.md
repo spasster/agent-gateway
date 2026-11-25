@@ -1,0 +1,4 @@
+VOTE: GUILTY
+REASON: As the bank or a gateway vendor I would copy the limits, zones and Telegram confirmation in a sprint and ignore the rest, because the only part I could not copy that fast (the mandate interviewer) is not presented as the core of the idea.
+DECIDING FACT: The defense's own rebuttal concedes that "один процент продукта" has no numbers behind it, that the closest analogs (PolicyLayer, Lasso, Invariant) already do the proxy-with-policies mechanism, and that if the bank does not need a policy layer the idea falls.
+WOULD FLIP IF: The case showed evidence that T-Invest MCP users already lost money or asked for limits (or that the bank wants a policy layer), and made the mandate interviewer with hole-finding on real trade history the central, measured product rather than the proxy.

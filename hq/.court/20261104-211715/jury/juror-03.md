@@ -1,0 +1,4 @@
+VOTE: NOT GUILTY
+REASON: As an engineer I see a transparent MCP proxy with a deterministic rules engine, an LLM that may only tighten decisions and a Telegram approval flow, which two developers with production money-handling and LLM-agent experience can build in 11 days, and the design fails safe (default reject after 15 minutes, code sets the floor).
+DECIDING FACT: The MCP lets orders go to the exchange immediately with no confirmation, limits or intent log, and the proposed fix is a proxy where the real bank token sits with Gateway and the agent only changes one address in its config, which is a small, testable and well-scoped build.
+WOULD FLIP IF: The record showed the T-Invest MCP cannot be proxied in practice (certificate requirements, token handling or protocol behavior block a transparent Streamable HTTP proxy), or that the injection classifier cannot reach a usable catch rate, leaving only the trivial limit checks.

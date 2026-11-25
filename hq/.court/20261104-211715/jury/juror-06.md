@@ -1,0 +1,4 @@
+VOTE: GUILTY
+REASON: The proponents carry the burden of showing that the bank needs this and that it is new, and the record offers only hope on both points: no connection numbers, no client or bank conversations, and the defense itself concedes "один процент продукта" has no figures and that the mechanism exists at PolicyLayer, Lasso and Invariant.
+DECIDING FACT: The case file states "У Т-Инвестиций цифр подключений нет", and the defense's rebuttal confirms there are no connection figures and no client conversations, so the central premise (that the bank needs a policy layer for third-party agents) is unproven.
+WOULD FLIP IF: The record contained evidence that the bank or its clients want this, such as connection or incident data for T-Invest MCP or a statement from the bank, together with a named capability (mandate-gap finding, ЛДВ and ГО rules) that the existing analogues demonstrably lack.
