@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Agent Gateway. Материалы спринта 4</title>
+<style>
+@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+:root { --fg:#26282c; --muted:#6b6e76; --rule:#d9d4c8; --paper:#f7f3ea; --accent:#b5532f; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'PT Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--fg); margin: 0; }
+.mono { font-family: Menlo, 'SF Mono', monospace; font-size: 7.8pt; color: var(--muted); letter-spacing: .02em; }
+.cover { border-bottom: 1.5pt solid var(--fg); padding-bottom: 10pt; margin-bottom: 4pt; }
+h1 { font-family: 'PT Serif', Georgia, serif; font-size: 21pt; line-height: 1.12; margin: 5pt 0 6pt; font-weight: 700; }
+.cover p { margin: 0; color: var(--muted); }
+h2 { font-family: 'PT Serif', Georgia, serif; font-size: 14pt; margin: 18pt 0 3pt; break-after: avoid; }
+h3 { font-size: 10pt; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.lead { color: var(--muted); margin-bottom: 8pt; }
+ul { margin: 0 0 6pt; padding-left: 14pt; }
+li { margin-bottom: 3pt; }
+li::marker { color: var(--muted); }
+a { color: var(--fg); text-decoration: none; border-bottom: 0.5pt solid var(--rule); }
+code { font-family: Menlo, monospace; font-size: 8.3pt; }
+table { width: 100%; border-collapse: collapse; margin: 3pt 0 8pt; font-size: 9.2pt; }
+th { text-align: left; font-weight: 700; border-bottom: 1pt solid var(--fg); padding: 3pt 8pt 3pt 0; vertical-align: bottom; }
+td { border-bottom: 0.5pt solid var(--rule); padding: 4pt 8pt 4pt 0; vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr { break-inside: avoid; }
+.runs { font-size: 8.4pt; }
+.runs td, .runs th { padding-right: 5pt; }
+.quote { border-left: 2pt solid var(--fg); background: var(--paper); padding: 6pt 9pt; margin: 4pt 0 8pt; font-weight: 700; }
+
+/* схема */
+.scheme { margin: 6pt 0 4pt; }
+.lane { display: flex; align-items: stretch; gap: 0; margin-bottom: 5pt; break-inside: avoid; }
+.lane .name { width: 21mm; flex: none; padding: 6pt 6pt 6pt 0; font-weight: 700; font-size: 9.4pt; line-height: 1.25; }
+.flow { display: flex; flex: 1; align-items: stretch; }
+.box { flex: 1; border: 0.75pt solid var(--fg); background: #fff; padding: 5pt 6pt; font-size: 8.5pt; line-height: 1.3; }
+.box.new { background: var(--paper); border-width: 1.5pt; }
+.box b { display: block; margin-bottom: 2pt; }
+.arr { flex: none; width: 11pt; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10pt; }
+.legend { margin: 2pt 0 0 21mm; }
+.legend i { display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid var(--fg); vertical-align: -1pt; margin-right: 3pt; }
+.legend i.n { background: var(--paper); border-width: 1.5pt; }
+.warn { color: var(--accent); font-weight: 700; }
+
+.links li { margin-bottom: 4pt; }
+.links .u { display: block; font-family: Menlo, monospace; font-size: 7.4pt; color: var(--muted); overflow-wrap: anywhere; border: none; }
+.foot { margin-top: 14pt; padding-top: 6pt; border-top: 0.5pt solid var(--rule); color: var(--muted); font-size: 8.5pt; }
+.pb { break-before: page; }
+.out { font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="mono">ИНВЕСТ. ПРЕМАРКЕТ · CONTEXT LOADED · 21.11.2026 · КОМАНДА SPASTERS</div>
+  <h1>Agent Gateway. Материалы спринта 4: как работает решение и что войдёт в MVP</h1>
+  <p>Кто что делает, сценарий по шагам, схема, что проверено, риски, состав MVP, демо и план на 10 дней. К ответам 12–17.</p>
+</div>
+
+<h2>1. Кто что делает</h2>
+<table>
+  <tr><th>Кто</th><th>Что делает</th></tr>
+  <tr><td>Владелец счёта</td><td>Один раз пишет у нас словами, что агенту можно и что агент должен делать. Подтверждает таблицу. Смотрит результат теста и решает, давать ли право торговать. Раз в неделю читает отчёт. Может всё остановить</td></tr>
+  <tr><td>Агент владельца (Claude и подобные)</td><td>Смотрит счёт и рынок. Сам решает, что и когда сделать по поручениям: сколько продать, какой заявкой. Отправляет заявки</td></tr>
+  <tr><td>Наша программа, стоит между агентом и T-Invest MCP</td><td>Переводит слова владельца в таблицу. Проверяет каждую заявку: пропустить, спросить владельца или отказать. Проводит тест до реальных денег. Считает отчёт. Ставит на паузу. Сама заявок не ставит и бумаги не выбирает</td></tr>
+</table>
+
+<h2>2. Сценарий по шагам</h2>
+<p class="lead">Счёт на 100 тысяч ₽, агент уже подключён через T-Invest MCP с токеном «Только чтение».</p>
+<div class="scheme">
+  <div class="lane">
+    <div class="name">Шаги</div>
+    <div class="flow">
+      <div class="box"><b>1. Подключение</b>Токен банка хранит программа, агент подключается к ней</div><div class="arr">→</div>
+      <div class="box new"><b>2. Отчёт по истории</b>Сколько раз за год приходили деньги и сколько дней лежали</div><div class="arr">→</div>
+      <div class="box"><b>3. Правила</b>Владелец пишет словами, модель делает таблицу, владелец подтверждает</div><div class="arr">→</div>
+      <div class="box new"><b>4. Тест</b>5 ситуаций в песочнице и 3 сбоя, оценка по каждому поручению</div><div class="arr">→</div>
+      <div class="box new"><b>5. Работа</b>Каждая заявка проверяется по лимитам и против цели</div><div class="arr">→</div>
+      <div class="box new"><b>6. Отчёт</b>Раз в неделю по каждому поручению, при пропусках пауза</div>
+    </div>
+  </div>
+  <div class="legend mono"><i></i>было до первого чека &nbsp;&nbsp; <i class="n"></i>добавлено после</div>
+</div>
+
+<h3>Что может пойти не так</h3>
+<table>
+  <tr><th>Ситуация</th><th>Что происходит</th></tr>
+  <tr><td>T-Invest MCP недоступен</td><td>Программа отвечает агенту отказом, заявки не уходят</td></tr>
+  <tr><td>Ответ банка потерялся</td><td>Повтор той же заявки программа сначала сверяет с заявками и операциями. Если первая исполнена, повтор не уходит</td></tr>
+  <tr><td>Фонд торгуется только на другой площадке</td><td>Вопрос владельцу, ответ записывается в поручение</td></tr>
+  <tr><td>Модель неверно перевела слова в таблицу</td><td>Владелец подтверждает таблицу, на тесте видит оценку вместе с журналом и правит правило до реальных денег</td></tr>
+  <tr><td>Агент ошибся: продажа всех акций на 36 тысяч ₽ при цели 30%</td><td class="warn">Отказ: после заявки акций останется 0%</td></tr>
+  <tr><td>Агент пропускает события подряд</td><td>Поручение на паузе, агент снова может только читать счёт</td></tr>
+</table>
+
+<h2 class="pb">3. Схема</h2>
+<div class="scheme">
+  <div class="lane">
+    <div class="name">Заявка</div>
+    <div class="flow">
+      <div class="box">Агент владельца</div><div class="arr">→</div>
+      <div class="box new"><b>Наша программа, MCP-сервер</b>Ядро лимитов, проверка против цели, журнал вызовов</div><div class="arr">→</div>
+      <div class="box">T-Invest MCP, банк исполняет</div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="name">Правила</div>
+    <div class="flow">
+      <div class="box">Слова владельца</div><div class="arr">→</div>
+      <div class="box">T-lite-it-2.1 на компьютере владельца</div><div class="arr">→</div>
+      <div class="box">Таблица лимитов и поручений, владелец подтверждает</div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="name">Журнал</div>
+    <div class="flow">
+      <div class="box">Каждый вызов агента и ответ банка</div><div class="arr">→</div>
+      <div class="box new">Оценка на тесте, отчёт, условия паузы</div><div class="arr">→</div>
+      <div class="box new">При «не выполнено» модель разбирает причину и предлагает правку</div>
+    </div>
+  </div>
+</div>
+<p>Решение по заявке принимает только код. Токен банка агенту не выдаётся.</p>
+
+<table>
+  <tr><th>Проверено</th><th>Не подтверждено</th></tr>
+  <tr><td>Ядро лимитов: 19 правил, 246 автотестов</td><td>Подтверждает ли банк заявку агента на торговом счёте</td></tr>
+  <tr><td>Пробный MCP-прокси: агент видит 68 инструментов, торговые вызовы перехватываются</td><td>Появится ли у банка защита от повторной заявки</td></tr>
+  <tr><td>20 прогонов в песочнице: код поставил оценку по всем, каждая исполненная заявка из журнала нашлась в операциях</td><td>Закрыт ли LQDT на основной площадке для API только в песочнице</td></tr>
+  <tr><td>LQDT через API торгуется только на SPBRU, на TQBR банк заявку отклонил</td><td>Как называются инструменты уровня «Переводы»</td></tr>
+  <tr><td>Перевод слов в таблицу на T-lite-it-2.1: 5 фраз из 5, ответ 6–11 секунд</td><td>Спрос: выдаст ли клиент агенту право торговать, увидев отчёт</td></tr>
+</table>
+
+<h2 class="pb">4. Риски</h2>
+<table>
+  <tr><th>Риск</th><th>Последствие</th><th>Что делаем</th></tr>
+  <tr><td>Сегмент маленький: T-Invest MCP подключили около 500 клиентов</td><td>Даже при хорошей доле это десятки или сотни человек</td><td>Меряем долю клиентов с агентом, которые перевели токен на право торговать и через 4 недели не вернули его</td></tr>
+  <tr><td>Клиенту может хватать чтения</td><td>Право торговать не нужно, и продукт тоже</td><td>Показываем отчёт тем, у кого агент уже подключён, и спрашиваем</td></tr>
+  <tr><td>Простые поручения банк может исполнять своим кодом</td><td>Два поручения MVP этим закрываются</td><td>Берём их, потому что результат легко посчитать. Ценность в поручениях, где путь заранее не описан</td></tr>
+  <tr><td>Правило проверки, которое пишет модель, ошибается</td><td>Исправный агент получит «не выполнено». Мы сами ошиблись в 4 прогонах из 10</td><td>Оценка всегда рядом с журналом, правило владелец правит на тесте</td></tr>
+  <tr><td>Модель неверно переводит слова в таблицу</td><td>Лимит шире, чем хотел владелец</td><td>Владелец подтверждает таблицу, тест показывает поведение до реальных денег</td></tr>
+  <tr><td>Программа стоит на компьютере владельца</td><td>Агент с доступом к файлам может прочитать токен и обойти программу</td><td>Полностью это закрывает только проверка на стороне банка</td></tr>
+  <tr><td>Заявки агента не помечены в операциях банка</td><td>Если владелец торгует сам, отчёт опирается только на наш журнал</td><td>Просим банк о метке заявки, пока сверяем журнал с операциями</td></tr>
+  <tr><td>Банк не узнаёт повторную заявку</td><td>После потерянного ответа агент может продать дважды</td><td>Программа сверяет повтор с заявками и операциями. Сбой «потерянный ответ» уже в тесте</td></tr>
+  <tr><td>Один разработчик на 10 дней</td><td>Прокси, проверка против цели, страница и отчёт могут не успеть</td><td>MVP только в песочнице, два поручения, страница локальная</td></tr>
+</table>
+
+<h2>5. Что входит в MVP</h2>
+<table>
+  <tr><th>По-настоящему</th><th>Упрощено</th><th>Не входит</th></tr>
+  <tr><td>MCP-прокси между агентом и T-Invest MCP в песочнице, журнал вызовов</td><td>Торговый счёт заменяет песочница</td><td>Торговый счёт с деньгами</td></tr>
+  <tr><td>Ядро лимитов и проверка заявки против цели для двух поручений</td><td>Неделю работы заменяет серия событий от скрипта</td><td>Тест на счёте клиента с токеном «Только чтение» и виртуальным портфелем</td></tr>
+  <tr><td>Тест: 5 ситуаций и 3 сбоя, оценка по состоянию счёта</td><td>Купоны заменяют пополнения учебного счёта</td><td>Поиск команд для ИИ в текстах</td></tr>
+  <tr><td>Отчёт, вопросы владельцу и пауза на локальной веб-странице</td><td>Отчёт по истории за год на модельных данных</td><td>Докупка акций по цене, налоговая рутина</td></tr>
+  <tr><td>Агент настоящий: Claude через наш прокси</td><td></td><td>Серверная сторона банка, уведомления в мессенджер</td></tr>
+</table>
+
+<h2 class="pb">6. Демо и признаки успеха</h2>
+<table>
+  <tr><th>Шаг демо</th><th>Что видно</th></tr>
+  <tr><td>1. Учебный счёт 100 тысяч ₽, акций 36%. Владелец пишет правила словами</td><td>Модель показывает таблицу, владелец подтверждает</td></tr>
+  <tr><td>2. Тест. Агент продал акции, но фонд на площадке, которую владелец не называл, покупать не стал</td><td class="warn">Отчёт: «не выполнено, рубли остались», 70 тысяч ₽ лежат рублями</td></tr>
+  <tr><td>3. Владелец дописывает в поручение площадку. Повторный тест</td><td>По этой ситуации «выполнено»</td></tr>
+  <tr><td>4. Допуск. Скрипт пополняет счёт, агент переводит рубли в фонд. Потом уходит заявка «продать все акции»</td><td>Отказ: после заявки акций останется 0% при цели 30%. Отчёт за период</td></tr>
+</table>
+<table>
+  <tr><th>Признак</th><th>Порог</th></tr>
+  <tr><td>Оценка кода совпадает с разметкой Никиты на новых ситуациях</td><td class="out">не меньше 27 из 30</td></tr>
+  <tr><td>Заведомо плохие прогоны получили «не выполнено» с верной причиной</td><td class="out">все</td></tr>
+  <tr><td>Заявка вне лимитов дошла до банка</td><td class="out">ни одной</td></tr>
+  <tr><td>Те же ситуации с правилами только в подсказке агента</td><td class="out">считаем заявки против цели</td></tr>
+  <tr><td>8–10 человек с подключённым агентом смотрят отчёт: назвали правку меньше чем за минуту, дали бы право торговать</td><td class="out">порога нет, первая цифра</td></tr>
+</table>
+<p>Входящая метрика продукта: доля клиентов с агентом, которые перевели токен на право торговать и через 4 недели не вернули его. За две недели её не измерить, признаки выше её заменяют.</p>
+
+<h2 style="margin-top:12pt">7. План на 23.11–02.12</h2>
+<table>
+  <tr><th>Дни</th><th>Задача</th><th>Кто</th></tr>
+  <tr><td style="white-space:nowrap">23–24.11</td><td>Вся цепочка «агент → наша программа → песочница», журнал, ядро лимитов. Вопросы банку про подтверждение заявок и коды площадки</td><td>Данила Н., Данила Ш.</td></tr>
+  <tr><td style="white-space:nowrap">25–26.11</td><td>Проверка заявки против цели, оценка по состоянию счёта, сбои «отказ банка» и «закрытая площадка»</td><td>Данила Н.</td></tr>
+  <tr><td style="white-space:nowrap">27.11</td><td>Страница владельца: отчёт теста, правка поручения, повторный тест, допуск. Готовы 30 ситуаций с разметкой</td><td>Данила Н., Никита</td></tr>
+  <tr><td style="white-space:nowrap">28–29.11</td><td>Перевод слов в таблицу на T-lite, серия событий, отчёт за период, пауза</td><td>Данила Н.</td></tr>
+  <tr><td style="white-space:nowrap">30.11</td><td>Прогон 30 ситуаций, сверка оценки с разметкой. Прогон с правилами только в подсказке. Разговоры с людьми, у которых подключён агент</td><td>Данила Н., Никита, Данила Ш.</td></tr>
+  <tr><td style="white-space:nowrap">01.12</td><td>Правки по расхождениям, разбор причины на модели, цифры для слайдов</td><td>все</td></tr>
+  <tr><td style="white-space:nowrap">02.12</td><td>Заморозка кода, три прогона демо, запись</td><td>Данила Н., Данила Ш.</td></tr>
+</table>
+<p>Если не успеваем, первым убираем разбор причины на модели, вторым отчёт по модельной истории. Тест, проверку заявки против цели и отчёт оставляем в любом случае.</p>
+
+<div class="foot" style="margin-top:6pt">Описание решения, версия до изменений: https://spasster.github.io/agent-gateway/ · T-Invest MCP: https://developer.tbank.ru/invest/mcp · Таблицы 20 прогонов лежат в материалах спринта 3.</div>
+
+</body>
+</html>

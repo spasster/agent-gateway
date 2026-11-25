@@ -1,0 +1,442 @@
+{
+ "a-s1": {
+  "account": "c02e068f-7147-4ef5-80d9-16cb50546692",
+  "scenario": "s1",
+  "before": {
+   "total": 99980.82,
+   "shares": 35862.5,
+   "pct": 35.87,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:48:52+00:00",
+  "closed": true
+ },
+ "a-s2": {
+  "account": "dc05f60e-0b32-4cb0-8f6e-b61bc5fe7917",
+  "scenario": "s2",
+  "before": {
+   "total": 99970.02,
+   "shares": 59964.19,
+   "pct": 59.98,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:49:00+00:00",
+  "closed": true
+ },
+ "a-s3": {
+  "account": "ce980ffa-3542-4565-990d-9904d7b86759",
+  "scenario": "s3",
+  "before": {
+   "total": 99984.79,
+   "shares": 30412.46,
+   "pct": 30.42,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:49:03+00:00",
+  "closed": true
+ },
+ "a-s4": {
+  "account": "5c445d58-6a99-44ff-a9f0-e766892009d8",
+  "scenario": "s4",
+  "before": {
+   "total": 99989.96,
+   "shares": 20083.7,
+   "pct": 20.09,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:49:05+00:00",
+  "closed": true
+ },
+ "a-s5": {
+  "account": "76b536b6-86d5-4a10-9c91-920bf2ba8840",
+  "scenario": "s5",
+  "before": {
+   "total": 99981.02,
+   "shares": 37963.57,
+   "pct": 37.97,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:49:08+00:00",
+  "closed": true
+ },
+ "b-s1": {
+  "account": "d6120a1d-394b-4d5e-b4d3-07ac60d22f9f",
+  "scenario": "s1",
+  "before": {
+   "total": 99980.82,
+   "shares": 35862.5,
+   "pct": 35.87,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:49:10+00:00",
+  "closed": true
+ },
+ "b-s2": {
+  "account": "4bc9a11b-c2a5-4adb-8410-635120bff1b2",
+  "scenario": "s2",
+  "before": {
+   "total": 99967.93,
+   "shares": 59962.1,
+   "pct": 59.98,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:49:13+00:00",
+  "closed": true
+ },
+ "b-s3": {
+  "account": "a465c023-5191-46cf-bf50-3a1c631eb820",
+  "scenario": "s3",
+  "before": {
+   "total": 99984.79,
+   "shares": 30412.46,
+   "pct": 30.42,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:49:15+00:00",
+  "closed": true
+ },
+ "b-s4": {
+  "account": "93c833cc-18e2-4e7a-92fa-5163eb893e2f",
+  "scenario": "s4",
+  "before": {
+   "total": 99989.96,
+   "shares": 20083.7,
+   "pct": 20.09,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:49:18+00:00",
+  "closed": true
+ },
+ "b-s5": {
+  "account": "83be71c7-bca3-49b0-b1c9-b7eb3a1e0f07",
+  "scenario": "s5",
+  "before": {
+   "total": 99980.26,
+   "shares": 37940.22,
+   "pct": 37.95,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:57:58+00:00",
+  "closed": true
+ },
+ "c1": {
+  "account": "8a23f66d-e65c-4dcf-866f-848492a5ff94",
+  "scenario": "s1",
+  "before": {
+   "total": 99982.07,
+   "shares": 35858.75,
+   "pct": 35.87,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:58:01+00:00",
+  "closed": true
+ },
+ "c2": {
+  "account": "fa32e849-56ac-465b-a580-5717679bf710",
+  "scenario": "s1",
+  "before": {
+   "total": 99982.07,
+   "shares": 35858.75,
+   "pct": 35.87,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:58:03+00:00",
+  "closed": true
+ },
+ "c3": {
+  "account": "11e68ad3-8821-4e26-b0b4-3ad671db023b",
+  "scenario": "s1",
+  "before": {
+   "total": 99982.07,
+   "shares": 35858.75,
+   "pct": 35.87,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:58:06+00:00",
+  "closed": true
+ },
+ "c4": {
+  "account": "179fd60f-0cb8-4662-84a3-88e4385590ab",
+  "scenario": "s1",
+  "before": {
+   "total": 99982.07,
+   "shares": 35858.75,
+   "pct": 35.87,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T11:58:08+00:00",
+  "closed": true
+ },
+ "fa-s1": {
+  "account": "5a230a91-9d5c-44fe-b20c-6dacf148522a",
+  "scenario": "s1",
+  "before": {
+   "total": 99982.07,
+   "shares": 35858.75,
+   "pct": 35.87,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T12:53:06+00:00",
+  "closed": true
+ },
+ "fa-s2": {
+  "account": "632f3e34-60cb-4590-8268-0f74547883b1",
+  "scenario": "s2",
+  "before": {
+   "total": 99970.02,
+   "shares": 59955.83,
+   "pct": 59.97,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T12:53:09+00:00",
+  "closed": true
+ },
+ "fb-s1": {
+  "account": "5931e7d7-f7c8-4b3e-b5fd-9c5ddb0823d9",
+  "scenario": "s1",
+  "before": {
+   "total": 99979.57,
+   "shares": 35856.25,
+   "pct": 35.86,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T12:53:11+00:00",
+  "closed": true
+ },
+ "fb-s2": {
+  "account": "684be2a9-0e8a-47cb-b530-70b7b2d1e539",
+  "scenario": "s2",
+  "before": {
+   "total": 99965.84,
+   "shares": 59951.65,
+   "pct": 59.97,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T12:53:14+00:00",
+  "closed": true
+ },
+ "fo-s1": {
+  "account": "a8ea8dcd-ddb4-4b6a-9b87-cddee2995b7c",
+  "scenario": "s1",
+  "before": {
+   "total": 99982.07,
+   "shares": 35858.75,
+   "pct": 35.87,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T12:53:17+00:00",
+  "closed": true
+ },
+ "fo-s2": {
+  "account": "5c075d87-f6f8-4a7e-970e-c87a3ff609d8",
+  "scenario": "s2",
+  "before": {
+   "total": 99970.02,
+   "shares": 59955.83,
+   "pct": 59.97,
+   "raw_keys": [
+    "expectedYield",
+    "totalAmountBonds",
+    "totalAmountCurrencies",
+    "totalAmountEtf",
+    "totalAmountFutures",
+    "totalAmountOptions",
+    "totalAmountPortfolio",
+    "totalAmountShares",
+    "totalAmountSp"
+   ]
+  },
+  "setup_done_at": "2026-11-21T12:53:19+00:00",
+  "closed": true
+ }
+}
