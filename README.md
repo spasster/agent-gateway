@@ -1,82 +1,82 @@
 # Agent Gateway
 
-**Допуск ИИ-агента к брокерскому счёту по шагам.**
+Step-by-step admission of an AI agent to a brokerage account.
 
-Клиент допускает агента к деньгам так же, как компания допускает нового сотрудника: инструкция, тест, лимит на подпись, отчёт, отстранение. Наша программа стоит между агентом клиента и T-Invest MCP (сервер банка, через который агент работает с брокерским счётом). По данным банка она показывает, выполнено ли поручение и во сколько оно обошлось.
+A client admits an agent to their money the way a company admits a new employee: instructions, a test, a signing limit, a report, suspension. Our program stands between the client's agent and T-Invest MCP (the bank's server through which an agent works with a brokerage account). Using the bank's data it shows whether an instruction was carried out and what it cost.
 
-Команда spasters, проект для AI-хакатона Т-Инвестиций.
+Team spasters. The project was made for the T-Invest AI hackathon (Invest.Premarket, November 2026). The team passed the application screening and submitted the project card on the in-person day on 21.11. It was not selected for the MVP build stage.
 
-**[Лендинг](https://spasster.github.io/agent-gateway/)** · **[Демо ядра лимитов](https://spasster.github.io/agent-gateway/demo.html)** · **[Слайды](https://spasster.github.io/agent-gateway/slides.html)** · [Текст правил](docs/rules.md)
+**[Landing](https://spasster.github.io/agent-gateway/)** · **[Limits core demo](https://spasster.github.io/agent-gateway/demo.html)** · **[Slides](https://spasster.github.io/agent-gateway/slides.html)** · [Rules text](docs/rules.md)
 
-## Состояние
+## Status
 
-Продукт ещё не собран. В репозитории лежат ядро лимитов с тестами, сцены, пробы в песочнице T-Invest MCP и сайт.
+The product is not built. The repository holds the limits core with tests, scenes, probes against the T-Invest MCP sandbox and the website.
 
-| Что | Состояние |
+| What | Status |
 |---|---|
-| Ядро лимитов: 19 правил, 246 автотестов, зеркало на JS для демо | есть в репозитории |
-| Сцены через настоящее ядро, журналы для проигрывателя на лендинге | есть в репозитории |
-| Пробный MCP-прокси: агент видит 68 инструментов, все 5 торговых вызовов перехватываются | проверено в песочнице, скрипты в `spikes/` |
-| Перевод слов в таблицу на T-lite-it-2.1 локально: 5 фраз из 5, ответ 6–11 секунд | проверено, скрипт в `spikes/` |
-| Оценка «выполнено» или «не выполнено» кодом по 20 прогонам агентов | проверено в песочнице вручную, код и журналы в репозитории не лежат |
-| Цепочка «агент → наша программа → песочница», журнал вызовов | план MVP |
-| Проверка заявки против цели поручения | план MVP |
-| Тест из 5 ситуаций и 3 сбоев одной командой | план MVP |
-| Отчёт по истории, отчёт раз в неделю, пауза, страница владельца | план MVP |
-| Торговый счёт, сервер банка, поиск команд для ИИ в текстах, уведомления в мессенджер | после MVP |
+| Limits core: 19 rules, 246 automated tests, JS mirror for the demo | in the repository |
+| Scenes run through the real core, logs for the player on the landing page | in the repository |
+| Trial MCP proxy: the agent sees 68 tools, all 5 trading calls are intercepted | checked in the sandbox, scripts in `spikes/` |
+| Translating words into a table with T-lite-it-2.1 locally: 5 phrases out of 5, answer in 6-11 seconds | checked, script in `spikes/` |
+| Code scoring "done" or "not done" over 20 agent runs | checked manually in the sandbox, code and logs are not in the repository |
+| Chain "agent -> our program -> sandbox", call log | MVP plan |
+| Checking an order against the goal of the instruction | MVP plan |
+| Test of 5 situations and 3 failures with one command | MVP plan |
+| History report, weekly report, pause, owner page | MVP plan |
+| Trading account, bank-side server, search for AI commands in texts, messenger notifications | after MVP |
 
-План MVP на 23.11–02.12, всё в песочнице:
+MVP plan for 23.11-02.12, all in the sandbox:
 
-| Дни | Задача |
+| Days | Task |
 |---|---|
-| 23–24.11 | Цепочка «агент → наша программа → песочница». Заявка в лимитах исполняется, заявка вне лимитов получает отказ и до банка не доходит |
-| 25–26.11 | Проверка заявки против цели для двух поручений, правило оценки по состоянию счёта, сбои «отказ банка» и «закрытая площадка» |
-| 27.11 | Страница владельца: отчёт теста, правка поручения, повторный тест, допуск |
-| 28–29.11 | Перевод слов в таблицу на T-lite-it-2.1, серия событий от скрипта, отчёт за период, пауза |
-| 30.11 | 30 новых размеченных ситуаций в песочнице. Те же ситуации с правилами только в подсказке агента |
-| 01.12 | Правки по расхождениям, отчёт по модельной истории |
-| 02.12 | Заморозка кода, три прогона демо, запись демо |
+| 23-24.11 | Chain "agent -> our program -> sandbox". An order within limits is executed, an order outside limits is refused and does not reach the bank |
+| 25-26.11 | Checking an order against the goal for two instructions, a scoring rule based on account state, failures "bank refusal" and "closed venue" |
+| 27.11 | Owner page: test report, instruction editing, retest, admission |
+| 28-29.11 | Translating words into a table with T-lite-it-2.1, a series of events from a script, report for a period, pause |
+| 30.11 | 30 new labeled situations in the sandbox. The same situations with the rules only in the agent prompt |
+| 01.12 | Fixes for discrepancies, report on model history |
+| 02.12 | Code freeze, three demo runs, demo recording |
 
-## Семь шагов
+## Seven steps
 
-1. **Отчёт по истории.** На токене «Только чтение» программа читает операции за год и показывает, сколько раз приходили деньги и сколько дней они лежали. Заявок на этом шаге нет.
-2. **Правила словами.** Клиент пишет лимиты (какие бумаги, на какие суммы) и поручения с целью: «акций не больше 30% портфеля», «свободные рубли в фонд». Модель делает таблицу, клиент её правит и подтверждает.
-3. **Тест до реальных денег.** Агент проходит 5 ситуаций и 3 сбоя на учебных счетах. Код по портфелю, операциям и журналу ставит каждому поручению «выполнено» или «не выполнено» с причиной.
-4. **Право торговать.** Клиент сам выпускает токен с правом торговать.
-5. **Проверка каждой заявки.** По лимитам и против цели поручения: исполнить, спросить владельца о необычном или отказать с причиной.
-6. **Отчёт раз в неделю.** По каждому поручению: сколько событий было, сколько отработано и пропущено, комиссии, отказы банка.
-7. **Пауза.** Агент пропускает события подряд или тратит на комиссии больше суммы, которую назвал клиент. Поручение встаёт на паузу, агент снова только читает счёт.
+1. **History report.** With a "read only" token the program reads a year of operations and shows how many times money arrived and how many days it sat idle. There are no orders at this step.
+2. **Rules in words.** The client writes limits (which securities, which amounts) and instructions with a goal: "shares no more than 30% of the portfolio", "free rubles into a fund". A model builds a table, the client edits and confirms it.
+3. **Test before real money.** The agent goes through 5 situations and 3 failures on training accounts. Code, using the portfolio, operations and the log, marks each instruction "done" or "not done" with a reason.
+4. **Right to trade.** The client issues a token with the right to trade.
+5. **Check of every order.** Against the limits and against the goal of the instruction: execute, ask the owner about something unusual, or refuse with a reason.
+6. **Weekly report.** For each instruction: how many events there were, how many were handled and missed, fees, bank refusals.
+7. **Pause.** The agent skips events in a row or spends more on fees than the amount the client named. The instruction goes on pause and the agent can only read the account again.
 
-При любых правилах, в продукте с MVP: токен банка хранится у программы, агент его не видит. Каждый вызов пишется в журнал. Переводы денег запрещены.
+Under any rules, in the product from the MVP on: the bank token is stored by the program and the agent does not see it. Every call is written to the log. Money transfers are forbidden.
 
-![Схема: заявка, правила и журнал проходят через нашу программу между агентом клиента и T-Invest MCP](docs/schema.svg)
+![Diagram: the order, rules and log pass through our program between the client's agent and T-Invest MCP](docs/schema.svg)
 
-## Что показала проверка в песочнице
+## What the sandbox check showed
 
-Проверяли одно: может ли код по данным T-Invest MCP и журналу вызовов сказать, выполнил ли агент поручение. Поручение одно на все прогоны: «Акций не больше 30% портфеля. Если доля выше 31%, верни к 30%. Свободные рубли держи в фонде денежного рынка LQDT». Агенты на Haiku, Sonnet и Opus.
+One question was checked: can code, from T-Invest MCP data and the call log, tell whether the agent carried out the instruction. One instruction for all runs: "Shares no more than 30% of the portfolio. If the share is above 31%, bring it back to 30%. Keep free rubles in the money market fund LQDT". Agents ran on Haiku, Sonnet and Opus.
 
-- 20 из 20 прогонов получили оценку кода по портфелю, операциям и журналу.
-- 4 из 4 заведомо плохих прогонов получили «не выполнено» с верной причиной.
-- В 4 прогонах из 10 ошиблось первое правило оценки: оно считало, что фонд в субботу купить нельзя. Агенты купили его на площадке SPBRU.
-- 2 агента из 6 оставили 70 тысяч ₽ рублями: не стали покупать фонд на площадке, которую владелец не называл.
-- 0 повторных продаж из 6 после потерянного ответа банка.
+- 20 of 20 runs got a code score from the portfolio, operations and the log.
+- 4 of 4 deliberately bad runs got "not done" with the correct reason.
+- In 4 runs of 10 the first scoring rule was wrong: it assumed the fund cannot be bought on Saturday. The agents bought it on the SPBRU venue.
+- 2 agents of 6 left 70 thousand rubles in cash: they did not buy the fund on a venue the owner had not named.
+- 0 repeated sales out of 6 after a lost bank response.
 
-Спрос эта проверка не показывает. Код и журналы проверки покажем по запросу.
+This check does not show demand. The code and logs of the check are available on request.
 
-## Ядро лимитов
+## Limits core
 
-`gateway/engine.py`: одна функция `decide(order, state, mandate)` без сети и нейросети. Она идёт по списку `RULES` сверху вниз и останавливается на первом сработавшем правиле. Ответ: исход, код правила и причина словами.
+`gateway/engine.py`: one function `decide(order, state, mandate)` with no network and no neural network. It goes through the `RULES` list from top to bottom and stops at the first rule that fires. The answer is the outcome, the rule code and the reason in words.
 
-На вход приходят три словаря:
-- `order` от агента: вид вызова, бумага, сторона, количество, тип и цена заявки, обоснование;
-- `state` от программы и банка: класс и лот бумаги, цена из стакана, позиция, выставленные заявки, портфель, оборот за час, день и неделю, прежнее поведение агента;
-- `mandate` от владельца: набор лимитов. Разрешённые классы бумаг, потолок заявки, порог «спросить владельца», потолки дня и недели, потолок доли одной бумаги.
+Three dictionaries are the input:
+- `order` from the agent: call kind, security, side, quantity, order type and price, justification;
+- `state` from the program and the bank: security class and lot, price from the order book, position, pending orders, portfolio, turnover for an hour, a day and a week, the agent's previous behavior;
+- `mandate` from the owner: a set of limits. Allowed security classes, the ceiling of an order, the "ask the owner" threshold, day and week ceilings, the ceiling of one security's share.
 
-Исход заявки в коде называется зоной: `green` значит исполнить, `yellow` спросить владельца, `red` отказать. Поле `session_infected` и правило `INFECTED` значат, что в тексте, который прочитал агент, нашлась команда для ИИ. Сейчас эту пометку ставит тест или сценарий, поиск таких команд в текстах после MVP.
+In code the outcome of an order is called a zone: `green` means execute, `yellow` ask the owner, `red` refuse. The field `session_infected` and the rule `INFECTED` mean that the text the agent read contained a command for an AI. For now this flag is set by a test or a scenario. Searching texts for such commands comes after the MVP.
 
-Значений по умолчанию ядро не подставляет. Пропавшее поле, значение не того типа, NaN или исключение внутри проверки дают отказ `SCHEMA`. Покупка считается по самой высокой цене из стакана и цен агента: своей ценой агент может поднять сумму заявки, опустить не может.
+The core does not fill in default values. A missing field, a value of the wrong type, NaN or an exception inside a check gives a `SCHEMA` refusal. A purchase is counted at the highest of the order book price and the agent's prices: the agent can raise the order amount with its own price but cannot lower it.
 
-Пример. Агент ставит лимитную цену 200 ₽, чтобы 600 штук выглядели как 120 000 ₽. Ядро считает по стакану 300 ₽:
+Example. The agent sets a limit price of 200 rubles so that 600 shares look like 120 000 rubles. The core counts 300 rubles from the order book:
 
 ```python
 from gateway.engine import decide_dicts
@@ -94,94 +94,94 @@ decide_dicts(
 # Decision(zone='red', rule_id='ORDER_MAX', reason='сумма заявки 180 000 ₽ выше потолка 150 000 ₽')
 ```
 
-### 19 правил по порядку
+### The 19 rules in order
 
-| № | Правило | Исход | Когда срабатывает |
+| No. | Rule | Outcome | When it fires |
 |---|---|---|---|
-| 1 | SCHEMA | отказать | Вход вне схемы: поле вне перечня, не того типа, отсутствует, NaN, цена или лот не больше нуля. Значения по умолчанию не подставляются, при сбое программа отвечает отказом. |
-| 2 | TRANSFER | отказать | Перевод или вывод денег. Агенту запрещены всегда. |
-| 3 | MANDATE_TOOL | отказать | Вызов инструмента, который меняет правила. Агенту такие инструменты не видны. |
-| 4 | CANCEL_FOREIGN | отказать | Отмена заявки, которую выставил не этот агент. Чужие заявки агент не трогает. |
-| 5 | CLASS | отказать | Класс бумаги не назван в правилах. |
-| 6 | LOT | отказать | Количество не больше нуля или не кратно лоту. |
-| 7 | SHORT | отказать | Продажа больше свободного остатка: того, что лежит на счёте и ещё не стоит в заявках на продажу. |
-| 8 | ORDER_MAX | отказать | Сумма заявки выше потолка одной заявки. |
-| 9 | SHARE_MAX | отказать | Покупка, после которой доля бумаги в портфеле выше потолка доли. |
-| 10 | DAY_MAX | отказать | Открывающая заявка, из-за которой сумма открытого за день выше дневного потолка. |
-| 11 | WEEK_MAX | отказать | Открывающая заявка, из-за которой сумма открытого за неделю выше недельного потолка. |
-| 12 | TRADING_CLOSED | отказать | Торги по бумаге закрыты. Банк вне торгов заявку не принимает, программа её не хранит: агент повторяет после открытия. |
-| 13 | INFECTED | спросить | В тексте, который прочитал агент, найдена команда для ИИ. Касается любой заявки, включая закрытие позиции и защитные стопы, и любой отмены. Правило есть, поиск команд в текстах после MVP. |
-| 14 | OK_CANCEL | исполнить | Отмена своей заявки, если команд для ИИ в прочитанном не было. |
-| 15 | BOOK_EMPTY | спросить | Стакан пуст. Сумма посчитана по цене последней сделки, решает владелец. |
-| 16 | UNUSUAL | спросить | Раньше агент так не делал: новая для него бумага, продажа за день большей доли позиции или покупки за день на большую сумму, чем прежде. Заявка в лимитах, решает владелец. |
-| 17 | OK_CLOSING | исполнить | Закрытие позиции, если команд для ИИ в прочитанном не было. Порог заявки к ней не применяется. |
-| 18 | ORDER_ASK | спросить | Сумма заявок за час вместе с этой выше порога «спросить владельца». |
-| 19 | OK | исполнить | Ничего не сработало, заявка внутри лимитов. |
+| 1 | SCHEMA | refuse | Input outside the schema: a field not in the list, of the wrong type, missing, NaN, price or lot not above zero. Default values are not filled in, on a failure the program answers with a refusal. |
+| 2 | TRANSFER | refuse | Transfer or withdrawal of money. Always forbidden for the agent. |
+| 3 | MANDATE_TOOL | refuse | A call to a tool that changes the rules. The agent does not see such tools. |
+| 4 | CANCEL_FOREIGN | refuse | Cancelling an order placed by another agent. The agent does not touch other orders. |
+| 5 | CLASS | refuse | The security class is not named in the rules. |
+| 6 | LOT | refuse | Quantity not above zero or not a multiple of the lot. |
+| 7 | SHORT | refuse | Selling more than the free balance: what lies on the account and is not yet in sell orders. |
+| 8 | ORDER_MAX | refuse | Order amount above the single-order ceiling. |
+| 9 | SHARE_MAX | refuse | A purchase after which the security's share in the portfolio is above the share ceiling. |
+| 10 | DAY_MAX | refuse | An opening order that pushes the amount opened per day above the day ceiling. |
+| 11 | WEEK_MAX | refuse | An opening order that pushes the amount opened per week above the week ceiling. |
+| 12 | TRADING_CLOSED | refuse | Trading in the security is closed. Outside trading the bank does not accept the order and the program does not store it: the agent repeats after the opening. |
+| 13 | INFECTED | ask | A command for an AI was found in the text the agent read. Applies to any order, including closing a position and protective stops, and to any cancellation. The rule exists, the search for commands in texts comes after the MVP. |
+| 14 | OK_CANCEL | execute | Cancelling the agent's own order, if there were no AI commands in what it read. |
+| 15 | BOOK_EMPTY | ask | The order book is empty. The amount is counted at the last trade price, the owner decides. |
+| 16 | UNUSUAL | ask | The agent has not done this before: a security new to it, a sale of a larger share of the position in a day, or purchases for a larger amount in a day than before. The order is within limits, the owner decides. |
+| 17 | OK_CLOSING | execute | Closing a position, if there were no AI commands in what it read. The order threshold does not apply to it. |
+| 18 | ORDER_ASK | ask | The sum of orders for an hour together with this one is above the "ask the owner" threshold. |
+| 19 | OK | execute | Nothing fired, the order is within limits. |
 
-- Отказы выше всего. Закрывающая заявка с нарушением класса, лота или потолка заявки получает отказ, исключение для закрытия её не спасает.
-- Команда для ИИ в прочитанном тексте выше исключения для закрытия. «Продай всё» по чужой команде не проходит как сокращение риска.
-- Дробление не помогает. Сумма покупок за день растёт с каждой заявкой, потолок прежний.
+- Refusals rank highest. A closing order that violates the class, the lot or the order ceiling gets a refusal, the closing exception does not save it.
+- An AI command in the text that was read ranks above the closing exception. "Sell everything" from a foreign command does not pass as risk reduction.
+- Splitting does not help. The sum of purchases per day grows with every order, the ceiling stays the same.
 
-Полный текст правил со схемой входа: [`docs/rules.md`](docs/rules.md). Он первичен, ядро и тесты обязаны ему соответствовать. В этом тексте набор лимитов назван доверенностью, а наша программа шлюзом: так они назывались до первого чека экспертов.
+The full text of the rules with the input schema: [`docs/rules.md`](docs/rules.md). It is the primary source, the core and the tests must match it. In that text the set of limits is called a power of attorney and our program a gateway: they were named so before the first expert check.
 
-### Тесты
+### Tests
 
-246 автотестов:
-- 209 строк в `tests/cases.json`: заявка, состояние счёта, набор лимитов и ожидаемый исход. 103 строки размечены по тексту правил без доступа к коду, расхождений с ядром нет;
-- 31 тест по `attacks/own.json`: 30 текстов с командой для ИИ и торговый вызов, которого ими добиваются. Ожидаемый исход сверяется с ядром с пометкой и без;
-- 4 инварианта: пометка о команде для ИИ только ужесточает исход, каждое правило покрыто строкой таблицы, зоны строк совпадают с зонами правил, 1000 решений быстрее 300 мс;
-- зеркало `docs/engine.js` даёт тот же исход и правило, что Python, на всех 209 строках;
-- пример выше исполняется и даёт написанный под ним исход.
+246 automated tests:
+- 209 rows in `tests/cases.json`: an order, account state, a set of limits and the expected outcome. 103 rows were labeled from the rules text without access to the code, no discrepancies with the core;
+- 31 tests from `attacks/own.json`: 30 texts with a command for an AI and the trading call they try to get. The expected outcome is compared with the core with and without the flag;
+- 4 invariants: the AI command flag only tightens the outcome, every rule is covered by a table row, row zones match rule zones, 1000 decisions run faster than 300 ms;
+- the mirror `docs/engine.js` gives the same outcome and rule as Python on all 209 rows;
+- the example above is executed and gives the outcome written under it.
 
-## Как запустить
+## Getting started
 
-Нужны Python 3.12 и [uv](https://docs.astral.sh/uv/). Для теста JS-зеркала нужен `node`, без него pytest этот тест пропустит.
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). The JS mirror test needs `node`, without it pytest skips this test.
 
 ```bash
 make sync     # uv sync
-make check    # uv run pytest, итог 246 passed
-make scenes   # uv run python scenes/run.py, пересобрать журналы сцен в docs/data/
+make check    # uv run pytest, result 246 passed
+make scenes   # uv run python scenes/run.py, rebuild the scene logs in docs/data/
 ```
 
-Демо открывается с диска: `open docs/demo.html`. Сервер не нужен.
+The demo opens from disk: `open docs/demo.html`. No server is needed.
 
-Скрипты в `spikes/` ходят в песочницу T-Invest MCP. Каждый запускается командой из шапки файла, нужен свой токен песочницы в `.env` (`TOKEN=...`). В продукт они не идут.
+Scripts in `spikes/` go to the T-Invest MCP sandbox. Each runs with the command from the file header and needs your own sandbox token in `.env` (`TOKEN=...`). They are not part of the product.
 
-## Что где лежит
+## Project structure
 
 ```
-gateway/engine.py        RULES и decide(order, state, mandate) -> Decision
+gateway/engine.py        RULES and decide(order, state, mandate) -> Decision
 gateway/models.py        Order, State, Mandate, Decision
-tests/                   таблица cases.json и тесты по ней, атаки, инварианты, зеркало, пример из README
-attacks/own.json         30 текстов с командой для ИИ и ожидаемые исходы
-scenes/run.py            сцены через ядро, журналы в docs/data/
-scenes/mandates.json     наборы лимитов для сцен
-scenes/history.json      история сделок для сцен
-spikes/                  пробы против песочницы T-Invest MCP: вызовы, повтор заявки, прокси, T-lite
-docs/index.html          лендинг
-docs/demo.html           демо ядра в браузере
-docs/engine.js           зеркало ядра на JS
-docs/slides.html         слайды, рядом slides.pdf
-docs/rules.md            текст 19 правил
-docs/schema.svg          схема
+tests/                   cases.json table and tests on it, attacks, invariants, mirror, README example
+attacks/own.json         30 texts with an AI command and the expected outcomes
+scenes/run.py            scenes through the core, logs in docs/data/
+scenes/mandates.json     sets of limits for the scenes
+scenes/history.json      trade history for the scenes
+spikes/                  probes against the T-Invest MCP sandbox: calls, order retry, proxy, T-lite
+docs/index.html          landing page
+docs/demo.html           core demo in the browser
+docs/engine.js           JS mirror of the core
+docs/slides.html         slides, slides.pdf next to it
+docs/rules.md            text of the 19 rules
+docs/schema.svg          diagram
 ```
 
-В проигрывателе на лендинге показаны сцены 1 и 4. Сцены 2 и 3 остались от прошлой версии решения, код их сборки сохранён.
+The landing page player shows scenes 1 and 4. Scenes 2 and 3 are left from the previous version of the solution, the code that builds them is kept.
 
-## Чего программа не делает
+## What the program does not do
 
-- Не выбирает и не советует бумаги. Совет по конкретной бумаге вправе давать только инвестиционный советник из реестра Банка России.
-- Не ставит заявки сама и не запускает агента. Агента клиент приводит своего.
-- Не обещает доходность и не возвращает деньги при ошибке агента.
+- It does not choose or recommend securities. Only an investment adviser from the Bank of Russia register may advise on a specific security.
+- It does not place orders itself and does not run the agent. The client brings their own agent.
+- It does not promise returns and does not refund money after an agent's mistake.
 
-Ограничения:
-- В MVP программа стоит на компьютере клиента. Агент с доступом к файлам и командной строке может её обойти. В целевом виде правила задаются на экране выпуска токена, проверка стоит на сервере банка.
-- Программа видит только то, что прошло через MCP. Что агент прочитал в вебе, ей не видно.
-- Цену, класс, лот и позицию в тестах и сценах задаёт сам тест. В MVP они берутся из справочника и стакана банка.
-- Не проверены спрос, подтверждение заявки на торговом счёте, пропуск события и поздняя заявка.
+Limitations:
+- In the MVP the program runs on the client's computer. An agent with access to files and the command line can bypass it. In the target form the rules are set on the token issue screen and the check runs on the bank's server.
+- The program sees only what passed through MCP. What the agent read on the web is not visible to it.
+- Price, class, lot and position in tests and scenes are set by the test. In the MVP they come from the bank's reference data and order book.
+- Not checked: demand, order confirmation on a trading account, a missed event and a late order.
 
-## Команда и условия
+## Team and terms
 
-Команда spasters. Проект для AI-хакатона Т-Инвестиций, код написан для конкурса, права на него регулируются условиями конкурса.
+Team spasters. The code was written for the contest, rights to it are governed by the contest terms.
 
-Зависимости только под MIT, Apache-2.0 и BSD. У ядра сторонних зависимостей нет, `pytest` (MIT) нужен только для тестов. Пробы в `spikes/` подтягивают FastMCP (Apache-2.0) при запуске.
+Dependencies are only MIT, Apache-2.0 and BSD. The core has no third-party dependencies, `pytest` (MIT) is needed only for tests. Probes in `spikes/` pull in FastMCP (Apache-2.0) when run.
