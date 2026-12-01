@@ -4,13 +4,13 @@ Step-by-step admission of an AI agent to a brokerage account.
 
 A client admits an agent to their money the way a company admits a new employee: instructions, a test, a signing limit, a report, suspension. Our program stands between the client's agent and T-Invest MCP (the bank's server through which an agent works with a brokerage account). Using the bank's data it shows whether an instruction was carried out and what it cost.
 
-Team spasters. The project was made for the T-Invest AI hackathon (Invest.Premarket, November 2026). The team passed the application screening and submitted the project card on the in-person day on 21.11. It was not selected for the MVP build stage.
+Team spasters. The project was made for the T-Invest AI hackathon (Invest.Premarket, November 2026). The team passed the application screening and submitted the project card on the in-person day on 21.11.
 
 **[Landing](https://spasster.github.io/agent-gateway/)** · **[Limits core demo](https://spasster.github.io/agent-gateway/demo.html)** · **[Slides](https://spasster.github.io/agent-gateway/slides.html)** · [Rules text](docs/rules.md)
 
 ## Status
 
-The product is not built. The repository holds the limits core with tests, scenes, probes against the T-Invest MCP sandbox and the website.
+This is a prototype. The repository holds the limits core with tests, scenes, probes against the T-Invest MCP sandbox and the website.
 
 | What | Status |
 |---|---|
