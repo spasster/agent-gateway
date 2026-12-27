@@ -1,4 +1,4 @@
-"""Зеркало ядра на JS (docs/engine.js) даёт ту же зону и правило, что Python, на каждой строке cases.json."""
+"""Compare the Python and browser decisions on every fixture."""
 
 import json
 import math
@@ -29,7 +29,7 @@ process.stdin.on('end', () => {
 
 
 def _nan_safe(x):
-    """JSON без NaN: Python его пишет, JavaScript не читает."""
+    """Encode NaN for the JavaScript runner."""
     if isinstance(x, float) and math.isnan(x):
         return "__NaN__"
     if isinstance(x, dict):
@@ -39,7 +39,7 @@ def _nan_safe(x):
     return x
 
 
-@pytest.mark.skipif(shutil.which("node") is None, reason="нужен node для запуска docs/engine.js")
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node.js required for docs/engine.js")
 def test_js_mirror_matches_python(tmp_path: Path) -> None:
     rows = [{"id": c["id"], "order": c["order"], "state": c["state"], "mandate": resolve_mandate(c)} for c in CASES]
     runner = tmp_path / "runner.js"
@@ -55,5 +55,5 @@ def test_js_mirror_matches_python(tmp_path: Path) -> None:
         py = decide_dicts(c["order"], c["state"], resolve_mandate(c))
         if js[c["id"]] != (py.zone, py.rule_id):
             diffs.append(f"{c['id']}: python {py.zone}/{py.rule_id}, js {js[c['id']][0]}/{js[c['id']][1]}")
-    assert not diffs, "расхождения Python и JS:\n" + "\n".join(diffs)
+    assert not diffs, "Python and JavaScript differences:\n" + "\n".join(diffs)
     assert len(js) == len(CASES)

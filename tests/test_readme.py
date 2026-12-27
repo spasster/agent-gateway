@@ -1,4 +1,4 @@
-"""Пример вызова ядра из README выполняется и даёт решение, которое написано под ним."""
+"""Run the README example and compare the documented decision."""
 
 import re
 from pathlib import Path

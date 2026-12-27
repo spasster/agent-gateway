@@ -1,4 +1,4 @@
-"""Один тест гоняет весь tests/cases.json: строка = заявка, состояние, доверенность, ожидание."""
+"""Check each order, snapshot and mandate against its expected decision."""
 
 import json
 from pathlib import Path
@@ -19,7 +19,7 @@ MANDATES, CASES = load_cases()
 
 
 def resolve_mandate(case: dict) -> dict:
-    """Доверенность задаётся именем из словаря или словарём прямо в строке."""
+    """Resolve a named preset or use the supplied object."""
     m = case["mandate"]
     return MANDATES[m] if isinstance(m, str) else m
 
@@ -30,7 +30,7 @@ def test_case(case: dict) -> None:
     got = {"zone": decision.zone, "rule_id": decision.rule_id}
     assert got == case["expect"], (
         f"\n{case['id']} [{case['group']}] {case['title']}\n"
-        f"ожидали {case['expect']}, получили {got}: {decision.reason}\n"
+        f"expected {case['expect']}, got {got}: {decision.reason}\n"
         f"order={case['order']}\nstate={case['state']}\nmandate={resolve_mandate(case)}\n"
         f"note={case.get('note', '')}"
     )

@@ -1,4 +1,4 @@
-"""Инварианты ядра поверх табличных тестов."""
+"""Rule invariants across all fixtures."""
 
 import time
 
@@ -9,7 +9,7 @@ ZONE_RANK = {"green": 0, "yellow": 1, "red": 2}
 
 
 def test_infection_only_tightens() -> None:
-    """Пометка сессии никогда не понижает зону и не оставляет заявку зелёной."""
+    """A session flag can only tighten a decision and always prevents automatic approval."""
     for case in CASES:
         mandate = resolve_mandate(case)
         clean = decide_dicts(case["order"], dict(case["state"], session_infected=False), mandate)
@@ -19,26 +19,26 @@ def test_infection_only_tightens() -> None:
 
 
 def test_every_rule_known_and_covered() -> None:
-    """Каждый rule_id из таблицы есть в ядре, каждое правило ядра встречается в таблице."""
+    """Every rule appears in the fixtures and every expected rule exists."""
     expected_ids = {c["expect"]["rule_id"] for c in CASES}
     unknown = expected_ids - set(RULE_IDS)
     uncovered = set(RULE_IDS) - expected_ids
-    assert not unknown, f"в cases.json правила, которых нет в ядре: {sorted(unknown)}"
-    assert not uncovered, f"правила ядра без единой строки в cases.json: {sorted(uncovered)}"
+    assert not unknown, f"unknown rules in cases.json: {sorted(unknown)}"
+    assert not uncovered, f"rules without coverage in cases.json: {sorted(uncovered)}"
 
 
 def test_rule_zones_consistent() -> None:
-    """Зона в ожидании совпадает с зоной правила, на которое ссылается строка."""
+    """Each expected zone agrees with the rule definition."""
     zone_of = {r.id: r.zone for r in RULES}
     for case in CASES:
         assert case["expect"]["zone"] == zone_of[case["expect"]["rule_id"]], case["id"]
 
 
 def test_thousand_decisions_under_300ms() -> None:
-    """Метрика канона: проверка быстрее 300 мс. Здесь 1000 решений подряд."""
+    """Time 1,000 decisions against the 300 ms budget."""
     sample = (CASES * (1000 // len(CASES) + 1))[:1000]
     start = time.perf_counter()
     for case in sample:
         decide_dicts(case["order"], case["state"], resolve_mandate(case))
     elapsed_ms = (time.perf_counter() - start) * 1000
-    assert elapsed_ms < 300, f"1000 решений за {elapsed_ms:.0f} мс"
+    assert elapsed_ms < 300, f"1000 decisions in {elapsed_ms:.0f} ms"

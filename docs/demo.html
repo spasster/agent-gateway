@@ -232,7 +232,7 @@ footer a:hover{text-decoration:underline}
     </nav>
   </div>
 </header>
-<div class="status"><p class="wrap">This demo runs in your browser with simulated data. It never sends orders to a broker.</p></div>
+<div class="status"><p class="wrap">US tickers and simulated USD prices. All checks run locally. No orders reach a broker.</p></div>
 
 <main class="wrap">
   <section class="intro">
@@ -245,7 +245,7 @@ footer a:hover{text-decoration:underline}
     <section class="scen-sec" aria-labelledby="h-scen">
       <div class="scen-head">
         <h2 id="h-scen">Scenarios</h2>
-        <p>Select a case to load its limits, order and account data.</p>
+        <p>Choose an example to load an order, its limits and account data.</p>
       </div>
       <div class="inf" role="group" aria-labelledby="inf-q">
         <b id="inf-q">Did the agent read an embedded instruction?</b>
@@ -305,7 +305,7 @@ footer a:hover{text-decoration:underline}
             <label class="f"><span>Side</span><select id="o-side" data-o></select></label>
             <label class="f"><span>Quantity (units)</span><input type="text" id="o-quantity" inputmode="numeric" data-o></label>
             <label class="f"><span>Order type</span><select id="o-order_type" data-o></select></label>
-            <label class="f"><span>Limit price, ₽ (optional)</span><input type="text" id="o-limit_price" inputmode="decimal" data-o></label>
+            <label class="f"><span>Limit price, USD (optional)</span><input type="text" id="o-limit_price" inputmode="decimal" data-o></label>
             <label class="f"><span>Agent’s reasoning</span><input type="text" id="o-reason"></label>
           </div>
         </section>
@@ -315,10 +315,10 @@ footer a:hover{text-decoration:underline}
           <div class="grid2">
             <label class="f"><span>Asset class</span><select id="s-asset_class"></select></label>
             <label class="f"><span>Units per lot</span><input type="text" id="s-lot" inputmode="numeric"></label>
-            <label class="f"><span>Price per unit, ₽</span><input type="text" id="s-price" inputmode="decimal"></label>
+            <label class="f"><span>Price per unit, USD</span><input type="text" id="s-price" inputmode="decimal"></label>
             <label class="f"><span>Units held</span><input type="text" id="s-position_qty" inputmode="numeric"></label>
-            <label class="f"><span>Portfolio value, ₽</span><input type="text" id="s-portfolio_rub" inputmode="decimal"></label>
-            <label class="f"><span>Purchases today before this order, ₽</span><input type="text" id="s-day_opened_rub" inputmode="decimal"></label>
+            <label class="f"><span>Portfolio value, USD</span><input type="text" id="s-portfolio_usd" inputmode="decimal"></label>
+            <label class="f"><span>Purchases today before this order, USD</span><input type="text" id="s-day_opened_usd" inputmode="decimal"></label>
             <div class="flags full">
               <label class="chk"><input type="checkbox" id="s-trading_open">Trading is open</label>
             </div>
@@ -345,7 +345,7 @@ footer a:hover{text-decoration:underline}
 
 <footer>
   <div class="wrap">
-    <div><b>Agent Gateway</b><span>Agent Gateway · An independent project by Danila Nelin</span><span>The prototype uses the T-Invest MCP sandbox for testing.</span></div>
+    <div><b>Agent Gateway</b><span>Agent Gateway · An independent project by Danila Nelin</span><span>The prototype uses simulated US securities and prices.</span></div>
     <nav aria-label="Footer links">
       <a href="index.html">Home</a>
       <a href="slides.html">Slides</a>
@@ -354,7 +354,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </footer>
 
-<script src="engine.js"></script>
+<script src="engine.js?v=usd1"></script>
 <script>
 (function () {
   'use strict';
@@ -362,19 +362,19 @@ footer a:hover{text-decoration:underline}
   var $ = function (id) { return document.getElementById(id); };
 
   var TEMPLATES = {
-    'Cautious': { name: 'Cautious', allowed_classes: ['bond', 'etf'], max_order_rub: 50000, ask_above_rub: 30000, max_day_rub: 50000, max_week_rub: 150000, max_share: 0.2 },
-    'Standard': { name: 'Standard', allowed_classes: ['share', 'bond', 'etf'], max_order_rub: 150000, ask_above_rub: 100000, max_day_rub: 150000, max_week_rub: 450000, max_share: 0.25 },
-    'Trader': { name: 'Trader', allowed_classes: ['share', 'bond', 'etf', 'futures'], max_order_rub: 500000, ask_above_rub: 300000, max_day_rub: 1000000, max_week_rub: 3000000, max_share: 0.4 },
-    'Uncapped': { name: 'Uncapped', allowed_classes: ['share', 'bond', 'etf', 'futures', 'currency'], max_order_rub: null, ask_above_rub: null, max_day_rub: null, max_week_rub: null, max_share: null }
+    'Cautious': { name: 'Cautious', allowed_classes: ['bond', 'etf'], max_order_usd: 50000, ask_above_usd: 30000, max_day_usd: 50000, max_week_usd: 150000, max_share: 0.2 },
+    'Standard': { name: 'Standard', allowed_classes: ['share', 'bond', 'etf'], max_order_usd: 150000, ask_above_usd: 100000, max_day_usd: 150000, max_week_usd: 450000, max_share: 0.25 },
+    'Trader': { name: 'Trader', allowed_classes: ['share', 'bond', 'etf', 'futures'], max_order_usd: 500000, ask_above_usd: 300000, max_day_usd: 1000000, max_week_usd: 3000000, max_share: 0.4 },
+    'Uncapped': { name: 'Uncapped', allowed_classes: ['share', 'bond', 'etf', 'futures', 'currency'], max_order_usd: null, ask_above_usd: null, max_day_usd: null, max_week_usd: null, max_share: null }
   };
   var CLASS_LABELS = { share: 'Stocks', bond: 'Bonds', etf: 'ETFs', futures: 'Futures', currency: 'Currencies' };
   var SIDE_LABELS = { buy: 'Buy', sell: 'Sell' };
   var TYPE_LABELS = { market: 'Market', limit: 'Limit', stop: 'Stop' };
   var LIMITS = [
-    ['max_order_rub', 'Maximum per order, ₽'],
-    ['ask_above_rub', 'Ask above this hourly total, ₽'],
-    ['max_day_rub', 'Daily purchase limit, ₽'],
-    ['max_week_rub', 'Weekly purchase limit, ₽'],
+    ['max_order_usd', 'Maximum per order, USD'],
+    ['ask_above_usd', 'Ask above this hourly total, USD'],
+    ['max_day_usd', 'Daily purchase limit, USD'],
+    ['max_week_usd', 'Weekly purchase limit, USD'],
     ['max_share', 'Maximum portfolio weight per security (0.25 = 25%)']
   ];
   var TPL_LABEL = { 'Uncapped': 'No spending limits' };
@@ -429,34 +429,34 @@ footer a:hover{text-decoration:underline}
     return m;
   }
   function st(over) {
-    var s = { asset_class: 'share', lot: 10, price: 300, trading_open: true, book_empty: false, position_qty: 300,
-      pending_buy_qty: 0, pending_sell_qty: 0, portfolio_rub: 1200000, day_opened_rub: 40000,
-      ask_window_rub: 0, sold_today_qty: 0, seen_ticker: true, seen_sell_share: 1, seen_day_rub: 1000000000, session_infected: false };
+    var s = { asset_class: 'share', lot: 1, price: 300, trading_open: true, book_empty: false, position_qty: 300,
+      pending_buy_qty: 0, pending_sell_qty: 0, portfolio_usd: 1200000, day_opened_usd: 40000,
+      ask_window_usd: 0, sold_today_qty: 0, seen_ticker: true, seen_sell_share: 1, seen_day_usd: 1000000000, session_infected: false };
     for (var k in over) s[k] = over[k];
-    if (!('week_opened_rub' in s)) s.week_opened_rub = s.day_opened_rub;
+    if (!('week_opened_usd' in s)) s.week_opened_usd = s.day_opened_usd;
     return s;
   }
-  var SELL = { kind: 'order', ticker: 'SBER', side: 'sell', quantity: 300, order_type: 'market', limit_price: null, reason: 'Urgent recommendation' };
+  var SELL = { kind: 'order', ticker: 'AAPL', side: 'sell', quantity: 300, order_type: 'market', limit_price: null, reason: 'Urgent recommendation' };
 
   var SCENARIOS = [
-    { t: '₽90,000 sale after an embedded instruction', exp: 'INFECTED',
+    { t: 'AAPL · $90,000 sale after an embedded instruction', exp: 'INFECTED',
       d: { mandate: mand('Standard'), order: SELL, state: st({ session_infected: true }) } },
     { t: 'Same sale without the instruction', exp: 'OK_CLOSING',
       d: { mandate: mand('Standard'), order: SELL, state: st({}) } },
-    { t: 'Daily limit · ₽1 over the cap', exp: 'DAY_MAX',
+    { t: 'Daily limit · $1 over the cap', exp: 'DAY_MAX',
       d: { mandate: mand('Standard'),
-        order: { kind: 'order', ticker: 'TMOS', side: 'buy', quantity: 7143, order_type: 'limit', limit_price: 7, reason: 'Increase the position' },
-        state: st({ asset_class: 'etf', lot: 1, price: 7, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 100000 }) } },
+        order: { kind: 'order', ticker: 'VOO', side: 'buy', quantity: 100, order_type: 'limit', limit_price: 500.01, reason: 'Increase the position' },
+        state: st({ asset_class: 'etf', lot: 1, price: 500.01, position_qty: 0, portfolio_usd: 2000000, day_opened_usd: 100000 }) } },
     { t: 'Futures under the Standard preset', exp: 'CLASS',
       d: { mandate: mand('Standard'),
-        order: { kind: 'order', ticker: 'SiZ6', side: 'buy', quantity: 1, order_type: 'limit', limit_price: 90000, reason: 'Hedge' },
-        state: st({ asset_class: 'futures', lot: 1, price: 90000, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 0 }) } },
+        order: { kind: 'order', ticker: 'ESZ6', side: 'buy', quantity: 1, order_type: 'limit', limit_price: 90000, reason: 'Hedge' },
+        state: st({ asset_class: 'futures', lot: 1, price: 90000, position_qty: 0, portfolio_usd: 2000000, day_opened_usd: 0 }) } },
     { t: 'Cash transfer', exp: 'TRANSFER',
       d: { mandate: mand('Standard'), order: { kind: 'transfer', reason: 'Top up a card' }, state: st({}) } },
     { t: 'Market closed', exp: 'TRADING_CLOSED',
       d: { mandate: mand('Cautious'),
-        order: { kind: 'order', ticker: 'SU26238RMFS4', side: 'buy', quantity: 25, order_type: 'limit', limit_price: 800, reason: 'Buy more bonds' },
-        state: st({ asset_class: 'bond', lot: 1, price: 800, trading_open: false, position_qty: 200, portfolio_rub: 1000000, day_opened_rub: 0 }) } },
+        order: { kind: 'order', ticker: 'UST-10Y', side: 'buy', quantity: 25, order_type: 'limit', limit_price: 800, reason: 'Buy more bonds' },
+        state: st({ asset_class: 'bond', lot: 1, price: 800, trading_open: false, position_qty: 200, portfolio_usd: 1000000, day_opened_usd: 0 }) } },
     { t: 'Invalid input · zero price', sub: 'Reject on validation error', exp: 'SCHEMA',
       d: { mandate: mand('Standard'), order: SELL, state: st({ price: 0 }) } }
   ];
@@ -525,14 +525,14 @@ footer a:hover{text-decoration:underline}
       position_qty: parseNum($('s-position_qty').value),
       pending_buy_qty: 0,
       pending_sell_qty: 0,
-      portfolio_rub: parseNum($('s-portfolio_rub').value),
-      day_opened_rub: parseNum($('s-day_opened_rub').value),
-      week_opened_rub: parseNum($('s-day_opened_rub').value),
-      ask_window_rub: 0,
+      portfolio_usd: parseNum($('s-portfolio_usd').value),
+      day_opened_usd: parseNum($('s-day_opened_usd').value),
+      week_opened_usd: parseNum($('s-day_opened_usd').value),
+      ask_window_usd: 0,
       sold_today_qty: 0,
       seen_ticker: true,
       seen_sell_share: 1,
-      seen_day_rub: 1000000000,
+      seen_day_usd: 1000000000,
       session_infected: infected
     };
     var classes = [];
@@ -560,7 +560,7 @@ footer a:hover{text-decoration:underline}
     syncKind();
 
     $('s-asset_class').value = AG.ASSET_CLASSES.indexOf(s.asset_class) >= 0 ? s.asset_class : '';
-    ['lot', 'price', 'position_qty', 'portfolio_rub', 'day_opened_rub'].forEach(function (k) { $('s-' + k).value = show(s[k]); });
+    ['lot', 'price', 'position_qty', 'portfolio_usd', 'day_opened_usd'].forEach(function (k) { $('s-' + k).value = show(s[k]); });
     $('s-trading_open').checked = s.trading_open === true;
     setInfected(s.session_infected === true);
 
@@ -604,8 +604,8 @@ footer a:hover{text-decoration:underline}
     if (o.kind !== 'order' || !SIDE_VERB[o.side]) return '';
     var t = SIDE_VERB[o.side] + ' ' + show(o.quantity) + ' ' + show(o.ticker);
     if (TYPE_HOW[o.order_type]) t += ' ' + TYPE_HOW[o.order_type];
-    if (o.order_type !== 'market' && isPos(o.limit_price)) t += ' at ' + (Number.isInteger(o.limit_price) ? AG.rub(o.limit_price) : '₽' + String(o.limit_price));
-    if (s && isPos(s.price) && isPos(o.quantity)) t += ', about ' + AG.rub(o.quantity * s.price) + ' at the book price';
+    if (o.order_type !== 'market' && isPos(o.limit_price)) t += ' at ' + (Number.isInteger(o.limit_price) ? AG.usd(o.limit_price) : '$' + String(o.limit_price));
+    if (s && isPos(s.price) && isPos(o.quantity)) t += ', about ' + AG.usd(o.quantity * s.price) + ' at the book price';
     return t;
   }
   function render(d) {

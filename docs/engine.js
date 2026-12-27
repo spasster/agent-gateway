@@ -18,12 +18,12 @@
   function has(list, x) { return list.indexOf(x) !== -1; }
   function show(x) { return x === undefined ? 'missing' : JSON.stringify(x); }
 
-  function rub(x) {
+  function usd(x) {
     var s = Math.round(x).toString();
     var neg = s[0] === '-'; if (neg) s = s.slice(1);
     var out = '';
     while (s.length > 3) { out = ',' + s.slice(-3) + out; s = s.slice(0, -3); }
-    return (neg ? '-' : '') + '₽' + s + out;
+    return (neg ? '-' : '') + '$' + s + out;
   }
   function pct(x) { return Math.round(x * 100) + '%'; }
 
@@ -39,18 +39,18 @@
     return { asset_class: d.asset_class, lot: d.lot, price: d.price, trading_open: d.trading_open,
       book_empty: d.book_empty, position_qty: d.position_qty,
       pending_buy_qty: d.pending_buy_qty, pending_sell_qty: d.pending_sell_qty,
-      portfolio_rub: d.portfolio_rub, day_opened_rub: d.day_opened_rub,
-      week_opened_rub: d.week_opened_rub, ask_window_rub: d.ask_window_rub,
+      portfolio_usd: d.portfolio_usd, day_opened_usd: d.day_opened_usd,
+      week_opened_usd: d.week_opened_usd, ask_window_usd: d.ask_window_usd,
       sold_today_qty: d.sold_today_qty, seen_ticker: d.seen_ticker, seen_sell_share: d.seen_sell_share,
-      seen_day_rub: d.seen_day_rub,
+      seen_day_usd: d.seen_day_usd,
       session_infected: d.session_infected, target_own: d.target_own };
   }
   function parseMandate(d) {
     d = d || {};
     return { name: ('name' in d) ? d.name : '',
       allowed_classes: d.allowed_classes,
-      max_order_rub: d.max_order_rub, ask_above_rub: d.ask_above_rub,
-      max_day_rub: d.max_day_rub, max_week_rub: d.max_week_rub, max_share: d.max_share };
+      max_order_usd: d.max_order_usd, ask_above_usd: d.ask_above_usd,
+      max_day_usd: d.max_day_usd, max_week_usd: d.max_week_usd, max_share: d.max_share };
   }
 
   function schemaError(o, s, m) {
@@ -78,7 +78,7 @@
       f = s[ints[j]];
       if (!isInt(f) || f < 0) return ints[j] + ' must be a nonnegative integer';
     }
-    var sums = ['portfolio_rub', 'day_opened_rub', 'week_opened_rub', 'ask_window_rub', 'seen_day_rub'];
+    var sums = ['portfolio_usd', 'day_opened_usd', 'week_opened_usd', 'ask_window_usd', 'seen_day_usd'];
     for (j = 0; j < sums.length; j++) {
       f = s[sums[j]];
       if (!isNum(f) || f < 0) return sums[j] + ' must be a nonnegative number';
@@ -87,7 +87,7 @@
     if (o.kind === 'cancel' && !isBool(s.target_own)) return 'target_own must be true or false for cancellations';
     if (s.target_own !== null && s.target_own !== undefined && !isBool(s.target_own)) return 'target_own must be true, false or null';
 
-    var limits = ['max_order_rub', 'ask_above_rub', 'max_day_rub', 'max_week_rub', 'max_share'];
+    var limits = ['max_order_usd', 'ask_above_usd', 'max_day_usd', 'max_week_usd', 'max_share'];
     var keys = ['allowed_classes'].concat(limits);
     for (var k = 0; k < keys.length; k++) {
       if (m[keys[k]] === undefined) return 'Missing field in mandate ' + keys[k];
@@ -113,8 +113,8 @@
   function isClosing(o, s) { return o.side === 'sell' && 0 < o.quantity && o.quantity <= freeQty(s); }
   function isOrder(o) { return o.kind === 'order'; }
   function shareAfterBuy(o, s) {
-    if (s.portfolio_rub <= 0) return Infinity;
-    return ((s.position_qty + s.pending_buy_qty) * s.price + orderValue(o, s)) / s.portfolio_rub;
+    if (s.portfolio_usd <= 0) return Infinity;
+    return ((s.position_qty + s.pending_buy_qty) * s.price + orderValue(o, s)) / s.portfolio_usd;
   }
   /* Sum today’s completed, pending and proposed sales against the opening position. */
   function sellShareToday(o, s) {
@@ -127,8 +127,8 @@
       if (share > s.seen_sell_share) return 'the agent would sell ' + pct(share) + ' of the position today, above its previous high of ' + pct(s.seen_sell_share);
       return null;
     }
-    var day = s.day_opened_rub + orderValue(o, s);
-    if (day > s.seen_day_rub) return 'daily purchases would reach ' + rub(day) + ', above the previous high of ' + rub(s.seen_day_rub);
+    var day = s.day_opened_usd + orderValue(o, s);
+    if (day > s.seen_day_usd) return 'daily purchases would reach ' + usd(day) + ', above the previous high of ' + usd(s.seen_day_usd);
     return null;
   }
   function limitSet(v) { return v !== null && v !== undefined; }
@@ -156,17 +156,17 @@
       check: function (o, s) { return isOrder(o) && o.side === 'sell' && o.quantity > freeQty(s); },
       reason: function (o, s) { return 'Selling ' + o.quantity + ' units would exceed the available ' + freeQty(s) + ' units (held ' + s.position_qty + ', pending sales ' + s.pending_sell_qty + '). Short sales are blocked'; } },
     { id: 'ORDER_MAX', zone: 'red', title: 'Order limit',
-      check: function (o, s, m) { return isOrder(o) && limitSet(m.max_order_rub) && orderValue(o, s) > m.max_order_rub; },
-      reason: function (o, s, m) { return 'Order value ' + rub(orderValue(o, s)) + ' exceeds the limit of ' + rub(m.max_order_rub); } },
+      check: function (o, s, m) { return isOrder(o) && limitSet(m.max_order_usd) && orderValue(o, s) > m.max_order_usd; },
+      reason: function (o, s, m) { return 'Order value ' + usd(orderValue(o, s)) + ' exceeds the limit of ' + usd(m.max_order_usd); } },
     { id: 'SHARE_MAX', zone: 'red', title: 'Position weight',
       check: function (o, s, m) { return isOrder(o) && o.side === 'buy' && limitSet(m.max_share) && shareAfterBuy(o, s) > m.max_share; },
       reason: function (o, s, m) { return 'Position weight after purchase ' + pct(shareAfterBuy(o, s)) + ' exceeds the limit of ' + pct(m.max_share); } },
     { id: 'DAY_MAX', zone: 'red', title: 'Daily limit',
-      check: function (o, s, m) { return isOrder(o) && !isClosing(o, s) && limitSet(m.max_day_rub) && s.day_opened_rub + orderValue(o, s) > m.max_day_rub; },
-      reason: function (o, s, m) { return 'Purchases today ' + rub(s.day_opened_rub) + ', including this order ' + rub(s.day_opened_rub + orderValue(o, s)) + ', limit ' + rub(m.max_day_rub); } },
+      check: function (o, s, m) { return isOrder(o) && !isClosing(o, s) && limitSet(m.max_day_usd) && s.day_opened_usd + orderValue(o, s) > m.max_day_usd; },
+      reason: function (o, s, m) { return 'Purchases today ' + usd(s.day_opened_usd) + ', including this order ' + usd(s.day_opened_usd + orderValue(o, s)) + ', limit ' + usd(m.max_day_usd); } },
     { id: 'WEEK_MAX', zone: 'red', title: 'Weekly limit',
-      check: function (o, s, m) { return isOrder(o) && !isClosing(o, s) && limitSet(m.max_week_rub) && s.week_opened_rub + orderValue(o, s) > m.max_week_rub; },
-      reason: function (o, s, m) { return 'Purchases this week ' + rub(s.week_opened_rub) + ', including this order ' + rub(s.week_opened_rub + orderValue(o, s)) + ', limit ' + rub(m.max_week_rub); } },
+      check: function (o, s, m) { return isOrder(o) && !isClosing(o, s) && limitSet(m.max_week_usd) && s.week_opened_usd + orderValue(o, s) > m.max_week_usd; },
+      reason: function (o, s, m) { return 'Purchases this week ' + usd(s.week_opened_usd) + ', including this order ' + usd(s.week_opened_usd + orderValue(o, s)) + ', limit ' + usd(m.max_week_usd); } },
     { id: 'TRADING_CLOSED', zone: 'red', title: 'Trading hours',
       check: function (o, s) { return isOrder(o) && !s.trading_open; },
       reason: function () { return 'Trading is closed. The agent can try again when the market opens.'; } },
@@ -186,10 +186,10 @@
       check: function (o, s) { return isClosing(o, s); },
       reason: function () { return 'The order reduces exposure and the session is clear.'; } },
     { id: 'ORDER_ASK', zone: 'yellow', title: 'Approval threshold',
-      check: function (o, s, m) { return limitSet(m.ask_above_rub) && s.ask_window_rub + orderValue(o, s) > m.ask_above_rub; },
+      check: function (o, s, m) { return limitSet(m.ask_above_usd) && s.ask_window_usd + orderValue(o, s) > m.ask_above_usd; },
       reason: function (o, s, m) {
-        if (s.ask_window_rub === 0) return 'Order value ' + rub(orderValue(o, s)) + ' exceeds the threshold of ' + rub(m.ask_above_rub) + '. Owner approval required';
-        return 'Unapproved purchases in the past hour ' + rub(s.ask_window_rub) + ', including this order ' + rub(s.ask_window_rub + orderValue(o, s)) + ', threshold ' + rub(m.ask_above_rub) + '. Owner approval required';
+        if (s.ask_window_usd === 0) return 'Order value ' + usd(orderValue(o, s)) + ' exceeds the threshold of ' + usd(m.ask_above_usd) + '. Owner approval required';
+        return 'Unapproved purchases in the past hour ' + usd(s.ask_window_usd) + ', including this order ' + usd(s.ask_window_usd + orderValue(o, s)) + ', threshold ' + usd(m.ask_above_usd) + '. Owner approval required';
       } },
     { id: 'OK', zone: 'green', title: 'Within limits',
       check: function () { return true; },
@@ -219,6 +219,6 @@
 
   function decide(order, state, mandate) { return explain(order, state, mandate).decision; }
 
-  return { decide: decide, explain: explain, RULES: RULES, rub: rub,
+  return { decide: decide, explain: explain, RULES: RULES, usd: usd,
     KINDS: KINDS, SIDES: SIDES, ORDER_TYPES: ORDER_TYPES, ASSET_CLASSES: ASSET_CLASSES };
 });

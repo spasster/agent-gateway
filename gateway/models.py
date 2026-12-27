@@ -22,7 +22,7 @@ class _Missing:
 
 
 MISSING: Any = _Missing()
-MANDATE_KEYS = ("allowed_classes", "max_order_rub", "ask_above_rub", "max_day_rub", "max_week_rub", "max_share")
+MANDATE_KEYS = ("allowed_classes", "max_order_usd", "ask_above_usd", "max_day_usd", "max_week_usd", "max_share")
 
 
 @dataclass(frozen=True)
@@ -67,14 +67,14 @@ class State:
     position_qty: Any = None
     pending_buy_qty: Any = None
     pending_sell_qty: Any = None
-    portfolio_rub: Any = None
-    day_opened_rub: Any = None
-    week_opened_rub: Any = None
-    ask_window_rub: Any = None
+    portfolio_usd: Any = None
+    day_opened_usd: Any = None
+    week_opened_usd: Any = None
+    ask_window_usd: Any = None
     sold_today_qty: Any = None
     seen_ticker: Any = None
     seen_sell_share: Any = None
-    seen_day_rub: Any = None
+    seen_day_usd: Any = None
     session_infected: Any = None
     target_own: Any = None
 
@@ -92,10 +92,10 @@ class Mandate:
 
     name: Any = ""
     allowed_classes: Any = MISSING
-    max_order_rub: Any = MISSING
-    ask_above_rub: Any = MISSING
-    max_day_rub: Any = MISSING
-    max_week_rub: Any = MISSING
+    max_order_usd: Any = MISSING
+    ask_above_usd: Any = MISSING
+    max_day_usd: Any = MISSING
+    max_week_usd: Any = MISSING
     max_share: Any = MISSING
 
     @classmethod
@@ -104,10 +104,10 @@ class Mandate:
         return cls(
             name=d.get("name", ""),
             allowed_classes=tuple(classes) if isinstance(classes, (list, tuple)) else classes,
-            max_order_rub=d.get("max_order_rub", MISSING),
-            ask_above_rub=d.get("ask_above_rub", MISSING),
-            max_day_rub=d.get("max_day_rub", MISSING),
-            max_week_rub=d.get("max_week_rub", MISSING),
+            max_order_usd=d.get("max_order_usd", MISSING),
+            ask_above_usd=d.get("ask_above_usd", MISSING),
+            max_day_usd=d.get("max_day_usd", MISSING),
+            max_week_usd=d.get("max_week_usd", MISSING),
             max_share=d.get("max_share", MISSING),
         )
 

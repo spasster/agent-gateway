@@ -20,6 +20,8 @@ The mandate cannot disable input validation, authorize money transfers or give t
 
 ## Inputs
 
+All money fields use USD. Use one consistent currency across prices, account values and limits. The engine does not convert currencies. Quantities are in units, including for the illustrative US tickers. Test prices and lot sizes are synthetic.
+
 ### Agent request (`order`)
 
 | Field | Type or values | Meaning |
@@ -43,29 +45,29 @@ The gateway obtains these values from broker records, market data and its own hi
 |---|---|
 | `asset_class` | One of `share`, `bond`, `etf`, `futures`, `currency` from the broker’s instrument directory |
 | `lot` | Units per lot, a positive integer |
-| `price` | Positive ruble price per unit. Best ask for a purchase, best bid for a sale, last trade if the relevant side of the book is empty |
+| `price` | Positive USD price per unit. Best ask for a purchase, best bid for a sale, last trade if the relevant side of the book is empty |
 | `trading_open` | Whether the security is trading now |
 | `book_empty` | Whether the gateway had to use the last trade price |
 | `position_qty` | Current units held |
 | `pending_buy_qty` | Open buys from all parties plus the agent’s buys awaiting approval, in units |
 | `pending_sell_qty` | Corresponding sell quantity, excluding stops so paired protective orders can coexist |
-| `portfolio_rub` | Total portfolio value including cash |
-| `day_opened_rub` | Agent’s opening orders today before this request |
-| `week_opened_rub` | Agent’s opening orders this week, including today |
-| `ask_window_rub` | Opening orders over the past 60 minutes that passed without explicit owner approval |
+| `portfolio_usd` | Total portfolio value including cash |
+| `day_opened_usd` | Agent’s opening orders today before this request |
+| `week_opened_usd` | Agent’s opening orders this week, including today |
+| `ask_window_usd` | Opening orders over the past 60 minutes that passed without explicit owner approval |
 | `seen_ticker` | Whether the agent has traded the security in a trial or live session, including owner-approved orders |
 | `sold_today_qty` | Units of this security the agent has sold today |
 | `seen_sell_share` | Largest fraction of this position sold in one day, from 0 to 1. Zero if never sold. |
-| `seen_day_rub` | Largest previous daily total of opening orders. Zero if the agent has never bought anything. |
+| `seen_day_usd` | Largest previous daily total of opening orders. Zero if the agent has never bought anything. |
 | `session_infected` | Flag for an embedded instruction or recent owner rejection. The demo and tests supply it explicitly. |
 | `target_own` | Required boolean for cancellations. True only when this agent placed the target order through the gateway. Optional or null otherwise. |
 
 #### Accounting conventions for the proposed proxy
 
-- A day starts at midnight in Moscow. A week starts at midnight on Monday in the same time zone.
-- Opening totals count fills, open orders and orders awaiting approval at their decision-time value. A rejection or cancellation removes only the unfilled portion. Exclude approved orders from `ask_window_rub`.
+- For the USD examples a day starts at midnight in New York. A week starts at midnight on Monday in the same time zone.
+- Opening totals count fills, open orders and orders awaiting approval at their decision-time value. A rejection or cancellation removes only the unfilled portion. Exclude approved orders from `ask_window_usd`.
 - Track the session by agent token across MCP reconnections. Keep the flag for 30 minutes from the last flagged event.
-- Convert bond prices from a percentage of face value to rubles per unit and add accrued interest. Reject instruments with a non-ruble price, face value or accrued interest before calling the engine.
+- Convert bond prices from a percentage of face value to US dollars per unit and add accrued interest. Reject instruments with a non-USD price, face value or accrued interest before calling the engine.
 
 ### Owner limits (`mandate`)
 
@@ -75,10 +77,10 @@ Every field except `name` must be present. Explicit `null` disables a numeric li
 |---|---|
 | `name` | Optional preset label |
 | `allowed_classes` | List of allowed asset classes. Any unlisted class is blocked. |
-| `max_order_rub` | Maximum value of a single order |
-| `ask_above_rub` | Approval threshold for this purchase plus the unapproved rolling total |
-| `max_day_rub` | Maximum daily value of opening orders |
-| `max_week_rub` | Maximum weekly value of opening orders |
+| `max_order_usd` | Maximum value of a single order |
+| `ask_above_usd` | Approval threshold for this purchase plus the unapproved rolling total |
+| `max_day_usd` | Maximum daily value of opening orders |
+| `max_week_usd` | Maximum weekly value of opening orders |
 | `max_share` | Maximum portfolio weight of one security after a purchase. For example, 0.25 means 25%. |
 
 The planned Grok API integration would draft these fields from the owner’s instructions and flag ambiguous or missing values for review. Only the owner could approve a new mandate.
@@ -88,7 +90,7 @@ The planned Grok API integration would draft these fields from the owner’s ins
 - For a sale, `value = quantity × price`. For a buy, `value = quantity × max(price, limit_price, stop_price)`. Ignore omitted prices. A low limit price cannot lower the valuation below the book price.
 - Available units equal `position_qty − pending_sell_qty`. An order closes exposure when it sells some or all of these units. This includes a protective stop on an existing position. A larger sale triggers `SHORT`. Purchases always open exposure.
 - The daily fraction sold is `(sold_today_qty + pending_sell_qty + quantity) / (position_qty + sold_today_qty)`. Splitting a sale into smaller requests still counts against the opening position.
-- Weight after a purchase is `((position_qty + pending_buy_qty) × price + value) / portfolio_rub`. At zero portfolio value the weight is infinite, so any active position limit triggers `SHARE_MAX`.
+- Weight after a purchase is `((position_qty + pending_buy_qty) × price + value) / portfolio_usd`. At zero portfolio value the weight is infinite, so any active position limit triggers `SHARE_MAX`.
 - Limits use strict greater-than comparisons. An order exactly at a cap passes that check. Reaching the hourly approval threshold exactly does not trigger review.
 
 ## Rule order
@@ -130,13 +132,13 @@ The first match wins. Only new orders reach the asset, size, exposure, market an
 - **Closing a position.** Asset restrictions, lot sizes, available units, single-order limits and trading hours still apply. The hourly approval threshold is skipped. Daily and weekly purchase totals exclude closing orders.
 - **Flagged sessions.** A flagged order that would otherwise qualify for automatic closing needs review. This includes protective stops and cancellations. A red decision stays red.
 - **Unusual trades.** An unfamiliar ticker, a larger daily fraction sold or a new daily purchase high triggers review even within limits. The proposed owner interface would distinguish approval for this order from marking the behavior as familiar.
-- **Split orders.** With a ₽150,000 daily cap, a fourth purchase of ₽50,000 exceeds the limit. Two unapproved purchases of ₽60,000 in one hour cross a ₽100,000 review threshold on the second order.
+- **Split orders.** With a &#36;150,000 daily cap, a fourth purchase of &#36;50,000 exceeds the limit. Two unapproved purchases of &#36;60,000 in one hour cross a &#36;100,000 review threshold on the second order.
 - **Pending sales.** Units reserved for a pending sale cannot be sold again. The second sale triggers `SHORT` if it exceeds the remaining balance.
 - **Market conditions.** An empty book uses the last trade price to check hard limits, then requires review. A closed market blocks orders without queuing them overnight. The agent can still cancel its own order in a clear session.
 
 ## Proposed MCP proxy
 
-The following controls are design requirements. The repository includes standalone sandbox probes and the decision engine.
+The following controls are design requirements. The repository includes the offline engine. Separate sandbox experiments informed the proxy design.
 
 1. Pass through only explicitly listed read tools. Treat an unknown tool as an invalid trading request and reject it.
 2. Allow the agent to amend or cancel only orders it placed through the gateway. Owner orders and protective stops remain off limits.

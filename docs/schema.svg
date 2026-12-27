@@ -49,7 +49,7 @@
   <path d="M916 94 H948" fill="none" stroke="#00A328" stroke-width="4"/>
   <path d="M958 94 l-12 -8 v16 z" fill="#00A328"/>
   <rect x="960" y="58" width="220" height="72" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-  <text x="1070" y="89" text-anchor="middle" font-size="18" font-weight="700" fill="#333333">T-Invest MCP</text>
+  <text x="1070" y="89" text-anchor="middle" font-size="18" font-weight="700" fill="#333333">Broker MCP</text>
   <text x="1070" y="113" text-anchor="middle" font-size="16" fill="#333333">Sandbox execution</text>
 
   <line x1="20" y1="310" x2="1180" y2="310" stroke="#EAECEE" stroke-width="2"/>
@@ -64,8 +64,8 @@
   <path d="M366 420 l-12 -8 v16 z" fill="#79818C"/>
 
   <rect x="370" y="380" width="330" height="80" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-  <text x="535" y="414" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">T-lite-it-2.1</text>
-  <text x="535" y="440" text-anchor="middle" font-size="14" fill="#333333">Local model experiment</text>
+  <text x="535" y="414" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">Local model</text>
+  <text x="535" y="440" text-anchor="middle" font-size="14" fill="#333333">Draft policy from text</text>
 
   <path d="M700 420 H736" fill="none" stroke="#79818C" stroke-width="3"/>
   <path d="M746 420 l-12 -8 v16 z" fill="#79818C"/>

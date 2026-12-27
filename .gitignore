@@ -5,10 +5,15 @@ __pycache__/
 .env
 .DS_Store
 .playwright-mcp/
-# рабочие документы разработки, в репу не идут
+# Local development notes
 CLAUDE.md
 .claude/
 
-# сырые ответы банка из разведки
+# Raw sandbox responses
 spikes/out/
 .idea/
+
+# Local research archive and original submission
+/card/
+/hq/
+/spikes/

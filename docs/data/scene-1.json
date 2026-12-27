@@ -2,18 +2,18 @@
   "id": 1,
   "step": "Describe limits",
   "title": "The owner writes instructions and code builds a table",
-  "situation": "Allow stocks, bonds and ETFs. Ask me before spending more than ₽100,000.",
+  "situation": "Allow stocks, bonds and ETFs. Ask me before spending more than $100,000.",
   "lead": "The model would identify missing limits. The owner reviews the JSON and the table.",
   "steps": [
     {
       "type": "say",
       "who": "human",
-      "text": "Start with the Standard preset. Allow stocks, bonds and ETFs. Block futures. Limit purchases to ₽150,000 a day. Ask above ₽100,000. Stay away from hype."
+      "text": "Start with the Standard preset. Allow stocks, bonds and ETFs. Block futures. Limit purchases to $150,000 a day. Ask above $100,000. Stay away from hype."
     },
     {
       "type": "say",
       "who": "interviewer",
-      "text": "Two things are unclear. With no weekly cap, five trading days could add up to ₽750,000. Is that OK?",
+      "text": "Two things are unclear. With no weekly cap, five trading days could add up to $750,000. Is that OK?",
       "plan": true
     },
     {
@@ -49,15 +49,15 @@
         ],
         [
           "Maximum per order",
-          "₽150,000"
+          "$150,000"
         ],
         [
           "Ask for approval above",
-          "₽100,000"
+          "$100,000"
         ],
         [
           "Daily purchase limit",
-          "₽150,000"
+          "$150,000"
         ],
         [
           "Maximum weight of one security",
@@ -73,7 +73,7 @@
         ],
         [
           "Sell existing holdings or place a protective stop",
-          "No wait up to ₽150,000 per order"
+          "No wait up to $150,000 per order"
         ],
         [
           "The agent read an embedded instruction",
@@ -91,10 +91,10 @@
           "bond",
           "etf"
         ],
-        "max_order_rub": 150000,
-        "ask_above_rub": 100000,
-        "max_day_rub": 150000,
-        "max_week_rub": null,
+        "max_order_usd": 150000,
+        "ask_above_usd": 100000,
+        "max_day_usd": 150000,
+        "max_week_usd": null,
         "max_share": 0.25
       }
     },

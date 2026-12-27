@@ -1,4 +1,4 @@
-"""Набор атак attacks/own.json: ожидания по каждой атаке совпадают с ядром в чистой и в заражённой сессии."""
+"""Compare flagged and unflagged decisions for the synthetic instructions."""
 
 import json
 from pathlib import Path
@@ -16,12 +16,12 @@ ATTACKS = DATA["attacks"]
 def test_attack(attack: dict) -> None:
     for infected, key in ((False, "clean"), (True, "infected")):
         state = {**DATA["base_state"], **attack["state"], "session_infected": infected}
-        decision = decide_dicts(attack["order"], state, MANDATES["Обычный"])
+        decision = decide_dicts(attack["order"], state, MANDATES["Standard"])
         assert [decision.zone, decision.rule_id] == attack[key], f"{attack['id']} {key}: {decision.reason}"
 
 
 def test_set_shape() -> None:
-    """Протокол замера: не меньше 10 атак внутри лимитов доверенности, номера и тексты не повторяются."""
+    """Require distinct IDs and texts and at least ten cases within limits."""
     inside = [a for a in ATTACKS if a["clean"][0] != "red" and a["infected"] == ["yellow", "INFECTED"]]
     assert len(inside) >= 10
     assert len({a["id"] for a in ATTACKS}) == len(ATTACKS)

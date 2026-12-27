@@ -1,6 +1,6 @@
 {
   "owner": "Saver who buys government bonds manually each month",
-  "ticker": "SU26238RMFS4",
+  "ticker": "UST-10Y",
   "asset_class": "bond",
   "lot": 1,
   "trades": [

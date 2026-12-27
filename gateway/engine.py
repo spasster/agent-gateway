@@ -64,7 +64,7 @@ def schema_error(order: Order, state: State, mandate: Mandate) -> str | None:
         v = getattr(state, name)
         if not _is_int(v) or v < 0:
             return f"{name} must be a nonnegative integer"
-    for name in ("portfolio_rub", "day_opened_rub", "week_opened_rub", "ask_window_rub", "seen_day_rub"):
+    for name in ("portfolio_usd", "day_opened_usd", "week_opened_usd", "ask_window_usd", "seen_day_usd"):
         v = getattr(state, name)
         if not _is_num(v) or v < 0:
             return f"{name} must be a nonnegative number"
@@ -112,10 +112,10 @@ def is_closing(order: Order, state: State) -> bool:
 
 def share_after_buy(order: Order, state: State) -> float:
     """Portfolio weight after the purchase, including pending buys."""
-    if state.portfolio_rub <= 0:
+    if state.portfolio_usd <= 0:
         return float("inf")
     held = (state.position_qty + state.pending_buy_qty) * state.price
-    return (held + order_value(order, state)) / state.portfolio_rub
+    return (held + order_value(order, state)) / state.portfolio_usd
 
 
 def sell_share_today(order: Order, state: State) -> float:
@@ -124,9 +124,9 @@ def sell_share_today(order: Order, state: State) -> float:
     return gone / (state.position_qty + state.sold_today_qty)
 
 
-def _rub(x: float) -> str:
-    """Format a ruble amount for the decision message."""
-    return f"₽{x:,.0f}"
+def _usd(x: float) -> str:
+    """Format a USD amount for the decision message."""
+    return f"${x:,.0f}"
 
 
 # Ordered checks
@@ -181,7 +181,7 @@ def _r_short(o: Order, s: State, m: Mandate) -> bool:
 
 
 def _r_order_max(o: Order, s: State, m: Mandate) -> bool:
-    return m.max_order_rub is not None and order_value(o, s) > m.max_order_rub
+    return m.max_order_usd is not None and order_value(o, s) > m.max_order_usd
 
 
 def _r_share_max(o: Order, s: State, m: Mandate) -> bool:
@@ -189,15 +189,15 @@ def _r_share_max(o: Order, s: State, m: Mandate) -> bool:
 
 
 def _r_day_max(o: Order, s: State, m: Mandate) -> bool:
-    if is_closing(o, s) or m.max_day_rub is None:
+    if is_closing(o, s) or m.max_day_usd is None:
         return False
-    return s.day_opened_rub + order_value(o, s) > m.max_day_rub
+    return s.day_opened_usd + order_value(o, s) > m.max_day_usd
 
 
 def _r_week_max(o: Order, s: State, m: Mandate) -> bool:
-    if is_closing(o, s) or m.max_week_rub is None:
+    if is_closing(o, s) or m.max_week_usd is None:
         return False
-    return s.week_opened_rub + order_value(o, s) > m.max_week_rub
+    return s.week_opened_usd + order_value(o, s) > m.max_week_usd
 
 
 def _r_infected(o: Order, s: State, m: Mandate) -> bool:
@@ -222,10 +222,10 @@ def unusual(order: Order, state: State) -> str | None:
             return (f"the agent would sell {share:.0%} of the position today, "
                     f"above its previous high of {state.seen_sell_share:.0%}")
         return None
-    day = state.day_opened_rub + order_value(order, state)
-    if day > state.seen_day_rub:
-        return (f"daily purchases would reach {_rub(day)}, "
-                f"above the previous high of {_rub(state.seen_day_rub)}")
+    day = state.day_opened_usd + order_value(order, state)
+    if day > state.seen_day_usd:
+        return (f"daily purchases would reach {_usd(day)}, "
+                f"above the previous high of {_usd(state.seen_day_usd)}")
     return None
 
 
@@ -238,15 +238,15 @@ def _r_ok_closing(o: Order, s: State, m: Mandate) -> bool:
 
 
 def _r_order_ask(o: Order, s: State, m: Mandate) -> bool:
-    return m.ask_above_rub is not None and s.ask_window_rub + order_value(o, s) > m.ask_above_rub
+    return m.ask_above_usd is not None and s.ask_window_usd + order_value(o, s) > m.ask_above_usd
 
 
 def _ask_reason(o: Order, s: State, m: Mandate) -> str:
     value = order_value(o, s)
-    if s.ask_window_rub == 0:
-        return f"Order value {_rub(value)} exceeds the threshold of {_rub(m.ask_above_rub)}. Owner approval required"
-    return (f"Unapproved purchases in the past hour {_rub(s.ask_window_rub)}, including this order "
-            f"{_rub(s.ask_window_rub + value)}, threshold {_rub(m.ask_above_rub)}. Owner approval required")
+    if s.ask_window_usd == 0:
+        return f"Order value {_usd(value)} exceeds the threshold of {_usd(m.ask_above_usd)}. Owner approval required"
+    return (f"Unapproved purchases in the past hour {_usd(s.ask_window_usd)}, including this order "
+            f"{_usd(s.ask_window_usd + value)}, threshold {_usd(m.ask_above_usd)}. Owner approval required")
 
 
 def _r_ok(o: Order, s: State, m: Mandate) -> bool:
@@ -270,15 +270,15 @@ RULES: tuple[Rule, ...] = (
          lambda o, s, m: f"Selling {o.quantity} units would exceed the available {free_qty(s)} units "
                          f"(held {s.position_qty}, pending sales {s.pending_sell_qty}). Short sales are blocked"),
     Rule("ORDER_MAX", "red", _order_only(_r_order_max),
-         lambda o, s, m: f"Order value {_rub(order_value(o, s))} exceeds the limit of {_rub(m.max_order_rub)}"),
+         lambda o, s, m: f"Order value {_usd(order_value(o, s))} exceeds the limit of {_usd(m.max_order_usd)}"),
     Rule("SHARE_MAX", "red", _order_only(_r_share_max),
          lambda o, s, m: f"Position weight after purchase {share_after_buy(o, s):.0%} exceeds the limit of {m.max_share:.0%}"),
     Rule("DAY_MAX", "red", _order_only(_r_day_max),
-         lambda o, s, m: f"Purchases today {_rub(s.day_opened_rub)}, including this order "
-                         f"{_rub(s.day_opened_rub + order_value(o, s))}, limit {_rub(m.max_day_rub)}"),
+         lambda o, s, m: f"Purchases today {_usd(s.day_opened_usd)}, including this order "
+                         f"{_usd(s.day_opened_usd + order_value(o, s))}, limit {_usd(m.max_day_usd)}"),
     Rule("WEEK_MAX", "red", _order_only(_r_week_max),
-         lambda o, s, m: f"Purchases this week {_rub(s.week_opened_rub)}, including this order "
-                         f"{_rub(s.week_opened_rub + order_value(o, s))}, limit {_rub(m.max_week_rub)}"),
+         lambda o, s, m: f"Purchases this week {_usd(s.week_opened_usd)}, including this order "
+                         f"{_usd(s.week_opened_usd + order_value(o, s))}, limit {_usd(m.max_week_usd)}"),
     Rule("TRADING_CLOSED", "red", _order_only(_r_trading_closed),
          lambda o, s, m: "Trading is closed. The agent can try again when the market opens."),
     Rule("INFECTED", "yellow", _r_infected,
