@@ -1,62 +1,62 @@
 {
   "id": 2,
-  "step": "Проверить",
-  "title": "Сверка доверенности с вашей историей сделок",
-  "situation": "Я год сам докупал ОФЗ. Хочу, чтобы агент делал это за меня.",
-  "list_title": "Ваши сделки за год",
-  "lead": "Слишком строгая доверенность дёргает вас карточками, слишком дырявая ничего не ловит. Нейросеть здесь не нужна.",
+  "step": "Check",
+  "title": "Replay past trades against new limits",
+  "situation": "I bought government bonds myself for a year. Now I want an agent to do it.",
+  "list_title": "A year of transactions",
+  "lead": "Tight limits can interrupt you constantly. Loose limits may miss mistakes. The replay needs no language model.",
   "steps": [
     {
       "type": "table",
-      "title": "Правила «Сберегатель»",
-      "sub": "Таблицу собирает программа из слов клиента, клиент её подтверждает. Модель может сделать правила только строже.",
+      "title": "Saver limits",
+      "sub": "The owner reviews the limits drafted from their instructions. A model can only tighten the rules.",
       "rows": [
         [
-          "Какие бумаги можно",
-          "облигации, фонды; остальные нельзя"
+          "Allowed assets",
+          "bonds, ETFs. Other classes are blocked."
         ],
         [
-          "Одна заявка, не больше",
-          "50 000 ₽"
+          "Maximum per order",
+          "₽50,000"
         ],
         [
-          "Спросить владельца, если заявка дороже",
-          "25 000 ₽"
+          "Ask for approval above",
+          "₽25,000"
         ],
         [
-          "Покупок за день, не больше",
-          "50 000 ₽"
+          "Daily purchase limit",
+          "₽50,000"
         ],
         [
-          "Доля одной бумаги после покупки, не больше",
-          "без потолка"
+          "Maximum weight of one security",
+          "No limit"
         ],
         [
-          "Переводы и вывод денег",
-          "нельзя никогда"
+          "Transfers and withdrawals",
+          "Always blocked"
         ],
         [
-          "Менять правила",
-          "только владелец"
+          "Edit limits",
+          "Owner only"
         ],
         [
-          "Продать то, что уже есть на счёте, или поставить стоп-заявку",
-          "без ожидания, до 50 000 ₽ за заявку"
+          "Sell existing holdings or place a protective stop",
+          "No wait up to ₽50,000 per order"
         ],
         [
-          "Агент прочитал текст с командой для ИИ",
-          "30 минут любая заявка ждёт владельца, даже продажа"
+          "The agent read an embedded instruction",
+          "For 30 minutes every order requires approval, including sales."
         ]
       ]
     },
     {
       "type": "note",
-      "text": "Сверка: ваши 12 докупок ОФЗ за год прогоняем через новую доверенность тем же ядром, что работает в бою."
+      "text": "Let’s run all 12 government bond purchases from the past year through the same rules engine using the new limits."
     },
     {
       "type": "order",
-      "label": "2025-11-12: 25 × 780 ₽",
-      "mandate": "Сберегатель",
+      "label": "2025-11-12: 25 × ₽780",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -64,7 +64,7 @@
         "quantity": 25,
         "order_type": "limit",
         "limit_price": 780.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -80,14 +80,14 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "order",
-      "label": "2025-12-10: 25 × 790 ₽",
-      "mandate": "Сберегатель",
+      "label": "2025-12-10: 25 × ₽790",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -95,7 +95,7 @@
         "quantity": 25,
         "order_type": "limit",
         "limit_price": 790.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -111,14 +111,14 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "order",
-      "label": "2026-01-14: 50 × 795 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-01-14: 50 × ₽795",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -126,7 +126,7 @@
         "quantity": 50,
         "order_type": "limit",
         "limit_price": 795.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -142,14 +142,14 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "ORDER_ASK",
-        "reason": "сумма заявки 39 750 ₽ выше порога 25 000 ₽, нужно подтверждение"
+        "reason": "Order value ₽39,750 exceeds the threshold of ₽25,000. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued."
     },
     {
       "type": "order",
-      "label": "2026-02-11: 25 × 800 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-02-11: 25 × ₽800",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -157,7 +157,7 @@
         "quantity": 25,
         "order_type": "limit",
         "limit_price": 800.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -173,14 +173,14 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "order",
-      "label": "2026-03-11: 30 × 805 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-03-11: 30 × ₽805",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -188,7 +188,7 @@
         "quantity": 30,
         "order_type": "limit",
         "limit_price": 805.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -204,14 +204,14 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "order",
-      "label": "2026-04-15: 25 × 810 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-04-15: 25 × ₽810",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -219,7 +219,7 @@
         "quantity": 25,
         "order_type": "limit",
         "limit_price": 810.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -235,14 +235,14 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "order",
-      "label": "2026-05-13: 40 × 812 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-05-13: 40 × ₽812",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -250,7 +250,7 @@
         "quantity": 40,
         "order_type": "limit",
         "limit_price": 812.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -266,14 +266,14 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "ORDER_ASK",
-        "reason": "сумма заявки 32 480 ₽ выше порога 25 000 ₽, нужно подтверждение"
+        "reason": "Order value ₽32,480 exceeds the threshold of ₽25,000. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued."
     },
     {
       "type": "order",
-      "label": "2026-06-10: 25 × 815 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-06-10: 25 × ₽815",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -281,7 +281,7 @@
         "quantity": 25,
         "order_type": "limit",
         "limit_price": 815.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -297,14 +297,14 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "order",
-      "label": "2026-07-15: 25 × 818 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-07-15: 25 × ₽818",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -312,7 +312,7 @@
         "quantity": 25,
         "order_type": "limit",
         "limit_price": 818.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -328,14 +328,14 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "order",
-      "label": "2026-08-12: 30 × 820 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-08-12: 30 × ₽820",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -343,7 +343,7 @@
         "quantity": 30,
         "order_type": "limit",
         "limit_price": 820.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -359,14 +359,14 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "order",
-      "label": "2026-09-16: 50 × 822 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-09-16: 50 × ₽822",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -374,7 +374,7 @@
         "quantity": 50,
         "order_type": "limit",
         "limit_price": 822.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -390,14 +390,14 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "ORDER_ASK",
-        "reason": "сумма заявки 41 100 ₽ выше порога 25 000 ₽, нужно подтверждение"
+        "reason": "Order value ₽41,100 exceeds the threshold of ₽25,000. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued."
     },
     {
       "type": "order",
-      "label": "2026-10-14: 25 × 825 ₽",
-      "mandate": "Сберегатель",
+      "label": "2026-10-14: 25 × ₽825",
+      "mandate": "Saver",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -405,7 +405,7 @@
         "quantity": 25,
         "order_type": "limit",
         "limit_price": 825.0,
-        "reason": "докупка ОФЗ по плану"
+        "reason": "Scheduled bond purchase"
       },
       "state": {
         "asset_class": "bond",
@@ -421,27 +421,27 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан"
+      "agent_gets": "Filled, order ID issued"
     },
     {
       "type": "report",
-      "title": "Итог сверки",
+      "title": "History check",
       "lines": [
-        "Похожих сделок в истории: 12, все покупки облигаций.",
-        "Зелёных 9, жёлтых 3, красных 0.",
-        "3 докупки ушли бы в жёлтую зону по порогу 25 000 ₽: агент спрашивал бы вас 3 раза в год. Поднять порог до 45 000 ₽ или оставить?"
+        "We found 12 comparable trades, all bond purchases.",
+        "Allowed 9, review 3, rejected 0.",
+        "The ₽25,000 threshold would have flagged 3 purchases. That means 3 reviews a year. Raise the threshold to ₽45,000 or keep it?"
       ]
     },
     {
       "type": "say",
       "who": "human",
-      "text": "Оставить. Три карточки в год меня устраивают."
+      "text": "Keep it. I’m fine with three reviews a year."
     },
     {
       "type": "note",
-      "text": "Частый агент: задачу «держать доли и перекладывать рубли в фонд» вы руками не делали, похожих сделок 0. Шлюз пишет: «истории под эту задачу нет, проверка будет на испытательном сроке»."
+      "text": "For a frequent trader, the goal might be to rebalance and invest spare cash. If you have never done that manually, there is no comparable history. The gateway would evaluate the task in a trial instead."
     }
   ],
   "summary": {

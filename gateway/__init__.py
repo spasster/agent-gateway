@@ -1,1 +1,1 @@
-"""Agent Gateway: ядро правил для заявок ИИ-агента по доверенности."""
+"""Agent Gateway checks proposed orders against the owner’s limits."""

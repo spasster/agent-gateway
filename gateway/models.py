@@ -1,9 +1,5 @@
-"""Модели данных ядра: вызов агента, состояние счёта, доверенность, решение.
-
-Разбор из словаря (JSON) ничего не приводит к типам и не подставляет значений
-по умолчанию для обязательных полей: что пришло, то и лежит в объекте. Типы,
-перечни и диапазоны проверяет правило SCHEMA в ядре, и любой кривой вход даёт
-красную зону. Поля и их смысл описаны словами в docs/rules.md.
+"""Request, account state, owner limits and decision. Preserve input types for
+validation by the SCHEMA rule. See docs/rules.md for field definitions.
 """
 
 from __future__ import annotations
@@ -19,10 +15,10 @@ Zone = Literal["green", "yellow", "red"]
 
 
 class _Missing:
-    """Метка «ключа в доверенности нет». От null отличается: null значит «лимита нет»."""
+    """Missing mandate key. An explicit null means no limit."""
 
     def __repr__(self) -> str:
-        return "нет поля"
+        return "missing"
 
 
 MISSING: Any = _Missing()
@@ -31,7 +27,7 @@ MANDATE_KEYS = ("allowed_classes", "max_order_rub", "ask_above_rub", "max_day_ru
 
 @dataclass(frozen=True)
 class Order:
-    """Вызов агента. Для transfer, mandate и cancel торговые поля не нужны."""
+    """Agent request. Transfer, mandate and cancel need no trading fields."""
 
     kind: Any = None
     ticker: Any = None
@@ -61,7 +57,7 @@ class Order:
 
 @dataclass(frozen=True)
 class State:
-    """Что шлюз знает сам: справочник, стакан, счёт, память сессии."""
+    """Data from the broker, the account and session history."""
 
     asset_class: Any = None
     lot: Any = None
@@ -92,7 +88,7 @@ class State:
 
 @dataclass(frozen=True)
 class Mandate:
-    """Доверенность. Лимит None означает «лимита нет», пропавший ключ это ошибка схемы."""
+    """Owner policy. A null limit is unlimited, a missing field is invalid."""
 
     name: Any = ""
     allowed_classes: Any = MISSING
@@ -124,7 +120,7 @@ class Mandate:
 
 @dataclass(frozen=True)
 class Decision:
-    """Решение ядра: зона, сработавшее правило, причина по-русски."""
+    """Outcome, matching rule and explanation."""
 
     zone: Zone
     rule_id: str

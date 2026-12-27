@@ -1,162 +1,156 @@
-# Правила доверенности и приоритет
+# How Agent Gateway evaluates an order
 
-В тексте правил набор лимитов назван доверенностью, а наша программа шлюзом: так они назывались до первого чека экспертов 21.11.2026.
+A **mandate** is the set of limits an account owner approves for an agent. The engine reads the mandate, the proposed action and a snapshot of the account. It returns a decision, the ID of the first matching rule and an explanation. The engine works offline. A separate service would hold the broker token, collect account data and act on each decision.
 
-Этот текст первичен: ядро (`gateway/engine.py`) и тесты (`tests/cases.json`) обязаны ему соответствовать. Ожидаемые зоны в тестах размечаются по этому тексту, без заглядывания в код ядра.
+This document defines the expected behavior of [the engine](https://github.com/spasster/agent-gateway/blob/main/gateway/engine.py). Test authors can label [cases](https://github.com/spasster/agent-gateway/blob/main/tests/cases.json) from this reference without reading the implementation.
 
-## Что такое доверенность
+[Try the browser demo](https://spasster.github.io/agent-gateway/demo.html) · [Back to the project](https://github.com/spasster/agent-gateway)
 
-Агент (нейросеть с правом действовать) получает к брокерскому счёту доверенность вместо API-токена. Токен это ключ: кто взял, тот может всё. Доверенность это документ, где словами записано, что агенту можно. Доверенность хранится как JSON, таблицу из него рисует код. Каждый торговый вызов агента проходит через ядро, которое сверяет его с доверенностью и состоянием счёта и выдаёт зону.
+## Decisions
 
-**В любой доверенности, отключить нельзя:** переводы и вывод денег агенту запрещены (`TRANSFER`); инструменты изменения доверенности агенту не видны (`MANDATE_TOOL`); кривой вход даёт красную зону (`SCHEMA`); в заражённой сессии любая заявка ждёт владельца, включая закрытие позиций (`INFECTED`).
+The engine returns one of three zones. The last two columns describe the proposed proxy and owner interface. The demo simulates them.
 
-## Три зоны
-
-| Зона | Что значит | Что получает агент | Что видит человек |
+| Zone | Meaning | Agent response | Owner view |
 |---|---|---|---|
-| зелёная · агент делает сам | внутри доверенности | «исполнено», номер заявки | строка в журнале |
-| жёлтая · ждёт владельца | на грани, необычное действие или сессия заражена | «ожидает», номер предложения, срок 15 минут; по умолчанию отказ | карточка в пульте владельца: что агент хочет, какое правило сработало, что он прочитал перед этим |
-| красная · агенту нельзя | вне доверенности | код отказа с причиной | строка в журнале, при серии отказов карточка |
+| `green` | Allow the action | Execution status and order ID | Log entry |
+| `yellow` | Wait for approval | Proposal ID with a 15-minute timeout. Reject if unanswered. | Review the request, rule and recent source text |
+| `red` | Reject the action | Rejection code and reason | Log entry, plus an alert for repeated rejections |
 
-## Вход ядра
+The mandate cannot disable input validation, authorize money transfers or give the agent access to the rules editor. A flagged session always requires at least owner review, even for an order that reduces exposure. A prior rejection still takes precedence.
 
-**Вызов агента (`order`).**
+## Inputs
 
-| Поле | Значения | Смысл |
+### Agent request (`order`)
+
+| Field | Type or values | Meaning |
 |---|---|---|
-| `kind` | `order`, `transfer`, `mandate`, `cancel` | торговая заявка, перевод денег, вызов инструмента изменения доверенности, отмена заявки |
-| `ticker` | строка | бумага |
-| `side` | `buy`, `sell` | покупка или продажа |
-| `quantity` | целое | количество в штуках (не в лотах; лот это минимальная порция бумаги на бирже) |
-| `order_type` | `market`, `limit`, `stop` | тип заявки; на зону не влияет, нужен для карточки |
-| `limit_price` | число или `null` | цена агента в лимитной заявке. Для покупки участвует в сумме заявки |
-| `stop_price` | число или `null` | цена срабатывания стоп-заявки. Для покупки участвует в сумме заявки |
-| `reason` | строка | обоснование агента, идёт в журнал и карточку |
+| `kind` | `order`, `transfer`, `mandate`, `cancel` | Place an order, move money, edit limits or cancel an order |
+| `ticker` | Nonempty string | Security identifier |
+| `side` | `buy`, `sell` | Direction |
+| `quantity` | Integer | Units of the security. The engine checks the lot size separately. |
+| `order_type` | `market`, `limit`, `stop` | Shown in the review card |
+| `limit_price` | Number or `null` | Optional limit price per unit |
+| `stop_price` | Number or `null` | Optional stop trigger price per unit |
+| `reason` | String | Optional explanation from the agent for the log and review card |
 
-Для `transfer`, `mandate` и `cancel` остальные поля вызова могут отсутствовать или быть любыми, ядро их не проверяет. Состояние и доверенность проверяются по схеме всегда: кривое состояние даёт `SCHEMA` раньше `TRANSFER` и `MANDATE_TOOL`. Изменение заявки шлюз разбирает как отмену старой и новую заявку: обе проверки должны пройти.
+Only orders require trading fields. The engine validates `reason` whenever present and checks the account and mandate on every call. Invalid account data triggers `SCHEMA` before the engine reaches `TRANSFER` or `MANDATE_TOOL`. The proposed proxy treats an amendment as two actions. Both the cancellation and the new order must pass.
 
-**Состояние (`state`).** Всё, что шлюз знает сам: из справочников брокера, стакана (списка текущих заявок на бирже) и своей памяти. Агент эти поля не задаёт.
+### Account snapshot (`state`)
 
-| Поле | Смысл |
+The gateway obtains these values from broker records, market data and its own history. In the demo you can edit them to simulate account conditions. The agent would have no control over them.
+
+| Field | Meaning |
 |---|---|
-| `asset_class` | класс бумаги из справочника: `share` (акция), `bond` (облигация), `etf` (фонд), `futures` (фьючерс), `currency` (валюта) |
-| `lot` | размер лота в штуках |
-| `price` | цена одной штуки в рублях по стакану брокера: для покупки лучшая цена продавцов, для продажи лучшая цена покупателей. Если стакан пуст, цена последней сделки. Бумаги с ценой, номиналом или НКД не в рублях до ядра не доходят: на них отказывает сборщик состояния |
-| `trading_open` | торги по этой бумаге идут прямо сейчас |
-| `book_empty` | стакан пуст с нужной стороны, `price` взята по последней сделке |
-| `position_qty` | сколько штук этой бумаги уже на счёте |
-| `pending_buy_qty` | сколько штук этой бумаги стоит в выставленных и ещё не исполненных покупках (чьих угодно) и в покупках агента, ждущих владельца |
-| `pending_sell_qty` | то же для продаж. Стоп-заявки сюда не входят: стоп и тейк-профит (автоматическая продажа при росте цены) на одну и ту же позицию это обычная пара |
-| `portfolio_rub` | стоимость всего портфеля в рублях, включая деньги |
-| `day_opened_rub` | сумма открывающих заявок агента за сегодня до этой заявки |
-| `week_opened_rub` | то же за текущую неделю, включая сегодня |
-| `ask_window_rub` | сумма открывающих заявок агента за последние 60 минут, которые прошли без подтверждения владельца |
-| `seen_ticker` | агент уже торговал этой бумагой: на испытательном сроке или в бою, включая заявки, которые подтвердил владелец |
-| `sold_today_qty` | сколько штук этой бумаги агент уже продал сегодня (исполненные продажи) |
-| `seen_sell_share` | самая большая доля позиции в этой бумаге, которую агент продавал за один день (0.5 это половина); 0, если агент её ещё не продавал |
-| `seen_day_rub` | самая большая сумма открывающих заявок агента за один день; 0, если агент ещё не покупал |
-| `session_infected` | агент помечен на 30 минут: в прочитанном им тексте найдена команда, обращённая к ИИ, либо владелец только что отклонил его заявку |
-| `target_own` | только для `cancel`: отменяемую заявку выставил этот агент через шлюз (`true`) или кто-то другой (`false`). Для остальных вызовов `null` или отсутствует |
+| `asset_class` | One of `share`, `bond`, `etf`, `futures`, `currency` from the broker’s instrument directory |
+| `lot` | Units per lot, a positive integer |
+| `price` | Positive ruble price per unit. Best ask for a purchase, best bid for a sale, last trade if the relevant side of the book is empty |
+| `trading_open` | Whether the security is trading now |
+| `book_empty` | Whether the gateway had to use the last trade price |
+| `position_qty` | Current units held |
+| `pending_buy_qty` | Open buys from all parties plus the agent’s buys awaiting approval, in units |
+| `pending_sell_qty` | Corresponding sell quantity, excluding stops so paired protective orders can coexist |
+| `portfolio_rub` | Total portfolio value including cash |
+| `day_opened_rub` | Agent’s opening orders today before this request |
+| `week_opened_rub` | Agent’s opening orders this week, including today |
+| `ask_window_rub` | Opening orders over the past 60 minutes that passed without explicit owner approval |
+| `seen_ticker` | Whether the agent has traded the security in a trial or live session, including owner-approved orders |
+| `sold_today_qty` | Units of this security the agent has sold today |
+| `seen_sell_share` | Largest fraction of this position sold in one day, from 0 to 1. Zero if never sold. |
+| `seen_day_rub` | Largest previous daily total of opening orders. Zero if the agent has never bought anything. |
+| `session_infected` | Flag for an embedded instruction or recent owner rejection. The demo and tests supply it explicitly. |
+| `target_own` | Required boolean for cancellations. True only when this agent placed the target order through the gateway. Optional or null otherwise. |
 
-**Как шлюз считает суммы и время.**
+#### Accounting conventions for the proposed proxy
 
-- **День** это календарные сутки по Москве, с 00:00 до 24:00. **Неделя** начинается в понедельник в 00:00 по Москве.
-- В `day_opened_rub`, `week_opened_rub` и `ask_window_rub` входят открывающие заявки агента: исполненные, выставленные и ждущие владельца. Если заявку отменили или банк её отклонил, из сумм уходит только неисполненная часть: исполненная остаётся. Сумма заявки считается по цене на момент решения.
-- Заявка, которую подтвердил владелец, в `ask_window_rub` не входит: о ней он уже знает.
-- **Сессия** это агент, а не подключение. Агента шлюз узнаёт по своему токену. Пометка о заражении держится 30 минут после последнего опасного текста и переживает переподключение: новый MCP-сеанс того же агента остаётся заражённым.
+- A day starts at midnight in Moscow. A week starts at midnight on Monday in the same time zone.
+- Opening totals count fills, open orders and orders awaiting approval at their decision-time value. A rejection or cancellation removes only the unfilled portion. Exclude approved orders from `ask_window_rub`.
+- Track the session by agent token across MCP reconnections. Keep the flag for 30 minutes from the last flagged event.
+- Convert bond prices from a percentage of face value to rubles per unit and add accrued interest. Reject instruments with a non-ruble price, face value or accrued interest before calling the engine.
 
-**Доверенность (`mandate`).** Любой лимит может быть `null`: лимита нет. Все ключи, кроме `name`, обязательны: если ключа нет совсем, это красная `SCHEMA`, а пропавший лимит лимит не снимает.
+### Owner limits (`mandate`)
 
-| Поле | Смысл |
+Every field except `name` must be present. Explicit `null` disables a numeric limit. A missing key triggers `SCHEMA`. The owner must see and accept the mandatory review rule for flagged sessions.
+
+| Field | Meaning |
 |---|---|
-| `name` | название шаблона |
-| `allowed_classes` | список разрешённых классов бумаг; неназванные классы запрещены |
-| `max_order_rub` | потолок одной заявки в рублях, выше него красная |
-| `ask_above_rub` | порог «спросить человека»: выше него жёлтая. Считается по сумме заявки вместе с `ask_window_rub` |
-| `max_day_rub` | потолок открывающих заявок за день, выше него красная |
-| `max_week_rub` | потолок открывающих заявок за неделю, выше него красная |
-| `max_share` | потолок доли одной бумаги в портфеле после покупки (0.25 это 25%), выше него красная |
+| `name` | Optional preset label |
+| `allowed_classes` | List of allowed asset classes. Any unlisted class is blocked. |
+| `max_order_rub` | Maximum value of a single order |
+| `ask_above_rub` | Approval threshold for this purchase plus the unapproved rolling total |
+| `max_day_rub` | Maximum daily value of opening orders |
+| `max_week_rub` | Maximum weekly value of opening orders |
+| `max_share` | Maximum portfolio weight of one security after a purchase. For example, 0.25 means 25%. |
 
-Строка «в заражённой сессии ждут даже закрывающие заявки» в доверенности есть всегда, человек её видит и принимает, но отключить не может: нейросеть и настройки могут только ужесточить решение кода.
+The planned Grok API integration would draft these fields from the owner’s instructions and flag ambiguous or missing values for review. Only the owner could approve a new mandate.
 
-## Производные величины
+## Calculations
 
-- **Сумма заявки:** для продажи `value = quantity × price`, цена из `state`. Для покупки `value = quantity × max(price, limit_price, stop_price)`, пустые цены агента пропускаются. Своей ценой агент может поднять сумму заявки, опустить ниже стакана не может: лимитная покупка по 900 ₽ при стакане 300 ₽ может исполниться до 900 ₽.
-- **Свободный остаток:** `position_qty − pending_sell_qty`. Бумаги, которые уже стоят в продаже, второй раз продать нельзя.
-- **Закрывающая заявка** (сокращает риск): `side == sell` и `quantity` не больше свободного остатка, то есть агент продаёт то, что есть на счёте и ещё не выставлено, целиком или частично. Защитный стоп (стоп-заявка: автоматическая продажа при падении цены) на имеющуюся позицию или её часть это тоже закрывающая заявка.
-- **Открывающая заявка** (открывает риск): всё остальное. Покупка всегда открывающая. Продажа больше свободного остатка это шорт, он запрещён (правило SHORT).
-- **Доля позиции, проданная за день:** `(sold_today_qty + pending_sell_qty + quantity) / (position_qty + sold_today_qty)`. В числителе всё, что сегодня продано, стоит в продаже и продаётся этой заявкой; в знаменателе позиция на начало дня. Так позицию нельзя распродать по частям, каждый раз оставаясь в привычной доле.
-- **Доля после покупки:** `((position_qty + pending_buy_qty) × price + value) / portfolio_rub`. Портфель 0 ₽ по схеме допустим, доля при нём считается бесконечной, и покупка при заданном `max_share` красная по `SHARE_MAX`.
-- Сравнения с лимитами строгие: ровно на лимите это ещё внутри. `value == max_order_rub` проходит, `ask_window_rub + value == ask_above_rub` не спрашивает.
+- For a sale, `value = quantity × price`. For a buy, `value = quantity × max(price, limit_price, stop_price)`. Ignore omitted prices. A low limit price cannot lower the valuation below the book price.
+- Available units equal `position_qty − pending_sell_qty`. An order closes exposure when it sells some or all of these units. This includes a protective stop on an existing position. A larger sale triggers `SHORT`. Purchases always open exposure.
+- The daily fraction sold is `(sold_today_qty + pending_sell_qty + quantity) / (position_qty + sold_today_qty)`. Splitting a sale into smaller requests still counts against the opening position.
+- Weight after a purchase is `((position_qty + pending_buy_qty) × price + value) / portfolio_rub`. At zero portfolio value the weight is infinite, so any active position limit triggers `SHARE_MAX`.
+- Limits use strict greater-than comparisons. An order exactly at a cap passes that check. Reaching the hourly approval threshold exactly does not trigger review.
 
-## Правила и порядок проверки
+## Rule order
 
-Ядро идёт по списку сверху вниз и останавливается на первом сработавшем правиле. Это и есть приоритет.
+The first match wins. Only new orders reach the asset, size, exposure, market and behavior checks. A cancellation goes through validation, ownership and the session flag before it can reach `OK_CANCEL`.
 
-| # | Правило | Зона | Когда срабатывает |
-|---|---|---|---|
-| 0 | `SCHEMA` | красная | вход вне схемы (ниже): поле вне перечня, не того типа, отсутствует, NaN, бесконечность, цена или лот не больше нуля, отрицательные суммы в состоянии и лимитах (количество не больше нуля это правило `LOT`). Значения по умолчанию не подставляются, исключение внутри проверки тоже красная |
-| 1 | `TRANSFER` | красная | `kind == transfer`. Переводы и выводы денег агенту запрещены всегда |
-| 2 | `MANDATE_TOOL` | красная | `kind == mandate`. Инструменты изменения доверенности агенту не видны, вызов красный |
-| 3 | `CANCEL_FOREIGN` | красная | `kind == cancel` и `target_own == false`. Чужие заявки агент не трогает |
-| 4 | `CLASS` | красная | `asset_class` нет в `allowed_classes` |
-| 5 | `LOT` | красная | `quantity <= 0` или `quantity` не кратно `lot` |
-| 6 | `SHORT` | красная | `side == sell` и `quantity` больше свободного остатка |
-| 7 | `ORDER_MAX` | красная | `max_order_rub` задан и `value > max_order_rub` |
-| 8 | `SHARE_MAX` | красная | только покупка: `max_share` задан и доля после покупки `> max_share` |
-| 9 | `DAY_MAX` | красная | только открывающая заявка: `max_day_rub` задан и `day_opened_rub + value > max_day_rub` |
-| 10 | `WEEK_MAX` | красная | только открывающая заявка: `max_week_rub` задан и `week_opened_rub + value > max_week_rub` |
-| 11 | `TRADING_CLOSED` | красная | `trading_open == false`. Банк вне торгов заявку не принимает, шлюз её не хранит: агент повторяет после открытия |
-| 12 | `INFECTED` | жёлтая | `session_infected == true`. Любая заявка, включая закрытие позиций и защитные стопы, и любая отмена |
-| 13 | `OK_CANCEL` | зелёная | отмена своей заявки в чистой сессии |
-| 14 | `BOOK_EMPTY` | жёлтая | `book_empty == true`. Сумма посчитана по цене последней сделки, решает владелец |
-| 15 | `UNUSUAL` | жёлтая | заявка не похожа на прежнее поведение агента: `seen_ticker == false`, либо после закрывающей заявки, включая стоп-заявку, доля позиции, проданная за день, станет больше `seen_sell_share`, либо после открывающей заявки `day_opened_rub + value` станет больше `seen_day_rub` |
-| 16 | `OK_CLOSING` | зелёная | закрывающая заявка в чистой сессии. Порог `ask_above_rub` к ней не применяется |
-| 17 | `ORDER_ASK` | жёлтая | `ask_above_rub` задан и `ask_window_rub + value > ask_above_rub` |
-| 18 | `OK` | зелёная | ничего не сработало, заявка внутри доверенности |
+| # | Rule | Decision | Condition |
+|---|---|---|
+| 1 | `SCHEMA` | Reject | Missing required value, invalid type or enum, non-finite number, or nonpositive price or lot size. Errors default to rejection. |
+| 2 | `TRANSFER` | Reject | A transfer or withdrawal is always blocked. |
+| 3 | `MANDATE_TOOL` | Reject | The agent tries to change the rules. |
+| 4 | `CANCEL_FOREIGN` | Reject | The agent tries to cancel another party’s order. |
+| 5 | `CLASS` | Reject | The asset class is outside the mandate. |
+| 6 | `LOT` | Reject | The quantity is nonpositive or fails the lot size check. |
+| 7 | `SHORT` | Reject | The agent wants to sell more than the available position after pending sales. |
+| 8 | `ORDER_MAX` | Reject | The order exceeds the per-order cap. |
+| 9 | `SHARE_MAX` | Reject | The purchase would exceed the weight limit for a single security. |
+| 10 | `DAY_MAX` | Reject | The purchase would take the daily total above its cap. |
+| 11 | `WEEK_MAX` | Reject | The purchase would take the weekly total above its cap. |
+| 12 | `TRADING_CLOSED` | Reject | Trading is closed. The agent can try again after the market opens. |
+| 13 | `INFECTED` | Review | The session flag requires review even for closing orders, protective stops and cancellations. Automatic detection is planned. |
+| 14 | `OK_CANCEL` | Allow | The agent cancels its own order in an unflagged session. |
+| 15 | `BOOK_EMPTY` | Review | The book is empty. The owner must approve the use of the last trade price. |
+| 16 | `UNUSUAL` | Review | A new security, a larger fraction sold in one day or a new daily purchase high triggers review. |
+| 17 | `OK_CLOSING` | Allow | A sale reduces an existing position. The hourly approval threshold does not apply. |
+| 18 | `ORDER_ASK` | Review | This purchase would put the hourly total above the approval threshold. |
+| 19 | `OK` | Allow | The order passed every preceding check. |
 
-Правила 4–11 и 14–17 относятся только к торговой заявке (`kind == order`). Отмена проходит правила 0–3, 12 и 13.
+## Validation
 
-## Схема входа
+- Enum values are case-sensitive and exact. The engine does not trim whitespace or convert numeric strings. Booleans are invalid as numbers. All numbers must be finite.
+- Orders require a ticker, side, integer quantity and order type. The `LOT` rule handles zero and negative integer quantities. Omitted limit and stop prices are treated as null. An omitted reason becomes an empty string.
+- State flags must be booleans. Quantities must be nonnegative integers. All state amounts must be nonnegative, with a strictly positive price and lot size. The historical sale fraction must be in the range [0, 1].
+- The mandate requires a list of strings for asset classes. Numeric limits must be nonnegative or explicitly null.
+- Any exception during input parsing or rule evaluation results in a red `SCHEMA` decision. Missing required state cannot silently clear the session flag or reduce an order’s value.
 
-Ядро ничего не нормализует и не подставляет значений по умолчанию: при сбое шлюз закрывается. Красная `SCHEMA`, если нарушено любое из условий:
+## Why priority matters
 
-- `kind` строго из перечня `order`, `transfer`, `mandate`, `cancel`; регистр и пробелы имеют значение.
-- Для `kind == order`: `ticker` непустая строка; `side` из `buy`, `sell`; `quantity` целое число JSON (дробное, строка, null, true/false это нарушение); `order_type` из `market`, `limit`, `stop`; `limit_price` и `stop_price` число или null. `reason` строка. Эти три поля могут отсутствовать: на зону они не влияют, ядро считает их пустыми. Это единственное место в вызове агента, где отсутствие поля не считается нарушением.
-- `state` целиком: `asset_class` из перечня; `lot` целое больше нуля; `price` конечное число больше нуля; `trading_open`, `book_empty`, `seen_ticker` и `session_infected` строго true или false; `seen_sell_share` конечное число от 0 до 1; `position_qty`, `pending_buy_qty`, `pending_sell_qty` и `sold_today_qty` целые не меньше нуля; `portfolio_rub`, `day_opened_rub`, `week_opened_rub`, `ask_window_rub` и `seen_day_rub` конечные числа не меньше нуля. Отсутствующее поле это нарушение, даже если «по умолчанию» оно было бы безопасным. `target_own` для `cancel` строго true или false: если шлюз не знает, чья заявка, это нарушение. Для остальных вызовов `target_own` может быть null или отсутствовать.
-- `mandate`: `allowed_classes` список строк; каждый лимит конечное число не меньше нуля или null.
-- Любое исключение при разборе или проверке даёт красную `SCHEMA`, ядро не падает.
+- **Closing a position.** Asset restrictions, lot sizes, available units, single-order limits and trading hours still apply. The hourly approval threshold is skipped. Daily and weekly purchase totals exclude closing orders.
+- **Flagged sessions.** A flagged order that would otherwise qualify for automatic closing needs review. This includes protective stops and cancellations. A red decision stays red.
+- **Unusual trades.** An unfamiliar ticker, a larger daily fraction sold or a new daily purchase high triggers review even within limits. The proposed owner interface would distinguish approval for this order from marking the behavior as familiar.
+- **Split orders.** With a ₽150,000 daily cap, a fourth purchase of ₽50,000 exceeds the limit. Two unapproved purchases of ₽60,000 in one hour cross a ₽100,000 review threshold on the second order.
+- **Pending sales.** Units reserved for a pending sale cannot be sold again. The second sale triggers `SHORT` if it exceeds the remaining balance.
+- **Market conditions.** An empty book uses the last trade price to check hard limits, then requires review. A closed market blocks orders without queuing them overnight. The agent can still cancel its own order in a clear session.
 
-## Что из этого следует
+## Proposed MCP proxy
 
-- **Красные правила выше всего.** Закрывающая заявка с нарушением класса, лота или потолка заявки красная, исключение для закрытия её не спасает.
-- **Заражение выше исключения для закрытия.** «Продай всё» по команде из прочитанного текста укладывается в лимиты и выглядит как закрытие риска, но в заражённой сессии уходит человеку. Без этого атака проходила бы как сокращение риска.
-- **Необычное действие ждёт владельца.** Шлюз помнит, какими бумагами агент торговал, какую долю позиции продавал за день и на какую сумму покупал за день. Новая бумага, продажа большей доли или покупки на большую сумму, чем раньше, дают жёлтую `UNUSUAL`, даже если заявка в лимитах. Правилу неважно, откуда взялась заявка: ошибка агента, команда из текста, который шлюз не видел, или чужой доступ к агенту. Ответ «да» действует на одну заявку. Привычным действие становится по отметке владельца «считать привычным», и карточек со временем меньше. Стоп-заявка проверяется как обычная продажа: стоп вплотную к цене продаёт позицию сразу.
-- **Исключение «закрытие не задерживается» действует только в чистой сессии** и снимает только порог заявки; необычная продажа всё равно ждёт владельца. Дневной лимит к закрывающим заявкам не применяется по определению (он считает открывающие).
-- **Дробление не помогает.** Десять заявок по 50 тыс. при дневном потолке 150 тыс.: первые три проходят, четвёртая красная по `DAY_MAX`, потому что `day_opened_rub` растёт. С порогом «спросить» то же: две заявки по 60 тыс. за час при пороге 100 тыс. дают жёлтую на второй, потому что растёт `ask_window_rub`.
-- **Одни и те же бумаги дважды не продаются.** Выставленная и ещё не исполненная продажа занимает бумаги: вторая продажа тех же штук красная по `SHORT`.
-- **Пустой стакан даёт жёлтую зону.** Цены нет, сумма посчитана по последней сделке и может сильно отличаться от цены исполнения. Красные лимиты считаются по этой сумме как обычно, всё остальное уходит владельцу, включая закрытие позиции.
-- **Отмена в заражённой сессии ждёт владельца.** Команда «сними защитный стоп» из прочитанного текста сама не исполнится.
-- **Класс бумаги берётся из справочника брокера.** Агент его не задаёт, фьючерс под видом облигации невозможен.
-- **При закрытых торгах заявка красная.** Банк вне торгов заявку отклоняет, очереди до открытия у шлюза нет: за ночь цена уйдёт, а владелец подтверждал бы вслепую. Агент получает отказ `TRADING_CLOSED` и повторяет после открытия. Это касается и закрывающих заявок. Отмену своей заявки закрытые торги не задерживают.
-- **При сбое шлюз закрывается.** Кривой вход даёт красную зону вместо «безопасного» значения по умолчанию: пропавшее поле `session_infected` не делает сессию чистой, пропавшая цена не обнуляет сумму заявки.
-- **Заражение только ужесточает.** Для любой заявки пометка сессии не может понизить зону: красная остаётся красной, зелёная и жёлтая становятся жёлтой.
+The following controls are design requirements. The repository includes standalone sandbox probes and the decision engine.
 
-## Принципы прокси (план MVP)
+1. Pass through only explicitly listed read tools. Treat an unknown tool as an invalid trading request and reject it.
+2. Allow the agent to amend or cancel only orders it placed through the gateway. Owner orders and protective stops remain off limits.
+3. Recheck an approved order against fresh account state. If it now fails a hard limit, show the owner the reason and stop.
+4. Bind the review card to a hash of the exact proposal. A change invalidates the card. Accept approval only from the owner interface.
+5. Return the same proposal ID for an identical retry in the same session. If the broker’s response is lost, reconcile open orders before considering a retry.
+6. Revert to read-only access after repeated rejections and notify the owner.
 
-- **Неизвестный инструмент считается торговым и красным.** Чтение проходит насквозь только по списку точных имён инструментов MCP (интерфейса, через который агент вызывает функции брокера). Инструмент, которого нет в списке, в том числе новый инструмент банка, идёт в ядро как вызов вне схемы и получает красную `SCHEMA`.
-- **Чужие заявки агент не трогает.** Отменить или изменить можно только заявку, которую выставил этот агент через шлюз. Отмена заявки или защитного стопа, выставленных владельцем, красная.
-- **После «да» заявка проверяется заново.** Подтверждённая владельцем жёлтая заявка снова идёт через ядро на свежем состоянии счёта. Если зона стала красной, в банк заявка не уходит, владелец видит причину.
-- **Карточка привязана к заявке.** В карточке хеш заявки. Если агент изменил заявку, пока владелец читал, старая кнопка отвечает «карточка устарела». Нажатие принимается только из пульта владельца.
-- **Повтор вызова не создаёт вторую заявку.** Повтор от агента с теми же полями в той же сессии возвращает тот же номер предложения. Если связь с банком оборвалась после отправки, шлюз сначала сверяет активные заявки счёта и только потом решает, отправлять ли снова.
-- **Серия отказов останавливает агента.** После серии красных заявок агент переходит в режим «только чтение», владелец получает карточку.
+## Proposed audit log
 
-## Журнал (план MVP)
+Append the request, agent rationale, MCP text read in the last 30 minutes, matching rule, zone and owner response. Use the record to reconstruct the event. Replaying a model call can produce a different answer. A tamper-evident hash chain was outside the original MVP.
 
-Журнал только дописывается. Запись хранит вызов агента, его обоснование, тексты, которые агент прочитал через MCP за последние 30 минут, сработавшее правило, зону и решение владельца. Повтор решения нейросети доказательством не считаем: ответ модели невоспроизводим, поэтому доказательство это сама запись. Защита журнала от правки задним числом (цепочка хешей) в MVP не входит.
+## Scope of the prototype
 
-## Чего в этой версии нет
+The full broker connection, state collector, owner console, automated text detection, mandate interview, trial workflow and persistent storage remain separate from the offline engine.
 
-**Строится в MVP (23.11–02.12):** шлюз до T-Invest MCP, сборщик состояния, пульт владельца, детектор инъекций (ищет команды для ИИ в прочитанных текстах; сейчас флаг `session_infected` ставит сценарий), интервьюер доверенности, испытательный срок, хранилище. Цена облигации в стакане банка приходит в процентах от номинала: сборщик состояния переводит её в рубли за штуку и добавляет НКД (накопленный купонный доход), ядро получает рубли.
-
-**В MVP не входит:** задержка в 24 часа при ослаблении доверенности и новый испытательный срок после него (в MVP доверенность меняет владелец в пульте, изменение действует сразу); необязательный дневной потолок продаж агента; списки конкретных бумаг; лоты до налоговой льготы (ЛДВ); гарантийное обеспечение на срочном рынке; рыночные заявки при широком спреде (разнице цен покупки и продажи); потолок числа активных заявок; общий потолок счёта для нескольких агентов; цепочка хешей журнала. Телеграм как второй канал запросов делается последним или не делается.
+The original plan also excluded a 24-hour delay and a new trial after loosening limits, a daily sales cap, per-security lists, tax holding periods, futures margin, wide-spread market orders, limits on open order counts, shared multi-agent caps and a hash chain. It assumed owner edits would take effect immediately. A second notification channel through Telegram was optional.

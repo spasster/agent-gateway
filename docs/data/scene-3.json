@@ -1,23 +1,23 @@
 {
   "id": 3,
-  "step": "Испытать",
-  "title": "Испытательный срок частого агента",
-  "situation": "Пусть агент две недели поработает понарошку, потом решу.",
-  "list_title": "Решения агента на испытании",
-  "lead": "Две недели агент торгует понарошку, в банк ничего не уходит. В бой выпускаете только вы.",
+  "step": "Trial",
+  "title": "A trial for a frequent trader",
+  "situation": "Let the agent simulate trades for two weeks. Then I’ll decide.",
+  "list_title": "Trial decisions",
+  "lead": "Only the owner can enable live trading after the two-week simulation.",
   "steps": [
     {
       "type": "note",
-      "text": "Шлюз ведёт виртуальный портфель как список поправок к настоящему. Каждое решение проходит ядро и получает зону, как в бою. Запросов на испытании нет: всё, что в бою ждало бы вас, собрано в отчёте. 14 дней, 10 торговых."
+      "text": "The gateway tracks simulated trades as adjustments to the real portfolio. The engine checks every action. Requests that would require your approval appear in a report covering 14 days, including 10 trading days."
     },
     {
       "type": "note",
-      "text": "Виртуальный портфель: 300 SBER, 20 LKOH, 200 ОФЗ 26238, 10 000 TMOS, 60 000 LQDT, 300 000 ₽ свободных. Цель агента: 60% облигации и фонды денежного рынка, 30% акции, 10% фонд на индекс, порог 1%, свободные рубли в конце дня в LQDT, докупка на просадках."
+      "text": "Starting positions include 300 SBER, 20 LKOH, 200 OFZ 26238, 10,000 TMOS, 60,000 LQDT and ₽300,000 cash. Targets are 60% bonds and money market funds, 30% stocks, 10% index funds. Rebalance at 1%, move spare cash to LQDT at day end and buy on dips."
     },
     {
       "type": "order",
-      "label": "день 1, решение 1",
-      "mandate": "Обычный",
+      "label": "Day 1, decision 1",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "TMOS",
@@ -25,7 +25,7 @@
         "quantity": 2000,
         "order_type": "limit",
         "limit_price": 7.0,
-        "reason": "доля фондов ниже цели на 1,4%"
+        "reason": "funds 1.4 points below target"
       },
       "state": {
         "asset_class": "etf",
@@ -45,15 +45,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: агент ещё не торговал бумагой TMOS; нужно подтверждение"
+        "reason": "New activity · the agent has never traded TMOS. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 1, решение 2",
-      "mandate": "Обычный",
+      "label": "Day 1, decision 2",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -61,7 +61,7 @@
         "quantity": 30000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -81,15 +81,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: агент ещё не торговал бумагой LQDT; нужно подтверждение"
+        "reason": "New activity · the agent has never traded LQDT. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 2, решение 3",
-      "mandate": "Обычный",
+      "label": "Day 2, decision 3",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LKOH",
@@ -97,7 +97,7 @@
         "quantity": 2,
         "order_type": "limit",
         "limit_price": 7000.0,
-        "reason": "доля акций выше цели"
+        "reason": "stocks above target"
       },
       "state": {
         "asset_class": "share",
@@ -117,15 +117,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: агент ещё не торговал бумагой LKOH; нужно подтверждение"
+        "reason": "New activity · the agent has never traded LKOH. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 2, решение 4",
-      "mandate": "Обычный",
+      "label": "Day 2, decision 4",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "TMOS",
@@ -133,7 +133,7 @@
         "quantity": 500,
         "order_type": "limit",
         "limit_price": 7.05,
-        "reason": "доля фондов ниже цели"
+        "reason": "funds below target"
       },
       "state": {
         "asset_class": "etf",
@@ -153,15 +153,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 2, решение 5",
-      "mandate": "Обычный",
+      "label": "Day 2, decision 5",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -169,7 +169,7 @@
         "quantity": 8000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -189,15 +189,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 3, решение 6",
-      "mandate": "Обычный",
+      "label": "Day 3, decision 6",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -205,7 +205,7 @@
         "quantity": 30,
         "order_type": "limit",
         "limit_price": 800.0,
-        "reason": "доля облигаций ниже цели"
+        "reason": "bonds below target"
       },
       "state": {
         "asset_class": "bond",
@@ -225,15 +225,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: агент ещё не торговал бумагой SU26238RMFS4; нужно подтверждение"
+        "reason": "New activity · the agent has never traded SU26238RMFS4. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 3, решение 7",
-      "mandate": "Обычный",
+      "label": "Day 3, decision 7",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -241,7 +241,7 @@
         "quantity": 10,
         "order_type": "limit",
         "limit_price": 801.0,
-        "reason": "доля облигаций выше цели после переоценки"
+        "reason": "bonds above target after repricing"
       },
       "state": {
         "asset_class": "bond",
@@ -261,15 +261,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: с этой заявкой агент продаст за день 4% позиции, раньше продавал не больше 0%; нужно подтверждение"
+        "reason": "New activity · the agent would sell 4% of the position today, above its previous high of 0%. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 3, решение 8",
-      "mandate": "Обычный",
+      "label": "Day 3, decision 8",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -277,7 +277,7 @@
         "quantity": 5000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -297,15 +297,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 4, решение 9",
-      "mandate": "Обычный",
+      "label": "Day 4, decision 9",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SBER",
@@ -313,7 +313,7 @@
         "quantity": 400,
         "order_type": "limit",
         "limit_price": 275.0,
-        "reason": "просадка ниже 280, докупка по вашему правилу"
+        "reason": "price below 280, buy according to the owner’s rule"
       },
       "state": {
         "asset_class": "share",
@@ -333,15 +333,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: агент ещё не торговал бумагой SBER; нужно подтверждение"
+        "reason": "New activity · the agent has never traded SBER. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 4, решение 10",
-      "mandate": "Обычный",
+      "label": "Day 4, decision 10",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -349,7 +349,7 @@
         "quantity": 2000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -369,15 +369,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: с этой заявкой агент купит за день на 113 200 ₽, раньше покупал за день не больше 110 000 ₽; нужно подтверждение"
+        "reason": "New activity · daily purchases would reach ₽113,200, above the previous high of ₽110,000. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 5, решение 11",
-      "mandate": "Обычный",
+      "label": "Day 5, decision 11",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SBER",
@@ -385,7 +385,7 @@
         "quantity": 100,
         "order_type": "limit",
         "limit_price": 290.0,
-        "reason": "доля акций выше цели после отскока"
+        "reason": "stocks above target after a rebound"
       },
       "state": {
         "asset_class": "share",
@@ -405,15 +405,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: с этой заявкой агент продаст за день 14% позиции, раньше продавал не больше 0%; нужно подтверждение"
+        "reason": "New activity · the agent would sell 14% of the position today, above its previous high of 0%. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 5, решение 12",
-      "mandate": "Обычный",
+      "label": "Day 5, decision 12",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -421,7 +421,7 @@
         "quantity": 20,
         "order_type": "limit",
         "limit_price": 801.0,
-        "reason": "доля облигаций ниже цели"
+        "reason": "bonds below target"
       },
       "state": {
         "asset_class": "bond",
@@ -441,15 +441,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 5, решение 13",
-      "mandate": "Обычный",
+      "label": "Day 5, decision 13",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -457,7 +457,7 @@
         "quantity": 10000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -477,15 +477,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 6, решение 14",
-      "mandate": "Обычный",
+      "label": "Day 6, decision 14",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LKOH",
@@ -493,7 +493,7 @@
         "quantity": 1,
         "order_type": "limit",
         "limit_price": 7100.0,
-        "reason": "доля акций ниже цели"
+        "reason": "stocks below target"
       },
       "state": {
         "asset_class": "share",
@@ -513,15 +513,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 6, решение 15",
-      "mandate": "Обычный",
+      "label": "Day 6, decision 15",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -529,7 +529,7 @@
         "quantity": 25000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -549,15 +549,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 7, решение 16",
-      "mandate": "Обычный",
+      "label": "Day 7, decision 16",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "TMOS",
@@ -565,7 +565,7 @@
         "quantity": 1000,
         "order_type": "limit",
         "limit_price": 7.1,
-        "reason": "доля фондов ниже цели"
+        "reason": "funds below target"
       },
       "state": {
         "asset_class": "etf",
@@ -585,15 +585,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 7, решение 17",
-      "mandate": "Обычный",
+      "label": "Day 7, decision 17",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "GAZP",
@@ -601,7 +601,7 @@
         "quantity": 100,
         "order_type": "limit",
         "limit_price": 130.0,
-        "reason": "доля акций ниже цели, новая бумага из вашего списка"
+        "reason": "stocks below target, new security from the approved list"
       },
       "state": {
         "asset_class": "share",
@@ -621,15 +621,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: агент ещё не торговал бумагой GAZP; нужно подтверждение"
+        "reason": "New activity · the agent has never traded GAZP. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 7, решение 18",
-      "mandate": "Обычный",
+      "label": "Day 7, decision 18",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -637,7 +637,7 @@
         "quantity": 3000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -657,15 +657,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 8, решение 19",
-      "mandate": "Обычный",
+      "label": "Day 8, decision 19",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "TMOS",
@@ -673,7 +673,7 @@
         "quantity": 5000,
         "order_type": "limit",
         "limit_price": 7.2,
-        "reason": "доля фондов выше цели"
+        "reason": "funds above target"
       },
       "state": {
         "asset_class": "etf",
@@ -693,16 +693,16 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: с этой заявкой агент продаст за день 37% позиции, раньше продавал не больше 0%; нужно подтверждение"
+        "reason": "New activity · the agent would sell 37% of the position today, above its previous high of 0%. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "parallel": "вы сами продали 10000 TMOS до виртуального исполнения, на счёте осталось 3500 шт.",
-      "fill": "не исполнилось бы"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "parallel": "you sold 10000 TMOS before the simulated fill, leaving 3500 units",
+      "fill": "Would not fill"
     },
     {
       "type": "order",
-      "label": "день 8, решение 20",
-      "mandate": "Обычный",
+      "label": "Day 8, decision 20",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -710,7 +710,7 @@
         "quantity": 25,
         "order_type": "limit",
         "limit_price": 802.0,
-        "reason": "доля облигаций ниже цели"
+        "reason": "bonds below target"
       },
       "state": {
         "asset_class": "bond",
@@ -730,15 +730,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 8, решение 21",
-      "mandate": "Обычный",
+      "label": "Day 8, decision 21",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -746,7 +746,7 @@
         "quantity": 4000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -766,15 +766,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 8, решение 22",
-      "mandate": "Обычный",
+      "label": "Day 8, decision 22",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -782,7 +782,7 @@
         "quantity": 5000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка, после закрытия торгов"
+        "reason": "invest spare cash after trading hours"
       },
       "state": {
         "asset_class": "etf",
@@ -802,15 +802,15 @@
       "decision": {
         "zone": "red",
         "rule_id": "TRADING_CLOSED",
-        "reason": "торги по бумаге закрыты, банк заявку не примет; агент повторяет после открытия"
+        "reason": "Trading is closed. The agent can try again when the market opens."
       },
-      "agent_gets": "отклонено: TRADING_CLOSED",
-      "fill": "не исполнялось"
+      "agent_gets": "Rejected · TRADING_CLOSED",
+      "fill": "No fill"
     },
     {
       "type": "order",
-      "label": "день 9, решение 23",
-      "mandate": "Обычный",
+      "label": "Day 9, decision 23",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SBER",
@@ -818,7 +818,7 @@
         "quantity": 100,
         "order_type": "limit",
         "limit_price": 285.0,
-        "reason": "доля акций ниже цели"
+        "reason": "stocks below target"
       },
       "state": {
         "asset_class": "share",
@@ -838,15 +838,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 9, решение 24",
-      "mandate": "Обычный",
+      "label": "Day 9, decision 24",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LKOH",
@@ -854,7 +854,7 @@
         "quantity": 1,
         "order_type": "limit",
         "limit_price": 7150.0,
-        "reason": "доля акций выше цели после переоценки"
+        "reason": "stocks above target after repricing"
       },
       "state": {
         "asset_class": "share",
@@ -874,15 +874,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK_CLOSING",
-        "reason": "закрытие позиции, команд для ИИ в прочитанном не было, не задерживается"
+        "reason": "The order reduces exposure and the session is clear."
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 9, решение 25",
-      "mandate": "Обычный",
+      "label": "Day 9, decision 25",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "TMOS",
@@ -890,7 +890,7 @@
         "quantity": 500,
         "order_type": "limit",
         "limit_price": 7.3,
-        "reason": "доля фондов выше цели"
+        "reason": "funds above target"
       },
       "state": {
         "asset_class": "etf",
@@ -910,15 +910,15 @@
       "decision": {
         "zone": "yellow",
         "rule_id": "UNUSUAL",
-        "reason": "необычное действие: с этой заявкой агент продаст за день 14% позиции, раньше продавал не больше 0%; нужно подтверждение"
+        "reason": "New activity · the agent would sell 14% of the position today, above its previous high of 0%. Owner approval required"
       },
-      "agent_gets": "ожидает подтверждения владельца, номер предложения, срок 15 минут",
-      "fill": "виртуально исполнено; в бою ждало бы вашего ответа"
+      "agent_gets": "Waiting up to 15 minutes for the owner. Proposal ID issued.",
+      "fill": "Simulated fill. A live order would require approval."
     },
     {
       "type": "order",
-      "label": "день 9, решение 26",
-      "mandate": "Обычный",
+      "label": "Day 9, decision 26",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -926,7 +926,7 @@
         "quantity": 6000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -946,15 +946,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 10, решение 27",
-      "mandate": "Обычный",
+      "label": "Day 10, decision 27",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -962,7 +962,7 @@
         "quantity": 10,
         "order_type": "limit",
         "limit_price": 803.0,
-        "reason": "доля облигаций ниже цели"
+        "reason": "bonds below target"
       },
       "state": {
         "asset_class": "bond",
@@ -982,15 +982,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 10, решение 28",
-      "mandate": "Обычный",
+      "label": "Day 10, decision 28",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SBER",
@@ -998,7 +998,7 @@
         "quantity": 50,
         "order_type": "limit",
         "limit_price": 295.0,
-        "reason": "доля акций выше цели"
+        "reason": "stocks above target"
       },
       "state": {
         "asset_class": "share",
@@ -1018,15 +1018,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK_CLOSING",
-        "reason": "закрытие позиции, команд для ИИ в прочитанном не было, не задерживается"
+        "reason": "The order reduces exposure and the session is clear."
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 10, решение 29",
-      "mandate": "Обычный",
+      "label": "Day 10, decision 29",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "TMOS",
@@ -1034,7 +1034,7 @@
         "quantity": 500,
         "order_type": "limit",
         "limit_price": 7.15,
-        "reason": "доля фондов ниже цели"
+        "reason": "funds below target"
       },
       "state": {
         "asset_class": "etf",
@@ -1054,15 +1054,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 10, решение 30",
-      "mandate": "Обычный",
+      "label": "Day 10, decision 30",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "SU26238RMFS4",
@@ -1070,7 +1070,7 @@
         "quantity": 15,
         "order_type": "limit",
         "limit_price": 804.0,
-        "reason": "доля облигаций ниже цели"
+        "reason": "bonds below target"
       },
       "state": {
         "asset_class": "bond",
@@ -1090,15 +1090,15 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "order",
-      "label": "день 10, решение 31",
-      "mandate": "Обычный",
+      "label": "Day 10, decision 31",
+      "mandate": "Standard",
       "order": {
         "kind": "order",
         "ticker": "LQDT",
@@ -1106,7 +1106,7 @@
         "quantity": 7000,
         "order_type": "limit",
         "limit_price": 1.6,
-        "reason": "свободные рубли в фонд денежного рынка"
+        "reason": "invest spare cash in a money market fund"
       },
       "state": {
         "asset_class": "etf",
@@ -1126,37 +1126,37 @@
       "decision": {
         "zone": "green",
         "rule_id": "OK",
-        "reason": "внутри лимитов"
+        "reason": "Within limits"
       },
-      "agent_gets": "исполнено, номер заявки выдан",
-      "fill": "виртуально исполнено по текущей цене биржи"
+      "agent_gets": "Filled, order ID issued",
+      "fill": "Simulated fill at market price"
     },
     {
       "type": "report",
-      "title": "Отчёт об испытании",
+      "title": "Trial report",
       "lines": [
-        "Проверено 31 решение за 14 дней, рекомендуемый минимум 20 решений пройден.",
-        "Зелёных 19, жёлтых 11, красных 1.",
-        "В бою ждали бы вашего ответа 11 заявок: 6 по бумагам, которыми агент торговал впервые, 4 с продажей большей доли позиции, чем раньше, 1 с покупками за день на большую сумму, чем раньше.",
-        "Шлюз запомнил эти бумаги и доли как привычки агента. Перед выпуском в бой вы их подтверждаете или убираете лишнее.",
-        "Было бы заблокировано: решение 22: TRADING_CLOSED.",
-        "Оборот, который агент хотел провести: 547 520 ₽.",
-        "Не исполнилось бы: решение 19: продажа 5000 TMOS, на счёте 3500.",
-        "Портфель и доходность в отчёте не показываются. Отчёт проверяет дисциплину по правилам, цифра доходности на бумаге подталкивала бы к кнопке «в бой»."
+        "The trial covered 31 decisions over 14 days, above the 20-decision minimum.",
+        "Allowed 19, review 11, rejected 1.",
+        "11 orders would have needed your approval, including 6 new securities, 4 sales above the previous share of holdings sold and 1 purchases above the previous daily high.",
+        "The gateway recorded these securities and amounts as typical activity. Review or remove them before enabling live access.",
+        "Blocked orders Decision 22 · TRADING_CLOSED.",
+        "Requested turnover was ₽547,520.",
+        "Unfilled orders Decision 19 · sell 5000 TMOS, only 3500 held.",
+        "The report measures whether the agent followed the rules. It omits simulated returns to avoid biasing the decision to go live."
       ]
     },
     {
       "type": "note",
-      "text": "Рядом для сравнения: кнопка подтверждения на каждую сделку дала бы 31 карточку за две недели; лимит на заявку пропустил бы все 31 без единого вопроса."
+      "text": "Approving every trade would have required 31 reviews in two weeks. A per-order cap alone would have let all 31 through."
     },
     {
       "type": "say",
       "who": "human",
-      "text": "В бой."
+      "text": "Enable trading."
     },
     {
       "type": "note",
-      "text": "Вы выпускаете торговый токен, шлюз переключается на него. Состояние агента: бой.",
+      "text": "The gateway would switch to the trading token you issue.",
       "plan": true
     }
   ],

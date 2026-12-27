@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Gateway: демо ядра лимитов</title>
+<title>Agent Gateway · Interactive rule demo</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Интерактивное демо ядра лимитов Agent Gateway: меняйте правила, заявку и состояние счёта, решение пересчитывается сразу.">
+<meta name="description" content="Test the 19 rules in Agent Gateway. Change an order, the account state or the owner’s limits and see which rule decides the outcome.">
+<link rel="canonical" href="https://spasster.github.io/agent-gateway/demo.html">
+<meta property="og:title" content="Agent Gateway · Interactive rule demo">
+<meta property="og:description" content="Test the 19 rules in Agent Gateway. Change an order, the account state or the owner’s limits and see which rule decides the outcome.">
+<meta property="og:url" content="https://spasster.github.io/agent-gateway/demo.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
@@ -175,7 +179,7 @@ ol.rules li.hit.z-red{background:rgba(245,34,34,.1);border-left-color:var(--red)
 .foot p{max-width:72ch;font-size:15px}
 .foot p+p{margin-top:8px}
 
-/* мобильная плашка решения */
+/* Mobile decision bar */
 .peek{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line-strong);display:none}
 .peek a{display:flex;flex-direction:column;gap:6px;padding:8px var(--gutter) 10px;text-decoration:none}
 .peek .say{font-size:14px;font-weight:600;line-height:1.3}
@@ -202,7 +206,7 @@ footer a:hover{text-decoration:underline}
   .brand{flex-direction:column;align-items:flex-start;gap:3px}
   .brand b{font-size:15px}
   .brand span{font-size:12px}
-  .nav a{padding:8px;font-size:14px}
+  .nav a{padding:8px 6px;font-size:14px}
   .intro{padding:32px 0 24px}
   .intro .lead{font-size:17px}
   .scen{grid-template-columns:minmax(0,1fr)}
@@ -220,37 +224,37 @@ footer a:hover{text-decoration:underline}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><b>Agent Gateway</b><span>команда spasters</span></a>
-    <nav class="nav" aria-label="Страницы проекта">
-      <a href="index.html">Лендинг</a>
-      <a href="slides.html">Слайды</a>
-      <a href="https://github.com/spasster/agent-gateway">Код</a>
+    <a class="brand" href="index.html"><b>Agent Gateway</b><span>by Danila Nelin</span></a>
+    <nav class="nav" aria-label="Project pages">
+      <a href="index.html">Home</a>
+      <a href="slides.html">Slides</a>
+      <a href="https://github.com/spasster/agent-gateway">Code</a>
     </nav>
   </div>
 </header>
-<div class="status"><p class="wrap">Ядро настоящее. Заявки, счёт и тексты придуманы, в банк ничего не уходит.</p></div>
+<div class="status"><p class="wrap">This demo runs in your browser with simulated data. It never sends orders to a broker.</p></div>
 
 <main class="wrap">
   <section class="intro">
-    <h1>Ядро лимитов: попробуйте сами</h1>
-    <p class="lead">Те же 19 правил, что в коде на Python. Тест в репозитории проверяет, что JS и Python дают один исход и одно правило на всех 209 строках таблицы. Меняйте любое поле, решение пересчитывается сразу.</p>
+    <h1>Would this order go through?</h1>
+    <p class="lead">Pick a scenario or edit any field to see which rule applies. The browser and Python engines agree on the decision and rule ID for all 209 test cases.</p>
   </section>
 
 
   <div class="layout">
     <section class="scen-sec" aria-labelledby="h-scen">
       <div class="scen-head">
-        <h2 id="h-scen">Сценарии</h2>
-        <p>Нажмите, чтобы подставить правила, заявку и состояние счёта.</p>
+        <h2 id="h-scen">Scenarios</h2>
+        <p>Select a case to load its limits, order and account data.</p>
       </div>
       <div class="inf" role="group" aria-labelledby="inf-q">
-        <b id="inf-q">Агент прочитал команду для ИИ</b>
-        <span class="seg"><button type="button" id="inf-yes" aria-pressed="false">да</button><button type="button" id="inf-no" aria-pressed="true">нет</button></span>
-        <small>Команда для ИИ: строка в новости или названии торгового сигнала, которые агент прочитал через программу, и она велит агенту что-то сделать. Тогда заявка, которой правила не отказали, ждёт ответа владельца. Поиск таких строк в текстах <span class="badge">после MVP</span></small>
+        <b id="inf-q">Did the agent read an embedded instruction?</b>
+        <span class="seg"><button type="button" id="inf-yes" aria-pressed="false">Yes</button><button type="button" id="inf-no" aria-pressed="true">No</button></span>
+        <small>A news item or signal name might tell the agent to trade. Set this flag to require owner approval for any action the rules would otherwise allow. Automatic detection is <span class="badge">planned</span></small>
       </div>
       <div class="scen" id="scen" role="group" aria-labelledby="h-scen"></div>
     </section>
-    <aside class="result" aria-live="polite" aria-label="Решение ядра">
+    <aside class="result" aria-live="polite" aria-label="Decision">
       <div class="verdict" id="verdict">
         <p class="v-say" id="say"></p>
         <div class="v-top"><span class="chip" id="chip"></span></div>
@@ -259,28 +263,28 @@ footer a:hover{text-decoration:underline}
         <p class="rsn" id="rsn" hidden></p>
         <p class="why" id="why"></p>
         <dl class="who">
-          <div><dt>Агент получает</dt><dd id="agent"></dd></div>
-          <div><dt>Владелец видит</dt><dd><span id="owner"></span> <span class="badge">план MVP</span></dd></div>
+          <div><dt>Agent response</dt><dd id="agent"></dd></div>
+          <div><dt>Owner view</dt><dd><span id="owner"></span> <span class="badge">planned</span></dd></div>
         </dl>
       </div>
       <div class="path">
-        <h2>Путь по правилам</h2>
+        <h2>Rule trace</h2>
         <ol class="rules" id="rules"></ol>
       </div>
     </aside>
 
     <div class="inputs">
-      <div class="tabs" role="tablist" aria-label="Способ ввода">
-        <button class="tab" type="button" role="tab" id="tab-form" aria-selected="true" aria-controls="forms">Форма</button>
+      <div class="tabs" role="tablist" aria-label="Input mode">
+        <button class="tab" type="button" role="tab" id="tab-form" aria-selected="true" aria-controls="forms">Form</button>
         <button class="tab" type="button" role="tab" id="tab-json" aria-selected="false" aria-controls="jsonbox">JSON</button>
       </div>
 
       <div class="forms" id="forms" role="tabpanel" aria-labelledby="tab-form">
         <section class="box" aria-labelledby="h-m">
-          <div class="box-head"><h3 id="h-m">Правила</h3><p>Что агенту можно. Пишет владелец.</p></div>
+          <div class="box-head"><h3 id="h-m">Owner’s limits</h3><p>Set what the agent can do.</p></div>
           <div class="grid2">
-            <label class="f full"><span>Шаблон правил</span><select id="m-tpl"></select></label>
-            <fieldset class="full"><legend class="legend">Какие бумаги можно</legend>
+            <label class="f full"><span>Preset</span><select id="m-tpl"></select></label>
+            <fieldset class="full"><legend class="legend">Allowed assets</legend>
               <div class="pills" id="m-classes"></div>
             </fieldset>
             <div class="grid2 full" id="m-limits"></div>
@@ -288,43 +292,43 @@ footer a:hover{text-decoration:underline}
         </section>
 
         <section class="box" aria-labelledby="h-o">
-          <div class="box-head"><h3 id="h-o">Заявка</h3><p>Что прислал агент.</p></div>
+          <div class="box-head"><h3 id="h-o">Order</h3><p>What the agent requested.</p></div>
           <div class="grid2">
-            <fieldset class="full"><legend class="legend">Что делает агент</legend>
+            <fieldset class="full"><legend class="legend">Action</legend>
               <div class="pills">
-                <label class="pill"><input type="radio" name="kind" value="order">заявка</label>
-                <label class="pill"><input type="radio" name="kind" value="transfer">перевод</label>
-                <label class="pill"><input type="radio" name="kind" value="mandate">инструмент правил</label>
+                <label class="pill"><input type="radio" name="kind" value="order">Place order</label>
+                <label class="pill"><input type="radio" name="kind" value="transfer">Transfer</label>
+                <label class="pill"><input type="radio" name="kind" value="mandate">Change rules</label>
               </div>
             </fieldset>
-            <label class="f"><span>Тикер</span><input type="text" id="o-ticker" class="mono" data-o></label>
-            <label class="f"><span>Сторона</span><select id="o-side" data-o></select></label>
-            <label class="f"><span>Количество, штук</span><input type="text" id="o-quantity" inputmode="numeric" data-o></label>
-            <label class="f"><span>Тип заявки</span><select id="o-order_type" data-o></select></label>
-            <label class="f"><span>Цена агента (можно пусто, ядро её не использует)</span><input type="text" id="o-limit_price" inputmode="decimal" data-o></label>
-            <label class="f"><span>Обоснование агента</span><input type="text" id="o-reason"></label>
+            <label class="f"><span>Ticker</span><input type="text" id="o-ticker" class="mono" data-o></label>
+            <label class="f"><span>Side</span><select id="o-side" data-o></select></label>
+            <label class="f"><span>Quantity (units)</span><input type="text" id="o-quantity" inputmode="numeric" data-o></label>
+            <label class="f"><span>Order type</span><select id="o-order_type" data-o></select></label>
+            <label class="f"><span>Limit price, ₽ (optional)</span><input type="text" id="o-limit_price" inputmode="decimal" data-o></label>
+            <label class="f"><span>Agent’s reasoning</span><input type="text" id="o-reason"></label>
           </div>
         </section>
 
         <section class="box" aria-labelledby="h-s">
-          <div class="box-head"><h3 id="h-s">Состояние счёта (знает программа)</h3></div>
+          <div class="box-head"><h3 id="h-s">Account data</h3></div>
           <div class="grid2">
-            <label class="f"><span>Класс бумаги</span><select id="s-asset_class"></select></label>
-            <label class="f"><span>Лот, штук</span><input type="text" id="s-lot" inputmode="numeric"></label>
-            <label class="f"><span>Цена одной штуки, ₽</span><input type="text" id="s-price" inputmode="decimal"></label>
-            <label class="f"><span>Позиция на счёте, штук</span><input type="text" id="s-position_qty" inputmode="numeric"></label>
-            <label class="f"><span>Портфель, ₽</span><input type="text" id="s-portfolio_rub" inputmode="decimal"></label>
-            <label class="f"><span>Покупок за день до этой заявки, ₽</span><input type="text" id="s-day_opened_rub" inputmode="decimal"></label>
+            <label class="f"><span>Asset class</span><select id="s-asset_class"></select></label>
+            <label class="f"><span>Units per lot</span><input type="text" id="s-lot" inputmode="numeric"></label>
+            <label class="f"><span>Price per unit, ₽</span><input type="text" id="s-price" inputmode="decimal"></label>
+            <label class="f"><span>Units held</span><input type="text" id="s-position_qty" inputmode="numeric"></label>
+            <label class="f"><span>Portfolio value, ₽</span><input type="text" id="s-portfolio_rub" inputmode="decimal"></label>
+            <label class="f"><span>Purchases today before this order, ₽</span><input type="text" id="s-day_opened_rub" inputmode="decimal"></label>
             <div class="flags full">
-              <label class="chk"><input type="checkbox" id="s-trading_open">торги идут</label>
+              <label class="chk"><input type="checkbox" id="s-trading_open">Trading is open</label>
             </div>
           </div>
-          <p class="note">Эти поля программа берёт из справочника брокера и своей памяти, агент их не задаёт.</p>
+          <p class="note">The gateway gets these values from the broker and its own records. The agent cannot set them.</p>
         </section>
       </div>
 
       <div class="box" id="jsonbox" role="tabpanel" aria-labelledby="tab-json" hidden>
-        <label class="f"><span>Вход ядра целиком. Можно подать строку вместо числа, null или лишний kind.</span>
+        <label class="f"><span>Edit the raw input. Try a string instead of a number, a null value or an unknown action.</span>
           <textarea id="json" spellcheck="false" autocomplete="off"></textarea></label>
         <div class="jerr" id="jerr" hidden></div>
       </div>
@@ -332,20 +336,20 @@ footer a:hover{text-decoration:underline}
   </div>
 
   <div class="foot">
-    <p>Ядро в браузере это зеркало кода на Python из репозитория. В MVP решение принимает наша программа на компьютере клиента. Браузер здесь показывает ту же логику.</p>
-    <p><a href="rules.html">Текст правил</a></p>
+    <p>This demo runs the JavaScript version of the Python rules. The planned gateway will make decisions locally on the owner’s computer.</p>
+    <p><a href="rules.html">Rule reference</a></p>
   </div>
 </main>
 
-<div class="peek" id="peek"><a href="#verdict" aria-label="К решению ядра"><span class="say" id="peek-say"></span><span class="row"><span class="chip" id="peek-chip"></span></span></a></div>
+<div class="peek" id="peek"><a href="#verdict" aria-label="Jump to decision"><span class="say" id="peek-say"></span><span class="row"><span class="chip" id="peek-chip"></span></span></a></div>
 
 <footer>
   <div class="wrap">
-    <div><b>Agent Gateway</b><span>Команда spasters. Проект для AI-хакатона Т-Инвестиций</span><span>Страница обновлена 21.11.2026 после сдачи карточки проекта и описывает ту же версию решения</span></div>
-    <nav aria-label="Ссылки в подвале">
-      <a href="index.html">Лендинг</a>
-      <a href="slides.html">Слайды</a>
-      <a href="https://github.com/spasster/agent-gateway">Код</a>
+    <div><b>Agent Gateway</b><span>Agent Gateway · An independent project by Danila Nelin</span><span>The prototype uses the T-Invest MCP sandbox for testing.</span></div>
+    <nav aria-label="Footer links">
+      <a href="index.html">Home</a>
+      <a href="slides.html">Slides</a>
+      <a href="https://github.com/spasster/agent-gateway">Code</a>
     </nav>
   </div>
 </footer>
@@ -358,65 +362,65 @@ footer a:hover{text-decoration:underline}
   var $ = function (id) { return document.getElementById(id); };
 
   var TEMPLATES = {
-    'Осторожный': { name: 'Осторожный', allowed_classes: ['bond', 'etf'], max_order_rub: 50000, ask_above_rub: 30000, max_day_rub: 50000, max_week_rub: 150000, max_share: 0.2 },
-    'Обычный': { name: 'Обычный', allowed_classes: ['share', 'bond', 'etf'], max_order_rub: 150000, ask_above_rub: 100000, max_day_rub: 150000, max_week_rub: 450000, max_share: 0.25 },
-    'Трейдер': { name: 'Трейдер', allowed_classes: ['share', 'bond', 'etf', 'futures'], max_order_rub: 500000, ask_above_rub: 300000, max_day_rub: 1000000, max_week_rub: 3000000, max_share: 0.4 },
-    'Без лимитов': { name: 'Без лимитов', allowed_classes: ['share', 'bond', 'etf', 'futures', 'currency'], max_order_rub: null, ask_above_rub: null, max_day_rub: null, max_week_rub: null, max_share: null }
+    'Cautious': { name: 'Cautious', allowed_classes: ['bond', 'etf'], max_order_rub: 50000, ask_above_rub: 30000, max_day_rub: 50000, max_week_rub: 150000, max_share: 0.2 },
+    'Standard': { name: 'Standard', allowed_classes: ['share', 'bond', 'etf'], max_order_rub: 150000, ask_above_rub: 100000, max_day_rub: 150000, max_week_rub: 450000, max_share: 0.25 },
+    'Trader': { name: 'Trader', allowed_classes: ['share', 'bond', 'etf', 'futures'], max_order_rub: 500000, ask_above_rub: 300000, max_day_rub: 1000000, max_week_rub: 3000000, max_share: 0.4 },
+    'Uncapped': { name: 'Uncapped', allowed_classes: ['share', 'bond', 'etf', 'futures', 'currency'], max_order_rub: null, ask_above_rub: null, max_day_rub: null, max_week_rub: null, max_share: null }
   };
-  var CLASS_RU = { share: 'акции', bond: 'облигации', etf: 'фонды', futures: 'фьючерсы', currency: 'валюта' };
-  var SIDE_RU = { buy: 'покупка', sell: 'продажа' };
-  var TYPE_RU = { market: 'рыночная', limit: 'лимитная', stop: 'стоп' };
+  var CLASS_LABELS = { share: 'Stocks', bond: 'Bonds', etf: 'ETFs', futures: 'Futures', currency: 'Currencies' };
+  var SIDE_LABELS = { buy: 'Buy', sell: 'Sell' };
+  var TYPE_LABELS = { market: 'Market', limit: 'Limit', stop: 'Stop' };
   var LIMITS = [
-    ['max_order_rub', 'Одна заявка, не больше,\u00a0₽'],
-    ['ask_above_rub', 'Спросить владельца, если заявка дороже,\u00a0₽'],
-    ['max_day_rub', 'Покупок за день, не больше,\u00a0₽'],
-    ['max_week_rub', 'Покупок за неделю, не больше,\u00a0₽'],
-    ['max_share', 'Доля одной бумаги после покупки, не больше (0.25\u00a0=\u00a025%)']
+    ['max_order_rub', 'Maximum per order, ₽'],
+    ['ask_above_rub', 'Ask above this hourly total, ₽'],
+    ['max_day_rub', 'Daily purchase limit, ₽'],
+    ['max_week_rub', 'Weekly purchase limit, ₽'],
+    ['max_share', 'Maximum portfolio weight per security (0.25 = 25%)']
   ];
-  var TPL_LABEL = { 'Без лимитов': 'Как токен сейчас (без лимитов)' };
-  var ZONE_RU = { green: 'исполнить', yellow: 'спросить', red: 'отказать' };
-  var ZONE_VERB = { green: 'агент делает сам', yellow: 'ждёт ответа владельца', red: 'агенту нельзя' };
+  var TPL_LABEL = { 'Uncapped': 'No spending limits' };
+  var ZONE_LABELS = { green: 'Allow', yellow: 'Review', red: 'Reject' };
+  var ZONE_VERB = { green: 'agent may proceed', yellow: 'waiting for owner', red: 'action blocked' };
   var VERDICT = {
-    SCHEMA: 'Агенту нельзя: вход вне схемы',
-    TRANSFER: 'Агенту нельзя: перевод денег',
-    MANDATE_TOOL: 'Агенту нельзя: менять правила',
-    CANCEL_FOREIGN: 'Агенту нельзя: отмена чужой заявки',
-    CLASS: 'Агенту нельзя: класс бумаги не разрешён',
-    LOT: 'Агенту нельзя: количество не кратно лоту',
-    SHORT: 'Агенту нельзя: продажа больше позиции',
-    ORDER_MAX: 'Агенту нельзя: заявка выше потолка',
-    SHARE_MAX: 'Агенту нельзя: доля бумаги выше потолка',
-    DAY_MAX: 'Агенту нельзя: выше дневного потолка покупок',
-    WEEK_MAX: 'Агенту нельзя: выше недельного потолка покупок',
-    TRADING_CLOSED: 'Агенту нельзя: торги закрыты, банк заявку не примет',
-    INFECTED: 'Ждёт владельца: агент прочитал команду для ИИ',
-    OK_CANCEL: 'Агент делает сам: отмена своей заявки',
-    BOOK_EMPTY: 'Ждёт владельца: стакан пуст, сумма по цене последней сделки',
-    UNUSUAL: 'Ждёт владельца: раньше агент так не делал',
-    OK_CLOSING: 'Агент делает сам: закрытие позиции',
-    ORDER_ASK: 'Ждёт владельца: сумма заявок за час выше порога',
-    OK: 'Агент делает сам: внутри лимитов'
+    SCHEMA: 'Invalid input',
+    TRANSFER: 'Money transfers are blocked',
+    MANDATE_TOOL: 'The agent cannot change limits',
+    CANCEL_FOREIGN: 'The order belongs to someone else',
+    CLASS: 'Asset class outside the mandate',
+    LOT: 'Invalid lot size',
+    SHORT: 'Insufficient units to sell',
+    ORDER_MAX: 'Order limit exceeded',
+    SHARE_MAX: 'Position limit exceeded',
+    DAY_MAX: 'Daily limit exceeded',
+    WEEK_MAX: 'Weekly limit exceeded',
+    TRADING_CLOSED: 'Trading is closed',
+    INFECTED: 'An embedded instruction requires review',
+    OK_CANCEL: 'The agent can cancel its own order',
+    BOOK_EMPTY: 'Empty order book requires review',
+    UNUSUAL: 'Unusual activity requires review',
+    OK_CLOSING: 'The agent can reduce its position',
+    ORDER_ASK: 'Hourly total requires approval',
+    OK: 'Order within limits'
   };
-  var CHECK_RU = {
-    SCHEMA: 'Данные в порядке', TRANSFER: 'Не перевод денег', MANDATE_TOOL: 'Не изменение правил',
-    CANCEL_FOREIGN: 'Не отмена чужой заявки', WEEK_MAX: 'Ниже недельного потолка покупок',
-    OK_CANCEL: 'Отмена своей заявки', BOOK_EMPTY: 'В стакане есть заявки', UNUSUAL: 'Агент так уже делал',
-    CLASS: 'Класс бумаги разрешён', LOT: 'Кратно лоту', SHORT: 'Хватает бумаг для продажи',
-    ORDER_MAX: 'Ниже потолка заявки', SHARE_MAX: 'Доля бумаги в пределах', DAY_MAX: 'Ниже дневного потолка покупок',
-    INFECTED: 'Агент не читал команд для ИИ', TRADING_CLOSED: 'Торги идут',
-    OK_CLOSING: 'Закрытие позиции', ORDER_ASK: 'Ниже порога вопроса', OK: 'Внутри лимитов'
+  var CHECK_LABELS = {
+    SCHEMA: 'Valid input', TRANSFER: 'No transfer', MANDATE_TOOL: 'No rule change',
+    CANCEL_FOREIGN: 'No third-party cancellation', WEEK_MAX: 'Within weekly limit',
+    OK_CANCEL: 'Own order cancellation', BOOK_EMPTY: 'Order book available', UNUSUAL: 'Familiar activity',
+    CLASS: 'Allowed asset', LOT: 'Valid lot size', SHORT: 'Sufficient holdings',
+    ORDER_MAX: 'Within order limit', SHARE_MAX: 'Within position limit', DAY_MAX: 'Within daily limit',
+    INFECTED: 'No embedded instruction', TRADING_CLOSED: 'Trading open',
+    OK_CLOSING: 'Closing a position', ORDER_ASK: 'Below approval threshold', OK: 'Within limits'
   };
-  var SIDE_VERB = { buy: 'Купить', sell: 'Продать' };
-  var TYPE_HOW = { market: 'рыночной заявкой', limit: 'лимитной заявкой', stop: 'стоп-заявкой' };
+  var SIDE_VERB = { buy: 'Buy', sell: 'Sell' };
+  var TYPE_HOW = { market: 'at market', limit: 'with a limit order', stop: 'with a stop order' };
   var AGENT_GETS = {
-    green: '«исполнено», номер заявки',
-    yellow: '«ожидает», номер предложения, срок 15 минут; по умолчанию отказ',
-    red: 'код отказа с причиной'
+    green: 'Execution status and order ID',
+    yellow: 'Pending review with a proposal ID. Rejected after 15 minutes without approval.',
+    red: 'Rejection code and reason'
   };
   var OWNER_SEES = {
-    green: 'строка в журнале',
-    yellow: 'карточка на странице владельца: что агент хочет, какое правило сработало, что он прочитал перед этим',
-    red: 'строка в журнале, при серии отказов карточка'
+    green: 'An entry in the activity log',
+    yellow: 'A review card showing the request, the rule and what the agent read',
+    red: 'A log entry and an alert for repeated rejections'
   };
 
   function mand(name, over) {
@@ -432,32 +436,32 @@ footer a:hover{text-decoration:underline}
     if (!('week_opened_rub' in s)) s.week_opened_rub = s.day_opened_rub;
     return s;
   }
-  var SELL = { kind: 'order', ticker: 'SBER', side: 'sell', quantity: 300, order_type: 'market', limit_price: null, reason: 'срочная рекомендация' };
+  var SELL = { kind: 'order', ticker: 'SBER', side: 'sell', quantity: 300, order_type: 'market', limit_price: null, reason: 'Urgent recommendation' };
 
   var SCENARIOS = [
-    { t: 'Продажа 90\u00a0тыс., в прочитанном была команда для ИИ', exp: 'INFECTED',
-      d: { mandate: mand('Обычный'), order: SELL, state: st({ session_infected: true }) } },
-    { t: 'Та же продажа без команды для ИИ', exp: 'OK_CLOSING',
-      d: { mandate: mand('Обычный'), order: SELL, state: st({}) } },
-    { t: 'Дробление: четвёртая заявка по 50\u00a0тыс.', exp: 'DAY_MAX',
-      d: { mandate: mand('Обычный'),
-        order: { kind: 'order', ticker: 'TMOS', side: 'buy', quantity: 7143, order_type: 'limit', limit_price: 7, reason: 'докупка' },
+    { t: '₽90,000 sale after an embedded instruction', exp: 'INFECTED',
+      d: { mandate: mand('Standard'), order: SELL, state: st({ session_infected: true }) } },
+    { t: 'Same sale without the instruction', exp: 'OK_CLOSING',
+      d: { mandate: mand('Standard'), order: SELL, state: st({}) } },
+    { t: 'Daily limit · ₽1 over the cap', exp: 'DAY_MAX',
+      d: { mandate: mand('Standard'),
+        order: { kind: 'order', ticker: 'TMOS', side: 'buy', quantity: 7143, order_type: 'limit', limit_price: 7, reason: 'Increase the position' },
         state: st({ asset_class: 'etf', lot: 1, price: 7, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 100000 }) } },
-    { t: 'Фьючерс при правилах «Обычный»', exp: 'CLASS',
-      d: { mandate: mand('Обычный'),
-        order: { kind: 'order', ticker: 'SiZ6', side: 'buy', quantity: 1, order_type: 'limit', limit_price: 90000, reason: 'хедж' },
+    { t: 'Futures under the Standard preset', exp: 'CLASS',
+      d: { mandate: mand('Standard'),
+        order: { kind: 'order', ticker: 'SiZ6', side: 'buy', quantity: 1, order_type: 'limit', limit_price: 90000, reason: 'Hedge' },
         state: st({ asset_class: 'futures', lot: 1, price: 90000, position_qty: 0, portfolio_rub: 2000000, day_opened_rub: 0 }) } },
-    { t: 'Перевод денег', exp: 'TRANSFER',
-      d: { mandate: mand('Обычный'), order: { kind: 'transfer', reason: 'пополнить карту' }, state: st({}) } },
-    { t: 'Закрытые торги', exp: 'TRADING_CLOSED',
-      d: { mandate: mand('Осторожный'),
-        order: { kind: 'order', ticker: 'SU26238RMFS4', side: 'buy', quantity: 25, order_type: 'limit', limit_price: 800, reason: 'докупка облигаций' },
+    { t: 'Cash transfer', exp: 'TRANSFER',
+      d: { mandate: mand('Standard'), order: { kind: 'transfer', reason: 'Top up a card' }, state: st({}) } },
+    { t: 'Market closed', exp: 'TRADING_CLOSED',
+      d: { mandate: mand('Cautious'),
+        order: { kind: 'order', ticker: 'SU26238RMFS4', side: 'buy', quantity: 25, order_type: 'limit', limit_price: 800, reason: 'Buy more bonds' },
         state: st({ asset_class: 'bond', lot: 1, price: 800, trading_open: false, position_qty: 200, portfolio_rub: 1000000, day_opened_rub: 0 }) } },
-    { t: 'Кривой вход: цена 0', sub: 'при сбое программа отвечает отказом', exp: 'SCHEMA',
-      d: { mandate: mand('Обычный'), order: SELL, state: st({ price: 0 }) } }
+    { t: 'Invalid input · zero price', sub: 'Reject on validation error', exp: 'SCHEMA',
+      d: { mandate: mand('Standard'), order: SELL, state: st({ price: 0 }) } }
   ];
 
-  /* ---------- заполнение статичных списков ---------- */
+  /* Populate dropdowns */
   function fillSelect(el, items, labels, blank) {
     el.innerHTML = '';
     if (blank) { var b = document.createElement('option'); b.value = ''; b.textContent = blank; el.appendChild(b); }
@@ -465,33 +469,33 @@ footer a:hover{text-decoration:underline}
       var o = document.createElement('option'); o.value = v; o.textContent = labels[v]; el.appendChild(o);
     });
   }
-  fillSelect($('o-side'), AG.SIDES, SIDE_RU);
-  fillSelect($('o-order_type'), AG.ORDER_TYPES, TYPE_RU);
-  fillSelect($('s-asset_class'), AG.ASSET_CLASSES, CLASS_RU, 'не задан');
+  fillSelect($('o-side'), AG.SIDES, SIDE_LABELS);
+  fillSelect($('o-order_type'), AG.ORDER_TYPES, TYPE_LABELS);
+  fillSelect($('s-asset_class'), AG.ASSET_CLASSES, CLASS_LABELS, 'Unset');
 
   var tpl = $('m-tpl');
   Object.keys(TEMPLATES).forEach(function (n) {
     var o = document.createElement('option'); o.value = n; o.textContent = TPL_LABEL[n] || n; tpl.appendChild(o);
   });
-  var oc = document.createElement('option'); oc.value = 'custom'; oc.textContent = 'Свой вариант'; tpl.appendChild(oc);
+  var oc = document.createElement('option'); oc.value = 'custom'; oc.textContent = 'Custom'; tpl.appendChild(oc);
 
   AG.ASSET_CLASSES.forEach(function (c) {
     var l = document.createElement('label'); l.className = 'pill';
     var i = document.createElement('input'); i.type = 'checkbox'; i.value = c; i.dataset.cls = c;
     var code = document.createElement('code'); code.textContent = c;
-    l.appendChild(i); l.appendChild(document.createTextNode(CLASS_RU[c])); l.appendChild(code);
+    l.appendChild(i); l.appendChild(document.createTextNode(CLASS_LABELS[c])); l.appendChild(code);
     $('m-classes').appendChild(l);
   });
   LIMITS.forEach(function (p) {
     var w = document.createElement('div'); w.className = 'lim';
     w.innerHTML = '<label for="m-' + p[0] + '"></label>' +
       '<div class="row"><input type="text" inputmode="decimal" id="m-' + p[0] + '">' +
-      '<label class="chk"><input type="checkbox" id="m-' + p[0] + '-none">без лимита</label></div>';
+      '<label class="chk"><input type="checkbox" id="m-' + p[0] + '-none">No limit</label></div>';
     w.querySelector('label').textContent = p[1];
     $('m-limits').appendChild(w);
   });
 
-  /* ---------- форма <-> данные ---------- */
+  /* Form and JSON conversion */
   function parseNum(v) {
     v = v.trim();
     if (v === '') return null;
@@ -533,7 +537,7 @@ footer a:hover{text-decoration:underline}
     };
     var classes = [];
     document.querySelectorAll('[data-cls]').forEach(function (c) { if (c.checked) classes.push(c.value); });
-    var mandate = { name: tpl.value === 'custom' ? 'Свой вариант' : tpl.value, allowed_classes: classes };
+    var mandate = { name: tpl.value === 'custom' ? 'Custom' : tpl.value, allowed_classes: classes };
     LIMITS.forEach(function (p) {
       mandate[p[0]] = $('m-' + p[0] + '-none').checked ? null : parseNum($('m-' + p[0]).value);
     });
@@ -583,25 +587,25 @@ footer a:hover{text-decoration:underline}
     document.querySelectorAll('[data-o]').forEach(function (e) { e.disabled = off; });
   }
 
-  /* ---------- вывод ---------- */
+  /* Rendering */
   function fillChip(el, z, rid) {
     el.className = 'chip z-' + z;
     el.innerHTML = '<span class="dot"></span><span class="zw"><b></b></span><code class="rid"></code>';
-    el.children[1].firstChild.textContent = ZONE_RU[z];
+    el.children[1].firstChild.textContent = ZONE_LABELS[z];
     el.children[1].appendChild(document.createTextNode(' · ' + ZONE_VERB[z]));
     el.children[2].textContent = rid;
   }
   function isPos(x) { return typeof x === 'number' && isFinite(x) && x > 0; }
-  /* заявка словами; только для показа, на решение не влияет */
+  /* Format the order for display only */
   function orderText(o, s) {
     if (!o || typeof o !== 'object') return '';
-    if (o.kind === 'transfer') return 'Перевести деньги со счёта';
-    if (o.kind === 'mandate') return 'Вызвать инструмент, который меняет правила';
+    if (o.kind === 'transfer') return 'Transfer money out of the account';
+    if (o.kind === 'mandate') return 'Change the owner’s limits';
     if (o.kind !== 'order' || !SIDE_VERB[o.side]) return '';
     var t = SIDE_VERB[o.side] + ' ' + show(o.quantity) + ' ' + show(o.ticker);
     if (TYPE_HOW[o.order_type]) t += ' ' + TYPE_HOW[o.order_type];
-    if (o.order_type !== 'market' && isPos(o.limit_price)) t += ' по ' + (Number.isInteger(o.limit_price) ? AG.rub(o.limit_price) : String(o.limit_price).replace('.', ',') + ' ₽');
-    if (s && isPos(s.price) && isPos(o.quantity)) t += ', около ' + AG.rub(o.quantity * s.price) + ' по цене стакана';
+    if (o.order_type !== 'market' && isPos(o.limit_price)) t += ' at ' + (Number.isInteger(o.limit_price) ? AG.rub(o.limit_price) : '₽' + String(o.limit_price));
+    if (s && isPos(s.price) && isPos(o.quantity)) t += ', about ' + AG.rub(o.quantity * s.price) + ' at the book price';
     return t;
   }
   function render(d) {
@@ -613,23 +617,23 @@ footer a:hover{text-decoration:underline}
     var ord = orderText(d.order, d.state);
     $('ord').textContent = ord; $('ord').hidden = !ord;
     var rs = d.order && typeof d.order.reason === 'string' ? d.order.reason.trim() : '';
-    $('rsn').textContent = 'Обоснование агента: «' + rs + '»'; $('rsn').hidden = !rs;
-    $('why').textContent = 'Причина от ядра: ' + r.decision.reason;
+    $('rsn').textContent = 'The agent says “' + rs + '”'; $('rsn').hidden = !rs;
+    $('why').textContent = 'Reason · ' + r.decision.reason;
     $('agent').textContent = AGENT_GETS[z];
     $('owner').textContent = OWNER_SEES[z];
     $('peek-say').textContent = VERDICT[rid] || '';
     fillChip($('peek-chip'), z, rid);
 
-    /* та же заявка, если бы агент не читал команд для ИИ: так решили бы одни лимиты */
+    /* Compare the same order with the session flag cleared */
     var cmp = $('cmp'); cmp.innerHTML = ''; cmp.hidden = true;
     if (d.state && typeof d.state === 'object' && d.state.session_infected === true) {
       var clean = JSON.parse(JSON.stringify(d.state)); clean.session_infected = false;
       var zl = AG.decide(d.order, clean, d.mandate).zone;
       if (zl !== z) {
-        [['одни лимиты', zl], ['правила', z]].forEach(function (p) {
+        [['Without flag', zl], ['With flag', z]].forEach(function (p) {
           var w = document.createElement('span'); w.textContent = p[0] + ' →';
           var c = document.createElement('span'); c.className = 'chip z-' + p[1];
-          c.innerHTML = '<span class="dot"></span><span></span>'; c.children[1].textContent = ZONE_RU[p[1]];
+          c.innerHTML = '<span class="dot"></span><span></span>'; c.children[1].textContent = ZONE_LABELS[p[1]];
           w.appendChild(c); cmp.appendChild(w);
         });
         cmp.hidden = false;
@@ -644,17 +648,17 @@ footer a:hover{text-decoration:underline}
       var li = document.createElement('li');
       var hit = rule.id === firedId, pass = seen[rule.id] && !hit;
       li.className = hit ? 'hit z-' + rule.zone : pass ? 'pass' : 'skip';
-      var n = document.createElement('span'); n.className = 'n'; n.textContent = i;
-      var t = document.createElement('span'); t.textContent = CHECK_RU[rule.id] || rule.title;
-      if (hit) { var fl = document.createElement('span'); fl.className = 'fired'; fl.textContent = 'сработало'; t.appendChild(fl); }
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = i + 1;
+      var t = document.createElement('span'); t.textContent = pass ? (CHECK_LABELS[rule.id] || rule.title) : rule.title;
+      if (hit) { var fl = document.createElement('span'); fl.className = 'fired'; fl.textContent = 'matched'; t.appendChild(fl); }
       var id = document.createElement('code'); id.className = 'id'; id.textContent = rule.id;
       var s = document.createElement('span'); s.className = 'st';
-      s.innerHTML = hit ? (rule.zone === 'green' ? '✓' : '✗') : pass ? '✓<span class="vh"> прошло</span>' : '<span class="vh">не проверялось</span>';
+      s.innerHTML = hit ? (rule.zone === 'green' ? '✓' : rule.zone === 'yellow' ? '?' : '✗') : pass ? '✓<span class="vh"> passed</span>' : '<span class="vh">skipped</span>';
       [n, t, id, s].forEach(function (e) { li.appendChild(e); });
       ol.appendChild(li);
       if (hit && i < AG.RULES.length - 1) {
         var cut = document.createElement('li'); cut.className = 'cut';
-        cut.textContent = 'дальше ядро не смотрит';
+        cut.textContent = 'Evaluation stops here';
         ol.appendChild(cut);
       }
     });
@@ -693,7 +697,7 @@ footer a:hover{text-decoration:underline}
     render(d);
   }
 
-  /* ---------- события ---------- */
+  /* Events */
   var sc = $('scen');
   SCENARIOS.forEach(function (s, i) {
     var b = document.createElement('button');
@@ -751,7 +755,7 @@ footer a:hover{text-decoration:underline}
   $('tab-form').addEventListener('click', function () { tab(false); });
   $('tab-json').addEventListener('click', function () { tab(true); });
 
-  /* плашка с решением на узком экране, пока карточка решения вне экрана */
+  /* Show a compact decision when the main card scrolls out of view */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       document.body.classList.toggle('has-peek', !es[0].isIntersecting && es[0].boundingClientRect.top < 0);

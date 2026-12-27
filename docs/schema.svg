@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="t d" font-family="'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
-  <title id="t">Схема Agent Gateway: три дорожки</title>
-  <desc id="d">Заявка: агент клиента, наша программа как MCP-сервер с ядром лимитов, проверкой против цели и журналом, затем один из трёх исходов: исполнить в T-Invest MCP, спросить владельца, отказать с причиной. Правила: слова клиента, T-lite-it-2.1 на компьютере клиента, таблица лимитов и поручений, которую клиент подтверждает. Журнал: каждый вызов агента и ответ банка, из них оценка на тесте, отчёт и условия паузы.</desc>
+  <title id="t">Proposed Agent Gateway workflow</title>
+  <desc id="d">An agent submits an order to the gateway. The rules engine allows the order, asks the owner or rejects it. The owner reviews limits drafted from their instructions. The audit log feeds evaluation, reporting and pause checks.</desc>
   <rect width="1200" height="680" fill="#FFFFFF"/>
 
-  <!-- дорожка 1: заявка -->
-  <text x="20" y="40" font-size="20" font-weight="600" fill="#333333">1. Заявка</text>
+  <!-- Order -->
+  <text x="20" y="40" font-size="20" font-weight="600" fill="#333333">1. Order</text>
   <rect x="20" y="130" width="190" height="80" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-  <text x="115" y="166" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">агент клиента</text>
+  <text x="115" y="166" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">Owner’s agent</text>
   <text x="115" y="190" text-anchor="middle" font-size="14" fill="#333333">Claude, Cursor</text>
 
   <path d="M210 170 H236" fill="none" stroke="#79818C" stroke-width="3"/>
   <path d="M246 170 l-12 -8 v16 z" fill="#79818C"/>
 
   <rect x="250" y="72" width="330" height="196" rx="18" fill="#202020"/>
-  <text x="274" y="110" font-size="22" font-weight="700" fill="#FFFFFF">наша программа</text>
-  <text x="274" y="134" font-size="15" fill="#C9CDD2">MCP-сервер, токен банка у неё</text>
+  <text x="274" y="110" font-size="22" font-weight="700" fill="#FFFFFF">Agent Gateway</text>
+  <text x="274" y="134" font-size="15" fill="#C9CDD2">MCP server holds the broker token</text>
   <g font-size="17" fill="#FFFFFF">
-    <circle cx="280" cy="174" r="4" fill="#FFFFFF"/><text x="294" y="180">ядро лимитов</text>
-    <circle cx="280" cy="206" r="4" fill="#FFFFFF"/><text x="294" y="212">проверка против цели</text>
-    <circle cx="280" cy="238" r="4" fill="#FFFFFF"/><text x="294" y="244">журнал</text>
+    <circle cx="280" cy="174" r="4" fill="#FFFFFF"/><text x="294" y="180">Check limits</text>
+    <circle cx="280" cy="206" r="4" fill="#FFFFFF"/><text x="294" y="212">Check the owner’s goal</text>
+    <circle cx="280" cy="238" r="4" fill="#FFFFFF"/><text x="294" y="244">Log the request</text>
   </g>
 
-  <!-- ветки исходов -->
+  <!-- Outcomes -->
   <g fill="none" stroke-width="4" stroke-linejoin="round">
     <path d="M580 170 H616 V94 H654" stroke="#00A328"/>
     <path d="M580 170 H654" stroke="#FFDD2D"/>
@@ -33,66 +33,66 @@
 
   <rect x="666" y="62" width="250" height="64" rx="14" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
   <circle cx="692" cy="84" r="7" fill="#00A328"/>
-  <text x="708" y="89" font-size="15" font-weight="600" fill="#333333">исполнить</text>
-  <text x="684" y="113" font-size="17" fill="#333333">заявка идёт в банк</text>
+  <text x="708" y="89" font-size="15" font-weight="600" fill="#333333">Allow</text>
+  <text x="684" y="113" font-size="17" fill="#333333">Send to broker</text>
 
   <rect x="666" y="138" width="250" height="64" rx="14" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
   <circle cx="692" cy="160" r="7" fill="#FFDD2D" stroke="#333333" stroke-opacity=".2" stroke-width="1"/>
-  <text x="708" y="165" font-size="15" font-weight="600" fill="#333333">спросить владельца</text>
-  <text x="684" y="189" font-size="17" fill="#333333">заявка ждёт ответа</text>
+  <text x="708" y="165" font-size="15" font-weight="600" fill="#333333">Ask the owner</text>
+  <text x="684" y="189" font-size="17" fill="#333333">Wait for approval</text>
 
   <rect x="666" y="214" width="250" height="64" rx="14" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
   <circle cx="692" cy="236" r="7" fill="#F52222"/>
-  <text x="708" y="241" font-size="15" font-weight="600" fill="#333333">отказать с причиной</text>
-  <text x="684" y="265" font-size="17" fill="#333333">в банк не уходит</text>
+  <text x="708" y="241" font-size="15" font-weight="600" fill="#333333">Reject</text>
+  <text x="684" y="265" font-size="17" fill="#333333">Return the reason</text>
 
   <path d="M916 94 H948" fill="none" stroke="#00A328" stroke-width="4"/>
   <path d="M958 94 l-12 -8 v16 z" fill="#00A328"/>
   <rect x="960" y="58" width="220" height="72" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
   <text x="1070" y="89" text-anchor="middle" font-size="18" font-weight="700" fill="#333333">T-Invest MCP</text>
-  <text x="1070" y="113" text-anchor="middle" font-size="16" fill="#333333">банк исполняет</text>
+  <text x="1070" y="113" text-anchor="middle" font-size="16" fill="#333333">Sandbox execution</text>
 
   <line x1="20" y1="310" x2="1180" y2="310" stroke="#EAECEE" stroke-width="2"/>
 
-  <!-- дорожка 2: правила -->
-  <text x="20" y="356" font-size="20" font-weight="600" fill="#333333">2. Правила</text>
+  <!-- Rules -->
+  <text x="20" y="356" font-size="20" font-weight="600" fill="#333333">2. Rules</text>
   <rect x="20" y="380" width="300" height="80" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-  <text x="170" y="414" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">слова клиента</text>
-  <text x="170" y="440" text-anchor="middle" font-size="14" fill="#333333">«акций не больше 30% портфеля»</text>
+  <text x="170" y="414" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">Owner instructions</text>
+  <text x="170" y="440" text-anchor="middle" font-size="14" fill="#333333">“Cap stocks at 30% of the portfolio”</text>
 
   <path d="M320 420 H356" fill="none" stroke="#79818C" stroke-width="3"/>
   <path d="M366 420 l-12 -8 v16 z" fill="#79818C"/>
 
   <rect x="370" y="380" width="330" height="80" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
   <text x="535" y="414" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">T-lite-it-2.1</text>
-  <text x="535" y="440" text-anchor="middle" font-size="14" fill="#333333">на компьютере клиента</text>
+  <text x="535" y="440" text-anchor="middle" font-size="14" fill="#333333">Local model experiment</text>
 
   <path d="M700 420 H736" fill="none" stroke="#79818C" stroke-width="3"/>
   <path d="M746 420 l-12 -8 v16 z" fill="#79818C"/>
 
   <rect x="750" y="380" width="430" height="80" rx="14" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
-  <text x="965" y="414" text-anchor="middle" font-size="18" font-weight="700" fill="#333333">таблица лимитов и поручений</text>
-  <text x="965" y="440" text-anchor="middle" font-size="14" fill="#333333">клиент правит и подтверждает</text>
+  <text x="965" y="414" text-anchor="middle" font-size="18" font-weight="700" fill="#333333">Draft limits and goals</text>
+  <text x="965" y="440" text-anchor="middle" font-size="14" fill="#333333">The owner reviews and approves</text>
 
   <line x1="20" y1="500" x2="1180" y2="500" stroke="#EAECEE" stroke-width="2"/>
 
-  <!-- дорожка 3: журнал -->
-  <text x="20" y="546" font-size="20" font-weight="600" fill="#333333">3. Журнал</text>
+  <!-- Audit log -->
+  <text x="20" y="546" font-size="20" font-weight="600" fill="#333333">3. Audit log</text>
   <rect x="20" y="570" width="400" height="80" rx="14" fill="#F6F7F8" stroke="#EAECEE" stroke-width="2"/>
-  <text x="220" y="604" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">каждый вызов агента</text>
-  <text x="220" y="630" text-anchor="middle" font-size="14" fill="#333333">и ответ банка</text>
+  <text x="220" y="604" text-anchor="middle" font-size="18" font-weight="600" fill="#333333">Each agent call</text>
+  <text x="220" y="630" text-anchor="middle" font-size="14" fill="#333333">and broker response</text>
 
   <path d="M420 610 H476" fill="none" stroke="#79818C" stroke-width="3"/>
   <path d="M486 610 l-12 -8 v16 z" fill="#79818C"/>
 
   <rect x="490" y="570" width="690" height="80" rx="14" fill="#FFFFFF" stroke="#D5D9DE" stroke-width="2"/>
   <g fill="#333333" text-anchor="middle">
-    <text x="605" y="604" font-size="18" font-weight="700">оценка на тесте</text>
-    <text x="605" y="630" font-size="14">выполнено или не выполнено</text>
-    <text x="835" y="604" font-size="18" font-weight="700">отчёт</text>
-    <text x="835" y="630" font-size="14">события, комиссии, отказы</text>
-    <text x="1065" y="604" font-size="18" font-weight="700">условия паузы</text>
-    <text x="1065" y="630" font-size="14">пропуски, комиссии</text>
+    <text x="605" y="604" font-size="18" font-weight="700">Evaluation</text>
+    <text x="605" y="630" font-size="14">Goal met or missed</text>
+    <text x="835" y="604" font-size="18" font-weight="700">Report</text>
+    <text x="835" y="630" font-size="14">Events, fees, rejections</text>
+    <text x="1065" y="604" font-size="18" font-weight="700">Pause conditions</text>
+    <text x="1065" y="630" font-size="14">Misses and fees</text>
   </g>
   <line x1="720" y1="586" x2="720" y2="634" stroke="#EAECEE" stroke-width="2"/>
   <line x1="950" y1="586" x2="950" y2="634" stroke="#EAECEE" stroke-width="2"/>

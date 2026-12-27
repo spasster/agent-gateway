@@ -1,7 +1,7 @@
 [project]
 name = "agent-gateway"
 version = "0.1.0"
-description = "Агент получает доверенность, а не ключ: ядро правил для ИИ-агентов на брокерском счёте"
+description = "Local rules engine for AI agents proposing brokerage orders"
 requires-python = ">=3.12"
 dependencies = []
 
